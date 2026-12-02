@@ -1,0 +1,24 @@
+import { useSyncExternalStore } from 'react'
+
+/**
+ * «Móvil en horizontal»: teléfono con la pantalla girada (poco alto, más ancho
+ * que alto). En ese modo el juego ocupa toda la pantalla (fondos a pantalla
+ * completa) y los cuadros de diálogo y los textos se ven un 30 % más grandes.
+ * Tablets y ordenadores no entran (altura > 520 px).
+ */
+export const MOBILE_MAX_HEIGHT = 520
+export const MOBILE_UI_SCALE = 1.3
+
+export function isMobileLandscape() {
+  if (typeof window === 'undefined') return false
+  return window.innerWidth > window.innerHeight && window.innerHeight <= MOBILE_MAX_HEIGHT
+}
+
+function subscribe(cb) {
+  window.addEventListener('resize', cb)
+  return () => window.removeEventListener('resize', cb)
+}
+
+export function useMobileLandscape() {
+  return useSyncExternalStore(subscribe, isMobileLandscape, () => false)
+}

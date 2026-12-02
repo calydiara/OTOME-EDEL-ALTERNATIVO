@@ -1,0 +1,85 @@
+/* Lovómetro EDEL (diseño fijo para todos los episodios): tubo vertical + corazón.
+   Positivo: rosa y corazón entero. Negativo: gris (más oscuro cuanto más
+   se acerca a −100) y corazón roto por la mitad. Los colores del negativo los
+   pone LoveTube.jsx en línea. */
+.love {
+  --fill-1: #ffc6df; --fill-2: #ff5fa8; --heart: #ff5fa8; --glow: rgba(255, 95, 168, 0.6);
+  --tube-h: 348px;
+  position: absolute;
+  top: 176px;
+  right: 44px;
+  z-index: 8;
+  width: 108px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  pointer-events: none;
+}
+.tube {
+  position: relative;
+  width: 46px;
+  height: var(--tube-h);
+  border-radius: 999px;
+  overflow: hidden;
+  background: linear-gradient(180deg, #d3d6dd, #bfc3cc);
+  box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.22), 0 0 0 1.5px #cfb2ff, 0 6px 16px rgba(10, 12, 22, 0.5);
+}
+.tubeFill {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background:
+    repeating-linear-gradient(180deg, rgba(255, 255, 255, 0.18) 0 3px, rgba(255, 255, 255, 0) 3px 22px),
+    linear-gradient(180deg, var(--fill-1), var(--fill-2));
+  box-shadow: inset 0 3px 8px rgba(255, 255, 255, 0.3);
+  transition: height 0.6s cubic-bezier(0.3, 1.2, 0.5, 1);
+}
+.loveHeart {
+  position: relative;
+  margin-top: -34px;
+  width: 104px;
+  height: 96px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  filter: drop-shadow(0 7px 14px var(--glow)) drop-shadow(0 0 10px var(--glow));
+}
+.loveHeart svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.loveHeart path { fill: var(--heart); stroke: #fff; stroke-width: 6; stroke-linejoin: round; transition: fill 0.4s; }
+.loveHeart b {
+  position: relative;
+  z-index: 2;
+  margin-top: -8px;
+  font: 800 20px/1 'Nunito', sans-serif;
+  color: #fff;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.45);
+}
+
+/* Corazón roto: las dos mitades se separan por la grieta */
+.halfL { transform: translate(-5px, 2px) rotate(-7deg); transform-origin: 52px 90px; }
+.halfR { transform: translate(5px, 2px) rotate(7deg); transform-origin: 52px 90px; }
+/* En roto, el número va en una etiqueta para que la grieta no lo corte */
+.isNegative .loveHeart b {
+  margin-top: -6px;
+  padding: 4px 7px;
+  font-size: 16px;
+  text-shadow: none;
+  background: #2b2b36;
+  box-shadow: 0 0 0 1.5px #fff;
+}
+
+.bump { animation: loveBump 0.45s ease; }
+.isNegative .bump { animation: loveShake 0.45s ease; }
+@keyframes loveBump {
+  0% { transform: scale(1); }
+  40% { transform: scale(1.15); }
+  100% { transform: scale(1); }
+}
+@keyframes loveShake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-5px); }
+  40% { transform: translateX(5px); }
+  60% { transform: translateX(-3px); }
+  80% { transform: translateX(3px); }
+}

@@ -1,0 +1,483 @@
+import { useEffect, useRef, useState } from 'react'
+import { useGameStore } from '../../store/gameStore'
+import { useScene } from '../../hooks/useScene'
+import Background from '../../components/Background/Background'
+import CharacterSprite from '../../components/CharacterSprite/CharacterSprite'
+import DialogueBox from '../../components/DialogueBox/DialogueBox'
+import ThoughtBox from '../../components/ThoughtBox/ThoughtBox'
+import { useMobileLandscape } from '../../hooks/useMobileLandscape'
+import ChoicePanel from '../../components/ChoicePanel/ChoicePanel'
+import AffinityMeter from '../../components/AffinityMeter/AffinityMeter'
+import SpecialNotice from '../../components/SpecialNotice/SpecialNotice'
+import PhoneCallOverlay, { PhoneIcon } from '../../components/PhoneCallOverlay/PhoneCallOverlay'
+import ChatMessageOverlay, { ChatIcon } from '../../components/ChatMessageOverlay/ChatMessageOverlay'
+import { getGalleryImage } from '../../constants/galleryImages'
+import { EPISODES, getEpisodeLabel, getFirstScene } from '../../constants/episodes'
+import CartelCard from '../../components/CartelCard/CartelCard'
+import LoveMeter from '../../components/LoveMeter/LoveMeter'
+import Summary29N from '../../components/Summary29N/Summary29N'
+import { AltInline, AltLogo, LockIcon, PoweredBy, Spark } from '../../components/Edel/Edel'
+import { getKeyDecisionsForScene } from '../../constants/keyDecisions'
+import { isNpcPov } from '../../constants/characters'
+import NpcPovNotice from '../../components/SpecialNotice/NpcPovNotice'
+import { routeOf } from '../../constants/theme'
+import styles from './GameScreen.module.css'
+
+
+export default function GameScreen() {
+  const sceneId            = useGameStore((s) => s.sceneId)
+  const activeCharacterId  = useGameStore((s) => s.activeCharacterId)
+  const imageReveal        = useGameStore((s) => s.imageReveal)
+  // Orientación del recuerdo que se muestra (vertical u horizontal), para elegir el diseño de la tarjeta
+  const [revealPortrait, setRevealPortrait] = useState(false)
+  const mobile = useMobileLandscape()
+  useEffect(() => {
+    const meta = imageReveal && imageReveal !== 'cg_bloqueado' ? getGalleryImage(imageReveal) : null
+    if (!meta) { setRevealPortrait(false); return undefined }
+    let cancelled = false
+    const img = new Image()
+    img.onload = () => { if (!cancelled) setRevealPortrait(img.naturalHeight > img.naturalWidth) }
+    img.src = `/assets/gallery/${meta.file}`
+    return () => { cancelled = true }
+  }, [imageReveal])
+  const clearImageReveal   = useGameStore((s) => s.clearImageReveal)
+  const setScreen          = useGameStore((s) => s.setScreen)
+  const saveProgress       = useGameStore((s) => s.saveProgress)
+  const userId             = useGameStore((s) => s.userId)
+  const volume             = useGameStore((s) => s.volume)
+  const setVolume          = useGameStore((s) => s.setVolume)
+  const phoneCallActive    = useGameStore((s) => s.phoneCallActive)
+  const chatActive         = useGameStore((s) => s.chatActive)
+  const protagonistId      = useGameStore((s) => s.protagonistId)
+  const accent             = routeOf(protagonistId).border
+  // Los POV de NPC (pruebas) tampoco tienen afinidad ni lista de episodios propia
+  const isNpcRoute         = isNpcPov(protagonistId)
+  // Los episodios especiales (id de escena acabado en _especial) no dan afinidad
+  const isSpecialScene     = /_especial$/.test(sceneId ?? '')
+  // Tampoco los especiales que no terminan en _especial (p. ej. «Domingo 29N»)
+  const selectedEpisode    = useGameStore((s) => s.selectedEpisode)
+  const isSpecialEpisode   = !!EPISODES[selectedEpisode]?.special
+  const noAffinity         = isSpecialScene || isSpecialEpisode
+
+  // Aviso propio del episodio (p. ej. «Domingo 29N»): solo antes de la primera escena
+  const episodeNotice = EPISODES[selectedEpisode]?.notice &&
+    sceneId === getFirstScene(selectedEpisode, protagonistId) ? EPISODES[selectedEpisode].notice : null
+
+  // Aviso previo (especial privado o POV de NPC): se enseña cada vez que se entra en la partida
+  const [noticeOk, setNoticeOk] = useState(!isSpecialScene && !isNpcRoute && !episodeNotice)
+
+  const glitchTick         = useGameStore((s) => s.glitchTick)
+  const resetRunFlags      = useGameStore((s) => s.resetRunFlags)
+  const [glitching, setGlitching] = useState(false)
+
+  // Efecto glitch (episodios especiales): se activa cada vez que un nodo lo pide
+  useEffect(() => {
+    if (!glitchTick) return
+    setGlitching(true)
+    const t = setTimeout(() => setGlitching(false), 900)
+    return () => clearTimeout(t)
+  }, [glitchTick])
+
+  // Al salir de la partida se descartan flags y retrato alternativo
+  const endReplay          = useGameStore((s) => s.endReplay)
+  const freezeAffinity     = useGameStore((s) => s.freezeAffinityToBackup)
+  const resetCharacterLooks = useGameStore((s) => s.resetCharacterLooks)
+  // Los looks de un especial (pelo corto, arc2…) no pasan a la historia principal
+  const specialRef = useRef(isSpecialEpisode)
+  specialRef.current = isSpecialEpisode
+  useEffect(() => () => {
+    resetRunFlags()
+    if (specialRef.current) resetCharacterLooks()
+  }, [resetRunFlags, resetCharacterLooks])
+
+  const keepSpecialAffinity = useGameStore((s) => s.keepSpecialAffinity)
+  const [confirmMenu, setConfirmMenu] = useState(null)   // 'protagonistSelect' | 'episodeList'
+  const [menuOpen,    setMenuOpen]    = useState(false)
+  const lastVolume = useRef(0.5)   // volumen previo al silenciar
+  const [showKeyNote, setShowKeyNote] = useState(false)   // aviso «!» sobre repetir el episodio
+
+  const { scene, currentNode, loading, error, advanceTo, makeChoice, jumpToNode } = useScene(sceneId)
+  // Lovómetro (especial 29N): medidor del personaje en pantalla y panel de grupo en la cena
+  const hasLovometer = !!EPISODES[selectedEpisode]?.lovometer
+  const isSummary = !loading && currentNode?.type === 'summary'
+
+  // Decisiones clave del episodio en curso (saltar a ellas desde el menú ☰)
+  const setSceneId      = useGameStore((s) => s.setScene)
+  const setPendingNode  = useGameStore((s) => s.setPendingNode)
+  const unlockedImages  = useGameStore((s) => s.unlockedImages)
+  const keyDecisions    = getKeyDecisionsForScene(protagonistId, sceneId)
+  const myImages        = unlockedImages[protagonistId] ?? []
+  const isChoice = !loading && !error && currentNode?.type === 'choice'
+  const isPhone  = !loading && !error && currentNode?.type === 'phone'
+  const isChat   = !loading && !error && currentNode?.type === 'chat'
+
+  useEffect(() => {
+    function onKey(e) {
+      if (e.key === 'Escape') {
+        setMenuOpen(false)
+        return
+      }
+      if (e.key === ' ' || e.key === 'ArrowRight' || e.key === 'Enter') {
+        if (!noticeOk) return
+        e.preventDefault()
+        if (!currentNode || isChoice || currentNode.type === 'summary') return
+        advanceTo(currentNode.next ?? null)
+      }
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [currentNode, isChoice, advanceTo, noticeOk])
+
+  if (!noticeOk) {
+    return isNpcRoute
+      ? <NpcPovNotice onContinue={() => setNoticeOk(true)} />
+      : <SpecialNotice notice={episodeNotice} onContinue={() => setNoticeOk(true)} />
+  }
+  if (loading) return <div className={styles.loading}>Cargando...</div>
+  if (error)   return <div className={styles.error}>Error al cargar la escena.</div>
+
+  function handleNext() {
+    if (!currentNode || isChoice || confirmMenu || menuOpen) return
+    advanceTo(currentNode.next ?? null)
+  }
+
+  function handleNavClick(dest) {
+    setMenuOpen(false)
+    setConfirmMenu(dest)
+  }
+
+  function handleJump(decision) {
+    setMenuOpen(false)
+    clearImageReveal()
+    freezeAffinity()   // en una repetición, saltar no toca la afinidad
+    if (decision.scene === sceneId) {
+      jumpToNode(decision.node)
+    } else {
+      setPendingNode(decision.node)
+      setSceneId(decision.scene)
+    }
+  }
+
+  function handleConfirmNav() {
+    endReplay()
+    if (userId) saveProgress()
+    setScreen(confirmMenu)
+    setConfirmMenu(null)
+  }
+
+  return (
+    <div className={`${styles.screen} ${glitching ? styles.glitch : ''}`} onClick={handleNext}>
+      {glitching && <div className={styles.glitchBar} />}
+      {/* Fondo */}
+      <Background />
+
+      {/* Sprite del personaje activo — oculto en llamadas/chats */}
+      <CharacterSprite characterId={activeCharacterId} visible={!!activeCharacterId && !isPhone && !isChat} />
+
+      {/* Oscurece el fondo para que la decisión se lea mejor */}
+      {isChoice && <div className={styles.choiceScrim} />}
+
+      <div className={styles.ui}>
+
+        {/* ── Hamburger (top-left) ──────────────────────────── */}
+        <button
+          className={styles.hamburgerBtn}
+          title="Menú"
+          aria-label="Menú"
+          onClick={(e) => { e.stopPropagation(); setMenuOpen((o) => !o) }}
+        >
+          <span className={styles.bar} />
+          <span className={styles.bar} />
+          <span className={styles.bar} />
+        </button>
+
+        {/* ── Título centrado (top-center) ──────────────────── */}
+        <p className={styles.gameTitle}>EDEL</p>
+
+        {/* ── Icono de llamada/chat persistente (líneas propias intermedias) ─ */}
+        {phoneCallActive && !isPhone && (
+          <div className={styles.commBadge} style={{ background: accent }} title="Llamada en curso">
+            <PhoneIcon className={styles.commBadgeIcon} />
+          </div>
+        )}
+        {chatActive && !isChat && (
+          <div className={styles.commBadge} style={{ background: accent }} title="Conversación en curso">
+            <ChatIcon className={styles.commBadgeIcon} />
+          </div>
+        )}
+
+        {/* ── Drawer lateral izquierdo ──────────────────────── */}
+        {menuOpen && (
+          <div
+            className={`edel-cursor ${styles.menuOverlay}`}
+            onClick={(e) => { e.stopPropagation(); setMenuOpen(false) }}
+          >
+            <nav className={styles.menuDrawer} onClick={(e) => e.stopPropagation()}>
+              <div className={styles.drawerLogo}><AltLogo size={40} as="div" /></div>
+              <div className={styles.drawerRule}>
+                <span /><Spark size={12} color="currentColor" glow={false} /><span />
+              </div>
+
+              <button
+                className={`edel-menu edel-hud ${styles.drawerItem}`}
+                onClick={() => handleNavClick('protagonistSelect')}
+              >
+                <span className={styles.drawerMenuIcon}>
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5" /><path d="M5 20c1-4 4-6 7-6s6 2 7 6" /></svg>
+                </span>
+                Elegir protagonista
+              </button>
+              {!isNpcRoute && (
+                <button
+                  className={`edel-menu edel-hud ${styles.drawerItem}`}
+                  onClick={() => handleNavClick('episodeList')}
+                >
+                  <span className={styles.drawerMenuIcon}>
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h10l4 4v12H5z" /><path d="M9 12h6M9 16h4" /></svg>
+                  </span>
+                  Lista de episodios
+                </button>
+              )}
+              <button className={`edel-menu edel-hud ${styles.drawerItem}`} onClick={() => handleNavClick('lobby')}>
+                <span className={styles.drawerMenuIcon}>
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9H4z" /></svg>
+                </span>
+                Portada
+              </button>
+
+              <div className={styles.drawerSection}>
+                <p className={styles.drawerSectionTitle}>Volumen</p>
+                <div className={`edel-panel edel-hud ${styles.volume}`}>
+                  <div className={styles.volumeHead}>
+                    <span>Música</span>
+                    <b>{Math.round(volume * 100)}%</b>
+                  </div>
+                  <div className={styles.volumeRow}>
+                    <button
+                      className={`edel-ghost ${styles.volumeMute}`}
+                      title={volume > 0 ? 'Silenciar' : 'Activar sonido'}
+                      aria-label={volume > 0 ? 'Silenciar' : 'Activar sonido'}
+                      onClick={() => {
+                        if (volume > 0) { lastVolume.current = volume; setVolume(0) }
+                        else setVolume(lastVolume.current || 0.5)
+                      }}
+                    >
+                      <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M4 9v6h4l5 4V5L8 9z" />
+                        {volume > 0
+                          ? <path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" />
+                          : <path d="M17 9l5 6M22 9l-5 6" />}
+                      </svg>
+                    </button>
+                    <input
+                      type="range"
+                      min="0"
+                      max="1"
+                      step="0.01"
+                      value={volume}
+                      onChange={(e) => setVolume(parseFloat(e.target.value))}
+                      className={styles.volumeSlider}
+                      aria-label="Volumen de la música"
+                    />
+                  </div>
+                </div>
+              </div>
+
+              {keyDecisions.length > 0 && (
+                <div className={styles.drawerSection}>
+                  <div className={styles.keyHead}>
+                    <p className={styles.drawerSectionTitle}>Decisiones clave</p>
+                    <button
+                      className={`edel-ghost ${styles.keyInfoBtn} ${showKeyNote ? styles.keyInfoOn : ''}`}
+                      onClick={() => setShowKeyNote((v) => !v)}
+                      aria-label="Aviso sobre repetir el episodio"
+                      aria-expanded={showKeyNote}
+                      title="Si repites el episodio"
+                    >
+                      !
+                    </button>
+                  </div>
+                  {showKeyNote && (
+                    <p className={styles.keyNote}>
+                      Si repites el episodio y saltas con estos atajos, no vuelves a tomar las decisiones
+                      anteriores. Para conseguir la imagen tendrás que elegir la opción correcta en
+                      <b> todas</b> las decisiones clave, también en las que te saltes.
+                    </p>
+                  )}
+                  {keyDecisions.map((d, i) => {
+                    const img = getGalleryImage(d.image)
+                    const done = myImages.includes(d.image)
+                    return (
+                      <button
+                        key={`${d.scene}:${d.node}`}
+                        className={`edel-menu edel-hud ${styles.drawerItem} ${styles.keyItem}`}
+                        onClick={() => handleJump(d)}
+                      >
+                        <span className={styles.keyLabel}>{i + 1}. {d.label}</span>
+                        {img && (
+                          <span className={styles.keyImage}>
+                            {done ? '✓ ' : ''}Imagen: {img.title}
+                          </span>
+                        )}
+                      </button>
+                    )
+                  })}
+                </div>
+              )}
+            </nav>
+          </div>
+        )}
+
+        {/* ── Cartel centrado («✦ Soledad vota a … ✦») ─────── */}
+        {!loading && currentNode?.type === 'cartel' && <CartelCard node={currentNode} />}
+
+        {/* ── Lovómetro del especial: el de quien está en pantalla (también en llamadas y mensajes) ── */}
+        {hasLovometer && !loading && !isSummary && (
+          <LoveMeter characterId={activeCharacterId} />
+        )}
+
+        {/* ── Resumen final (estadísticas de la partida) ──── */}
+        {isSummary && <Summary29N engine={scene?.engine} onContinue={() => { keepSpecialAffinity(scene?.engine?.cast ?? []); advanceTo(null) }} />}
+
+        {/* ── Diálogo, narración y pensamiento ─────────────── */}
+        {!isPhone && !isChat && <DialogueBox node={currentNode} />}
+        {!isPhone && !isChat && <ThoughtBox node={currentNode} />}
+
+        {/* ── Chat y llamada ────────────────────────────────── */}
+        {isChat && (
+          <ChatMessageOverlay
+            node={currentNode}
+            onAdvance={() => advanceTo(currentNode.next ?? null)}
+          />
+        )}
+
+        {/* ── Panel de elecciones ───────────────────────────── */}
+        {isChoice && (
+          <div onClick={(e) => e.stopPropagation()}>
+            <ChoicePanel
+              choices={currentNode.choices}
+              text={currentNode.text}
+              heading={currentNode.heading}
+              shuffle={!!currentNode.shuffle}
+              nodeId={currentNode.id}
+              onChoice={makeChoice}
+            />
+          </div>
+        )}
+
+        {/* ── Medidor de afinidad ───────────────────────────── */}
+        {activeCharacterId && !noAffinity && !isNpcRoute && (
+          <AffinityMeter characterId={activeCharacterId} />
+        )}
+
+
+      </div>
+
+      {/* ── Diálogo de confirmación de salida ─────────────── */}
+      {confirmMenu && (
+        <div className={`edel-cursor ${styles.confirmOverlay}`} onClick={(e) => e.stopPropagation()}>
+          <div className={`edel-hud ${styles.confirmBox}`}>
+            <p className={styles.confirmText}>
+              {{
+                protagonistSelect: '¿Volver a elegir protagonista?',
+                episodeList: '¿Volver a la lista de episodios?',
+                lobby: '¿Volver a la portada?',
+              }[confirmMenu]}
+            </p>
+            {userId && <p className={styles.confirmSub}>Tu progreso se guardará.</p>}
+            <div className={styles.confirmBtns}>
+              <button className={`edel-btn ${styles.confirmYes}`} onClick={handleConfirmNav}>Sí, salir</button>
+              <button className={`edel-ghost ${styles.confirmNo}`} onClick={() => setConfirmMenu(null)}>Cancelar</button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* ── Llamada telefónica ───────────────────────────── */}
+      {isPhone && (
+        <PhoneCallOverlay
+          node={currentNode}
+          onAdvance={() => advanceTo(currentNode.next ?? null)}
+        />
+      )}
+
+      {/* ── Imagen desbloqueada (estilo plantilla EDEL) ───── */}
+      {imageReveal && (() => {
+        const isLocked = imageReveal === 'cg_bloqueado'
+        const meta = isLocked ? null : getGalleryImage(imageReveal)
+        const r = routeOf(protagonistId)
+        const look = { c: r.vars['--acc'], light: r.vars['--acc-l'], text: r.onDark }
+        // «Imagen no conseguida» tiene la proporción vertical de la galería (3:4, 900×1200).
+        // En móvil el recuerdo horizontal también va en columnas (imagen a la izquierda).
+        const portraitCard = isLocked || revealPortrait || mobile
+        const wideCard = mobile && !isLocked && !revealPortrait
+        return (
+          <div
+            className={`edel-cursor ${styles.imageReveal}`}
+            style={{ '--route': look.c, '--route-light': look.light, '--route-text': look.text }}
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="edel-sky edel-fill" />
+            {meta && <img src={`/assets/gallery/${meta.file}`} alt="" className={styles.revealBg} />}
+            <div className={styles.revealDim} />
+
+            <div className={`edel-hud ${styles.memory} ${portraitCard ? styles.memoryPortrait : ''} ${wideCard ? styles.memoryWide : ''}`}>
+              <div className={styles.memoryKicker}><AltInline /></div>
+              <h3 className={styles.memoryTitle}>
+                <Spark size={20} color="#ff5fd0" />
+                {isLocked ? 'Imagen no conseguida' : 'Imagen conseguida'}
+                <Spark size={20} color="#ff5fd0" />
+              </h3>
+
+              <div className={styles.shot}>
+                <div className={`${styles.shotImg} ${isLocked ? styles.shotLocked : ''}`}>
+                  {isLocked ? (
+                    <>
+                      <LockIcon size={84} stroke="#ff5fd0" width={1.4} />
+                      <div className={styles.shotCap}>
+                        <strong>La imagen se quedó sin hacer</strong>
+                        <span>Esta vez la historia fue por otro lado</span>
+                      </div>
+                    </>
+                  ) : (
+                    <>
+                      <img src={`/assets/gallery/${meta?.file}`} alt="" />
+                      {meta && (
+                        <div className={styles.shotCap}>
+                          <strong>{meta.title}</strong>
+                          <span>{getEpisodeLabel(meta.episode)} · {meta.subtitle}</span>
+                        </div>
+                      )}
+                    </>
+                  )}
+                </div>
+                <i className={styles.barTopMid} />
+                <i className={styles.barTopL} />
+                <i className={styles.barTopR} />
+                <i className={styles.barBotMid} />
+                <i className={styles.barBotL} />
+                <i className={styles.barBotR} />
+                <Spark size={18} color="#cfb2ff" style={{ position: 'absolute', top: -9, right: -9, zIndex: 3 }} />
+              </div>
+
+              <div className={styles.revealActions}>
+                {!isLocked && (
+                  <button
+                    className={`edel-ghost edel-hud ${styles.revealBtnGhost}`}
+                    onClick={() => { clearImageReveal(); setScreen('gallery') }}
+                  >
+                    Ver en galería
+                  </button>
+                )}
+                <button className={`edel-btn ${styles.revealBtn}`} onClick={clearImageReveal}>
+                  Continuar
+                </button>
+              </div>
+              <PoweredBy style={{ marginTop: 20 }} />
+            </div>
+          </div>
+        )
+      })()}
+    </div>
+  )
+}

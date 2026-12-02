@@ -1,0 +1,258 @@
+/* ============================================================
+   EDEL · estilo nuevo (menús y pantallas generales)
+   Fuente de verdad: plantilla «Plantilla Novela Visual» (Claude Design).
+
+   - Fondos oscuros: morado oscuro con degradado (.edel-sky + .edel-stars).
+   - Énfasis: lavanda #cfb2ff · HUD cian #cfb2ff · magenta #ff5fd0 (puntual).
+   - EDEL siempre en azul neón (.edel-neon). Botones cuadrados.
+   - Cursor: destello ✦ (lavanda; cian sobre lo clicable) en toda la aplicación.
+   ============================================================ */
+
+:root {
+  --edel-night-0: #14142e;
+  --edel-night-1: #25265a;
+  --edel-lavender: #cfb2ff;
+  --edel-lavender-soft: #e9dcff;
+  --edel-cyan: #cfb2ff;
+  --edel-magenta: #ff5fd0;
+  --edel-ink: #f4efff;
+  --edel-ink-soft: #c9c3e6;
+  --edel-muted: #8f8bb8;
+  --edel-line: rgba(207, 178, 255, 0.45);
+  --edel-panel: rgba(30, 30, 72, 0.62);
+
+  /* Colores de ruta legibles sobre fondo oscuro */
+  --edel-soledad: #e0952e;
+  --edel-soledad-text: #f0b45f;
+  --edel-soledad-light: #f6ddba;
+  --edel-ayla: #43b07c;
+  --edel-ayla-text: #8fe3a8;
+  --edel-ayla-light: #c9ead6;
+}
+
+@keyframes twinkle { from { opacity: 0.55; } to { opacity: 1; } }
+@keyframes floaty { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+@keyframes heartDrift {
+  0%   { transform: translateY(0) rotate(0deg); opacity: 0.5; }
+  50%  { opacity: 0.9; }
+  100% { transform: translateY(-26px) rotate(8deg); opacity: 0.5; }
+}
+
+/* ── Lienzo base de una pantalla de menú ────────────────────── */
+.edel-screen {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: var(--edel-night-0);
+  color: var(--edel-ink);
+  font-family: 'Gelasio', Georgia, serif;
+  user-select: none;
+}
+
+.edel-fill { position: absolute; inset: 0; }
+
+/* Zona con scroll (por debajo de la barra de navegación, si la hay) */
+.edel-scroll {
+  position: absolute;
+  inset: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(207, 178, 255, 0.4) transparent;
+}
+.edel-scroll::-webkit-scrollbar { width: 8px; }
+.edel-scroll::-webkit-scrollbar-thumb { background: rgba(207, 178, 255, 0.35); border-radius: 4px; }
+
+/* ── Fondo ──────────────────────────────────────────────────── */
+.edel-sky {
+  background:
+    radial-gradient(38% 22% at 62% 44%, rgba(201, 106, 138, 0.55), transparent 70%),
+    radial-gradient(45% 30% at 35% 40%, rgba(140, 110, 200, 0.45), transparent 70%),
+    radial-gradient(60% 40% at 50% 25%, rgba(90, 95, 170, 0.5), transparent 75%),
+    linear-gradient(180deg, #25265a 0%, #2b2a62 55%, #14142e 100%);
+}
+
+.edel-stars {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  animation: twinkle 5s ease-in-out infinite alternate;
+  background-image:
+    radial-gradient(1.6px 1.6px at 8% 12%, #f3d36b, transparent 60%),
+    radial-gradient(1.2px 1.2px at 22% 70%, #fff, transparent 60%),
+    radial-gradient(2px 2px at 31% 28%, #f3d36b, transparent 60%),
+    radial-gradient(1.2px 1.2px at 44% 86%, #fff, transparent 60%),
+    radial-gradient(1.6px 1.6px at 57% 9%, #f3d36b, transparent 60%),
+    radial-gradient(1.2px 1.2px at 66% 62%, #fff, transparent 60%),
+    radial-gradient(2px 2px at 74% 32%, #f3d36b, transparent 60%),
+    radial-gradient(1.2px 1.2px at 83% 80%, #fff, transparent 60%),
+    radial-gradient(1.6px 1.6px at 91% 18%, #f3d36b, transparent 60%),
+    radial-gradient(1.2px 1.2px at 13% 46%, #fff, transparent 60%),
+    radial-gradient(1.6px 1.6px at 49% 52%, #f3d36b, transparent 60%);
+}
+
+.edel-circuit { position: absolute; pointer-events: none; opacity: 0.45; }
+.edel-circuit path { fill: none; stroke: #cfb2ff; stroke-width: 2; }
+.edel-circuit path.pk { stroke: #ff5fd0; opacity: 0.5; }
+.edel-circuit rect { fill: #cfb2ff; }
+
+/* ── Tipografía ─────────────────────────────────────────────── */
+.edel-neon {
+  color: #c4fbfc;
+  text-shadow: 0 0 4px rgba(63, 227, 245, 0.9), 0 0 12px rgba(63, 227, 245, 0.8), 0 0 28px rgba(63, 227, 245, 0.55);
+}
+
+.edel-kicker {
+  font-family: 'Nunito', sans-serif;
+  font-weight: 700;
+  font-size: 12px;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--edel-lavender);
+}
+
+.edel-title {
+  margin: 0;
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 700;
+  font-size: 42px;
+  line-height: 1.05;
+  color: var(--edel-ink);
+  text-shadow: 0 0 22px rgba(207, 178, 255, 0.45);
+}
+
+/* Etiqueta de sección con borde lavanda a la izquierda */
+.edel-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 22px;
+  border: 1.5px solid var(--edel-line);
+  border-left: 4px solid var(--edel-lavender);
+  background: rgba(207, 178, 255, 0.12);
+  color: var(--edel-ink);
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 700;
+  font-size: 24px;
+}
+
+/* ── Marcos y botones ───────────────────────────────────────── */
+.edel-hud { position: relative; }
+.edel-hud::before,
+.edel-hud::after {
+  content: '';
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  border-color: #cfb2ff;
+  border-style: solid;
+  pointer-events: none;
+}
+.edel-hud::before { top: -2px; left: -2px; border-width: 2px 0 0 2px; }
+.edel-hud::after { bottom: -2px; right: -2px; border-width: 0 2px 2px 0; }
+
+.edel-btn {
+  border: 1.5px solid #e9dcff;
+  border-radius: 0;
+  font-family: 'Nunito', sans-serif;
+  font-weight: 800;
+  color: #1d1b48;
+  background: linear-gradient(180deg, #e3d2ff, #cfb2ff 55%, #b392f5);
+  box-shadow: 0 0 0 1.5px rgba(255, 255, 255, 0.5) inset, 0 12px 30px rgba(160, 120, 240, 0.45);
+  transition: filter 0.2s;
+}
+.edel-btn:hover:not(:disabled) { filter: brightness(1.07); }
+
+.edel-ghost {
+  border: 1.5px solid rgba(207, 178, 255, 0.45);
+  border-radius: 0;
+  background: transparent;
+  font-family: 'Nunito', sans-serif;
+  font-weight: 800;
+  color: var(--edel-ink);
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.edel-ghost:hover:not(:disabled) { border-color: #cfb2ff; box-shadow: 0 0 12px rgba(63, 227, 245, 0.3); }
+
+.edel-panel {
+  background: var(--edel-panel);
+  border: 1.5px solid var(--edel-line);
+}
+
+.edel-menu {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 14px;
+  border: 1.5px solid rgba(207, 178, 255, 0.45);
+  border-radius: 4px;
+  background: var(--edel-panel);
+  text-align: left;
+  font-family: 'Nunito', sans-serif;
+  font-weight: 800;
+  font-size: 15px;
+  letter-spacing: 0.02em;
+  color: var(--edel-ink);
+  transition: background 0.2s, border-color 0.2s, box-shadow 0.2s;
+}
+.edel-menu:hover:not(:disabled) {
+  border-color: #cfb2ff;
+  background: rgba(52, 51, 109, 0.8);
+  box-shadow: 0 0 14px rgba(63, 227, 245, 0.25);
+}
+.edel-menu:hover:not(:disabled)::before,
+.edel-menu:hover:not(:disabled)::after { border-color: #ff5fd0; }
+.edel-menu:disabled { opacity: 0.45; }
+.edel-menu svg { width: 15px; height: 15px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+/* ── Marco de retrato (selección de protagonista) ───────────── */
+.edel-pframe { position: absolute; left: -20px; top: -20px; width: 240px; height: 240px; overflow: visible; pointer-events: none; transition: filter 0.3s; }
+.edel-pframe .cf { fill: var(--c); }
+.edel-pframe .lf { fill: var(--light); }
+.edel-pframe polygon.lf { stroke: var(--c); stroke-width: 1.5; }
+.edel-pframe .ln { fill: none; stroke: var(--ct); stroke-width: 1.5; }
+.edel-orn { position: absolute; top: -20px; width: 34px; height: 240px; overflow: visible; pointer-events: none; opacity: 0.85; transition: filter 0.3s; }
+.edel-orn .b { fill: none; stroke: var(--ct); stroke-width: 4; }
+.edel-orn .t { fill: none; stroke: var(--ct); stroke-width: 1.5; }
+
+/* ── Firma ──────────────────────────────────────────────────── */
+.edel-powered {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  font-family: 'Nunito', sans-serif;
+  font-weight: 700;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  color: var(--edel-muted);
+}
+.edel-powered b { font-weight: 800; color: var(--edel-ink-soft); letter-spacing: 0.04em; }
+
+/* ── Cursor ✦ en TODAS las pantallas (lavanda; cian sobre lo clicable) ── */
+:root {
+  --edel-cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='-2 -2 28 28'%3E%3Cpath d='M12 0c1 7 5 11 12 12-7 1-11 5-12 12-1-7-5-11-12-12 7-1 11-5 12-12z' fill='%23e9dcff' stroke='%2314142e' stroke-width='1.6'/%3E%3C/svg%3E") 14 14, auto;
+  --edel-cursor-hover: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='-2 -2 28 28'%3E%3Cpath d='M12 0c1 7 5 11 12 12-7 1-11 5-12 12-1-7-5-11-12-12 7-1 11-5 12-12z' fill='%233fe3f5' stroke='%2314142e' stroke-width='1.6'/%3E%3C/svg%3E") 14 14, pointer;
+}
+
+html,
+body,
+#root,
+#root * {
+  cursor: var(--edel-cursor);
+}
+
+#root button,
+#root a,
+#root input,
+#root select,
+#root label,
+#root summary,
+#root [role='button'] {
+  cursor: var(--edel-cursor-hover);
+}
+
+#root button:disabled {
+  cursor: var(--edel-cursor);
+}

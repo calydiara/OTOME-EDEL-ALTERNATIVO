@@ -1,0 +1,94 @@
+.avatarWrap {
+  position: absolute;
+  bottom: 22px;
+  left: 56px;
+  z-index: 10;
+}
+
+.avatarRing {
+  width: 190px;
+  height: 190px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 5px solid #ffffff;
+  background: #f0f1f5;
+  box-shadow: 0 12px 30px rgba(10, 12, 22, 0.5);
+}
+
+.avatar {
+  width: 100%;
+  height: 200%;
+  object-fit: cover;
+  object-position: top center;
+  display: block;
+}
+
+/* Caja de pensamiento — burbuja flotante con cola de dos círculos,
+   teñida del color de énfasis de la protagonista activa */
+.bubble {
+  position: absolute;
+  left: 600px;
+  top: 575px;
+  transform: translateX(-50%);
+  width: 620px;
+  padding: 26px 34px;
+  border-radius: 34px;
+  box-shadow: 0 16px 40px rgba(10, 12, 22, 0.3);
+  z-index: 10;
+}
+
+.bubble::before {
+  content: '';
+  position: absolute;
+  left: 60px;
+  bottom: -14px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: inherit;
+}
+
+.bubble::after {
+  content: '';
+  position: absolute;
+  left: 40px;
+  bottom: -30px;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: inherit;
+  opacity: 0.85;
+}
+
+.text {
+  margin: 0;
+  font-family: var(--font-scene);
+  font-style: italic;
+  font-size: 20px;
+  line-height: 1.55;
+  text-align: center;
+  color: #3a3f4c;
+  max-height: 340px;
+  overflow-y: auto;
+}
+
+/* ── Móvil en horizontal: foto +30 %, burbuja a todo el ancho y texto +30 % ── */
+:global([data-mobile]) .avatarWrap {
+  left: 16px;
+  bottom: 16px;
+  transform: scale(1.3);
+  transform-origin: left bottom;
+}
+:global([data-mobile]) .bubble {
+  top: auto !important;
+  bottom: 16px;
+  left: 290px;
+  right: 16px;
+  width: auto;
+  transform: none;
+  padding: 24px 44px;
+  border-radius: 40px;
+}
+:global([data-mobile]) .bubble::before,
+:global([data-mobile]) .bubble::after { display: none; }
+:global([data-mobile]) .text { font-size: 26px; max-height: 330px; }

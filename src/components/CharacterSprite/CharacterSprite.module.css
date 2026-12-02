@@ -1,0 +1,46 @@
+.wrapper {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1;
+  transition: opacity 0.4s ease;
+  pointer-events: none;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.visible { opacity: 1; }
+.hidden  { opacity: 0; }
+
+/* Aparición suave (Soledad/Ayla en la escena final del especial): fundido
+   lento hacia el 50 % de opacidad, que se fija inline desde el store */
+.ghost { transition: opacity 1.4s ease; }
+
+/*
+ * El tamaño en pantalla sale del propio archivo, sin límites ni porcentajes.
+ * Los sprites se exportan para una pantalla de 1080 px de alto: el lienzo de
+ * 800 se ve ampliado ×1,35, así que cada sprite se muestra al 74 % de sus píxeles
+ * (1020 px de alto → 755 en el lienzo; 816 → 604).
+ */
+.sprite {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: none;
+  max-height: none;
+  transform: scale(0.74);
+  transform-origin: 50% 100%;
+  user-select: none;
+  vertical-align: bottom;
+}
+
+/* Apolo y criaturas pequeñas: se anclan por la izquierda */
+.small .sprite { transform-origin: 0 100%; }
+
+.small {
+  bottom: 140px;   /* flota sobre el cuadro de diálogo */
+  left: 62%;       /* ligeramente a la derecha del centro */
+  transform: none;
+}

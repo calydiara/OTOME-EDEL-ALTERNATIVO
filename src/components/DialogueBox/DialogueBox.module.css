@@ -1,0 +1,140 @@
+.box {
+  position: absolute;
+  top: 250px;
+  left: 72px;
+  width: 400px;
+  background: rgba(246, 247, 250, 0.92);
+  border-top: 4px solid transparent;
+  border-radius: 26px;
+  padding: 30px 34px;
+  z-index: 10;
+  cursor: pointer;
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  box-shadow: 0 18px 44px rgba(10, 12, 22, 0.4);
+  color: #2b2f3a;
+  font-family: var(--font-scene);
+}
+
+/* Cola de bocadillo — diamante en la esquina inferior derecha */
+.box::after {
+  content: '';
+  position: absolute;
+  right: 54px;
+  bottom: -16px;
+  width: 34px;
+  height: 34px;
+  background: rgba(246, 247, 250, 0.92);
+  transform: rotate(45deg);
+  border-radius: 6px;
+  box-shadow: 6px 6px 12px rgba(10, 12, 22, 0.14);
+}
+
+.name {
+  font-family: var(--font-ui);
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin: 0 0 10px;
+}
+
+.text {
+  margin: 0;
+  font-size: 21px;
+  color: #2b2f3a;
+  line-height: 1.55;
+  /* Solo si una frase es enorme: se desplaza dentro del cuadro */
+  max-height: 360px;
+  overflow-y: auto;
+}
+
+.arrow {
+  position: absolute;
+  bottom: 10px;
+  right: 16px;
+  font-size: 0.65rem;
+  color: rgba(43, 47, 58, 0.35);
+  animation: blink 1.2s infinite;
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.15; }
+}
+
+/* ── Narración / voz propia de la protagonista — misma barra inferior ─
+   (la narración se distingue por estar en cursiva y entre paréntesis,
+   sin oscurecer el fondo) ──────────────────────────────────────── */
+.ownVoiceBox {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  min-height: 76px;
+  display: flex;
+  align-items: center;
+  padding: 14px 40px 14px 300px;
+  border-top: 3px solid var(--accent);
+  background: linear-gradient(rgba(240, 242, 246, 0.9), rgba(228, 232, 239, 0.96));
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  cursor: pointer;
+  z-index: 9;
+}
+
+.ownVoiceText {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+  font-family: var(--font-scene);
+  flex: 1;
+  font-size: 22px;
+  line-height: 1.5;
+  color: #2b2f3a;
+  text-align: left;
+  white-space: pre-line;
+  max-height: 260px;
+  overflow-y: auto;
+  transition: color 0.2s ease;
+}
+
+.narrationText {
+  font-style: italic;
+  color: #4a4f5c;
+}
+
+.ownVoiceArrow {
+  position: relative;
+  z-index: 1;
+  display: block;
+  margin-top: 6px;
+  text-align: right;
+  font-size: 0.65rem;
+  color: rgba(43, 47, 58, 0.35);
+  animation: blink 1.2s infinite;
+  transition: color 0.2s ease;
+}
+
+/* ── Móvil en horizontal: cuadros a todo el ancho (junto a la foto) y texto +30 % ── */
+:global([data-mobile]) .box {
+  top: auto !important;
+  bottom: 16px;
+  left: 290px;
+  right: 16px;
+  width: auto;
+  padding: 22px 44px 26px;
+  border-radius: 30px;
+}
+:global([data-mobile]) .box::after { display: none; }
+:global([data-mobile]) .name { font-size: 18px; margin-bottom: 12px; }
+:global([data-mobile]) .text { font-size: 27px; max-height: 330px; }
+:global([data-mobile]) .ownVoiceBox {
+  left: 290px;
+  right: 16px;
+  bottom: 16px;
+  padding: 20px 44px;
+  border-radius: 30px;
+  min-height: 0;
+}
+:global([data-mobile]) .ownVoiceText { font-size: 25px; max-height: 320px; }

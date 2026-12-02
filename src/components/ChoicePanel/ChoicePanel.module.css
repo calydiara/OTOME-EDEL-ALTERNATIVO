@@ -1,0 +1,102 @@
+.panel {
+  position: absolute;
+  inset: 20px 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: safe center;
+  overflow-y: auto;
+  gap: 18px;
+  z-index: 10;
+}
+
+.decideLabel {
+  font-family: var(--font-ui);
+  font-weight: 700;
+  font-size: 12px;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.7);
+  margin: 0;
+}
+
+.question {
+  font-family: var(--font-scene);
+  font-size: 24px;
+  font-style: italic;
+  color: #f3ede0;
+  text-align: center;
+  margin: 0 0 14px;
+  max-width: 720px;
+  line-height: 1.4;
+}
+
+.choice {
+  position: relative;
+  flex-shrink: 0;
+  width: 620px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 18px 26px;
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: rgba(248, 249, 252, 0.95);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.4);
+  color: #2b2f3a;
+  font-family: var(--font-scene);
+  font-size: 19px;
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.18s ease, transform 0.15s ease;
+}
+
+.choice:hover {
+  background: #ffffff;
+  transform: translateY(-2px);
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.45);
+}
+
+.letterBadge {
+  flex-shrink: 0;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-ui);
+  font-weight: 800;
+  font-size: 15px;
+  color: #fff;
+}
+
+/* ── Móvil en horizontal: opciones a todo el ancho (junto a la foto) y texto +30 % ── */
+:global([data-mobile]) .panel {
+  left: 290px;
+  right: 16px;
+  bottom: 20px;
+  top: 20px;
+  width: auto;
+  gap: 14px;
+}
+:global([data-mobile]) .decideLabel { font-size: 16px; }
+:global([data-mobile]) .question { font-size: 31px; max-width: none; }
+:global([data-mobile]) .choice {
+  width: 100%;
+  padding: 20px 34px;
+  font-size: 25px;
+  border-radius: 20px;
+  gap: 18px;
+}
+:global([data-mobile]) .letterBadge { width: 44px; height: 44px; font-size: 20px; }
+
+/* Muchas opciones (p. ej. la pregunta del voto con seis NPCs): más compacto para que quepa */
+.compact { gap: 10px; }
+.compact .question { font-size: 21px; }
+.compact .choice { padding: 9px 22px; font-size: 18px; }
+.compact .letterBadge { width: 28px; height: 28px; font-size: 13px; }
+:global([data-mobile]) .compact { gap: 12px; }
+:global([data-mobile]) .compact .question { font-size: 27px; }
+:global([data-mobile]) .compact .choice { padding: 11px 30px; font-size: 23px; }
+:global([data-mobile]) .compact .letterBadge { width: 36px; height: 36px; font-size: 17px; }

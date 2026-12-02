@@ -1,0 +1,51 @@
+import { useGameStore } from '../store/gameStore'
+import { PROTAGONISTS } from '../constants/characters'
+import { ROUTE, routeOf } from '../constants/theme'
+import { getFirstScene } from '../constants/episodes'
+import { AltBar, EdelBackdrop } from './Edel/Edel'
+
+/** Ruta que se está mirando (si aún no se ha elegido ninguna, la de Soledad). */
+export function useRouteId() {
+  const id = useGameStore((s) => s.protagonistId)
+  return ROUTE[id] ? id : 'soledad'
+}
+
+/** Marco de las pantallas por ruta: colores de la ruta, barra y zona con scroll. */
+export function RouteScreen({ active, children }) {
+  const id = useRouteId()
+  const setScreen = useGameStore((s) => s.setScreen)
+  return (
+    <div className="alt-screen route-themed" style={routeOf(id).vars}>
+      <EdelBackdrop circuits={false} />
+      <div className="alt-scroll">{children}</div>
+      <AltBar active={active} back={{ to: 'protagonistSelect', label: 'Elegir protagonista' }} setScreen={setScreen} />
+    </div>
+  )
+}
+
+/** Selector «Ruta de Sara · Soledad / Ruta de Isa · Ayla». */
+export function RouteTabs() {
+  const id = useRouteId()
+  const selectProtagonist = useGameStore((s) => s.selectProtagonist)
+  return (
+    <div className="alt-routes">
+      {PROTAGONISTS.map((p) => (
+        <button key={p.id} aria-pressed={p.id === id} onClick={() => selectProtagonist(p.id)}>
+          Ruta de {ROUTE[p.id].player} · {ROUTE[p.id].name}
+        </button>
+      ))}
+    </div>
+  )
+}
+
+/** Empieza un episodio en la ruta que se está mirando. */
+export function usePlayEpisode() {
+  const id = useRouteId()
+  return (ep) => {
+    const s = useGameStore.getState()
+    s.selectProtagonist(id)
+    s.setSelectedEpisode(ep)
+    s.setScene(getFirstScene(ep, id))
+    s.setScreen('game')
+  }
+}

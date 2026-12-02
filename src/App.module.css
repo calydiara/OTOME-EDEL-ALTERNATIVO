@@ -1,0 +1,80 @@
+.viewport {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: var(--game-width);
+  height: var(--game-height);
+  overflow: hidden;
+  background: #0a0814;
+  transform-origin: top left;
+}
+
+/* ── Aviso «gira el móvil» (solo teléfonos en vertical) ───────── */
+.rotateHint {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+.rotateSky { position: absolute; inset: 0; }
+
+.rotateBox {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 10px;
+}
+
+.rotateIcon {
+  width: 84px;
+  height: 84px;
+  fill: none;
+  stroke: #cfb2ff;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  animation: rotateWobble 2.4s ease-in-out infinite;
+}
+
+.rotateArrow { stroke: #cfb2ff; }
+
+@keyframes rotateWobble {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(-90deg); }
+}
+
+.rotateTitle {
+  margin: 8px 0 0;
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 700;
+  font-size: 34px;
+  color: #f4efff;
+  text-shadow: 0 0 18px rgba(207, 178, 255, 0.45);
+}
+
+.rotateText {
+  margin: 0 0 14px;
+  font-family: 'Gelasio', serif;
+  font-size: 16px;
+  color: #c9c3e6;
+}
+
+.rotateBtn {
+  padding: 12px 28px;
+  font-size: 14px;
+}
+
+/* ── Móvil en horizontal: las pantallas de menú se ven un 30 % más grandes ── */
+.menuZoom {
+  position: absolute;
+  inset: 0;
+}
+:global([data-mobile]) .menuZoom { zoom: 1.3; }
+/* La portada del POV tiene mucho contenido en vertical: un poco menos de zoom para que no se pise con la cabecera */
+:global([data-mobile]) .menuZoomSoft { zoom: 1.15; }

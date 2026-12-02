@@ -1,0 +1,85 @@
+/*
+ * Avisos previos al episodio (especial privado / POV de NPC): minimalistas.
+ * Solo dos tipografías: título (Cormorant Garamond) y cuerpo (Gelasio).
+ */
+.screen {
+  position: absolute;
+  inset: 0;
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #14142e;
+}
+
+.card {
+  width: 680px;
+  max-width: calc(100% - 80px);
+  padding: 34px 44px 30px;
+  background: #1b1b45;
+  border: 1px solid rgba(207, 178, 255, 0.28);
+  color: rgba(244, 239, 255, 0.78);
+  font-family: 'Gelasio', serif;
+  font-size: 15px;
+  line-height: 1.6;
+  text-align: left;
+}
+
+.card p {
+  margin: 0 0 10px;
+}
+
+.title {
+  margin: 0 0 18px;
+  text-align: center;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 36px;
+  font-weight: 700;
+  line-height: 1;
+  color: #f4efff;
+}
+
+/* Línea pequeña sobre el título (p. ej. «✦ Episodio especial ✦») */
+.kicker {
+  margin: 0 0 10px !important;
+  text-align: center;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #cfb2ff;
+}
+
+.card b { color: #f4efff; }
+
+.btn {
+  display: block;
+  margin: 22px auto 0;
+  padding: 12px 40px;
+  border: 1px solid rgba(207, 178, 255, 0.55);
+  background: transparent;
+  color: #f4efff;
+  font-family: 'Gelasio', serif;
+  font-size: 15px;
+  font-weight: 700;
+  transition: background 0.2s, border-color 0.2s;
+}
+
+.btn:hover {
+  background: rgba(207, 178, 255, 0.14);
+  border-color: #cfb2ff;
+}
+
+/* ── Móvil en horizontal: aviso a todo el ancho y texto +30 % ── */
+:global([data-mobile]) .card {
+  width: calc(100% - 64px);
+  max-width: none;
+  padding: 40px 56px 36px;
+  font-size: 20px;
+}
+:global([data-mobile]) .title { font-size: 47px; }
+:global([data-mobile]) .kicker { font-size: 16px; }
+:global([data-mobile]) .btn { font-size: 20px; padding: 14px 52px; }
+:global([data-mobile]) .confirmSub { font-size: 18px; }
+:global([data-mobile]) .confirmYes,
+:global([data-mobile]) .confirmNo { font-size: 18px; padding: 14px 38px; }

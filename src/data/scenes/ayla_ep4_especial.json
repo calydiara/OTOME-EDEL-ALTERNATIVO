@@ -1,0 +1,4845 @@
+{
+  "id": "ayla_ep4_especial",
+  "title": "Cuarta Pared",
+  "background": "piso_franco_habitacion",
+  "resetFlags": true,
+  "nodes": [
+    {
+      "id": "s1_01",
+      "type": "narration",
+      "character": null,
+      "background": "piso_franco_habitacion",
+      "text": "Domingo, 12:00 · Piso franco\nParedes grises. Ventanas cerradas. Ayla se despierta con el pelo revuelto y la cabeza a punto de partirse.",
+      "next": "s1_02"
+    },
+    {
+      "id": "s1_02",
+      "type": "thought",
+      "character": null,
+      "protagonistExpression": "sad",
+      "text": "Las doce. La fiesta del fuerte. Los cuerpos. La sustancia verde. Frey sentado junto a mi cama hasta que me dormí.",
+      "next": "s1_03"
+    },
+    {
+      "id": "s1_03",
+      "type": "thought",
+      "character": null,
+      "protagonistExpression": "neutral",
+      "text": "Necesito un café y saber si Soledad está bien.",
+      "next": "s1_04"
+    },
+    {
+      "id": "s1_04",
+      "type": "narration",
+      "character": null,
+      "background": "piso_franco_salon_dia",
+      "text": "Va al salón y se sienta en el sofá a esperar que quede libre el baño. Se oye la ducha.",
+      "next": "s2_01"
+    },
+    {
+      "id": "s2_01",
+      "type": "narration",
+      "character": null,
+      "background": "pantalla_negra",
+      "text": "Ayla cierra los ojos un segundo y la habitación se mueve. No es un terremoto. Es otra cosa.",
+      "next": "s2_02"
+    },
+    {
+      "id": "s2_02",
+      "type": "narration",
+      "character": null,
+      "text": "Por encima de su cabeza pasa algo enorme, sin ruido: el remolque de un tráiler, volando como si fuera de papel. Luego otro.",
+      "next": "s2_03"
+    },
+    {
+      "id": "s2_03",
+      "type": "thought",
+      "character": null,
+      "protagonistExpression": "fear",
+      "text": "Esto lo he visto. Esto lo he soñado. Primero era yo, buscando a mi familia con mi hermana. Luego era Ayla, buscando a todos. Y Soledad no respondía…",
+      "next": "s2_04"
+    },
+    {
+      "id": "s2_04",
+      "type": "narration",
+      "character": null,
+      "glitch": true,
+      "portrait": "isa",
+      "text": "La realidad se congela. Una franja de estática cruza la imagen con un zumbido de cinta rebobinada. El círculo de la protagonista se apaga y se vuelve a encender.",
+      "next": "s2_05"
+    },
+    {
+      "id": "s2_05",
+      "type": "thought",
+      "character": null,
+      "protagonistExpression": "neutral",
+      "text": "…Un momento. Yo no soy Ayla. Soy Isa. Llevo el pijama de Ayla y estoy sentada en el sofá del piso franco del episodio 4. El de las paredes crema. El de la peli de dibujos.",
+      "next": "s2_06"
+    },
+    {
+      "id": "s2_06",
+      "type": "thought",
+      "character": null,
+      "protagonistExpression": "neutral",
+      "text": "Vale. Vamos a calmarnos. Respira. Es el sueño de julio, pero en versión ampliada. Lo importante es encontrar a Soledad. O a Sara. A quien salga.",
+      "next": "s2_07"
+    },
+    {
+      "id": "s2_07",
+      "type": "narration",
+      "character": null,
+      "background": "piso_franco_salon_dia",
+      "activeCharacter": "soledad",
+      "text": "12:25 · Salón\nSe abre la puerta del baño y sale Soledad, vestida y con el pelo húmedo. Se queda congelada a medio pasillo, como si acabara de ver un fantasma.",
+      "next": "s2_08"
+    },
+    {
+      "id": "s2_08",
+      "type": "narration",
+      "character": null,
+      "activeCharacter": "sara",
+      "glitch": true,
+      "text": "La imagen de Soledad vibra como una señal mal sintonizada. Cuando se estabiliza, en el pasillo hay otra persona.",
+      "next": "s2_09"
+    },
+    {
+      "id": "s2_09",
+      "type": "thought",
+      "character": null,
+      "protagonistExpression": "neutral",
+      "text": "Esa cara de «esto es una conspiración y lo voy a demostrar»… la conozco.",
+      "next": "s2_10"
+    },
+    {
+      "id": "s2_10",
+      "type": "dialogue",
+      "character": null,
+      "text": "¿Sara?",
+      "activeCharacter": "sara",
+      "next": "s2_11"
+    },
+    {
+      "id": "s2_11",
+      "type": "dialogue",
+      "character": "sara",
+      "expression": "neutral",
+      "text": "¿Isa? ¿Qué haces tú aquí?",
+      "next": "s2_12"
+    },
+    {
+      "id": "s2_12",
+      "type": "dialogue",
+      "character": null,
+      "text": "¿Que qué hago yo aquí? ¿Qué haces tú en EDEL?",
+      "activeCharacter": "sara",
+      "next": "s2_13"
+    },
+    {
+      "id": "s2_13",
+      "type": "dialogue",
+      "character": "sara",
+      "expression": "neutral",
+      "text": "¡Lo mismo que tú! Tía, llevas el pijama de Ayla.",
+      "next": "s2_14"
+    },
+    {
+      "id": "s2_14",
+      "type": "dialogue",
+      "character": null,
+      "text": "Ya lo sé, me queda enorme. Y hace un segundo tenía rizos, te lo juro.",
+      "activeCharacter": "sara",
+      "next": "s2_15"
+    },
+    {
+      "id": "s2_15",
+      "type": "thought",
+      "character": null,
+      "protagonistExpression": "neutral",
+      "text": "Por lo menos la he encontrado. En el sueño no la encontraba. Punto para la realidad. O para lo que sea esto.",
+      "next": "s2_16"
+    },
+    {
+      "id": "s2_16",
+      "type": "choice",
+      "character": null,
+      "text": "Sara está a punto de hiperventilar. ¿Qué haces?",
+      "choices": [
+        {
+          "label": "«Vale, vamos a calmarnos. Me ducho y lo hablamos con un café.»",
+          "affinityChanges": {},
+          "set": {
+            "ayl_esp_d01": "A"
+          },
+          "flag": "isa_ancla",
+          "next": "s2b1_1"
+        },
+        {
+          "label": "«Gracias. Cuando te cambies, hablamos.» (La frase de Ayla en la partida, sin querer.)",
+          "affinityChanges": {},
+          "set": {
+            "ayl_esp_d01": "B"
+          },
+          "flag": "isa_frase_de_ayla",
+          "next": "s2b2_1"
+        },
+        {
+          "label": "«Te juro que esto lo soñé.»",
+          "affinityChanges": {},
+          "set": {
+            "ayl_esp_d01": "C"
+          },
+          "flag": "isa_sueno",
+          "next": "s2b3_1"
+        }
+      ]
+    },
+    {
+      "id": "s2b1_1",
+      "type": "dialogue",
+      "character": null,
+      "text": "Vale, vamos a calmarnos. Me ducho y lo hablamos con un café.",
+      "activeCharacter": "sara",
+      "next": "s2_17"
+    },
+    {
+      "id": "s2b2_1",
+      "type": "dialogue",
+      "character": null,
+      "text": "Gracias. Cuando te cambies, hablamos.",
+      "activeCharacter": "sara",
+      "next": "s2b2_2"
+    },
+    {
+      "id": "s2b2_2",
+      "type": "dialogue",
+      "character": "sara",
+      "expression": "neutral",
+      "text": "¿Por qué has dicho eso? ¡Eso lo dice Ayla en la partida!",
+      "next": "s2b2_3"
+    },
+    {
+      "id": "s2b2_3",
+      "type": "dialogue",
+      "character": null,
+      "text": "Me ha salido solo. Bueno, lo hablamos en la cocina.",
+      "activeCharacter": "sara",
+      "next": "s2_17"
+    },
+    {
+      "id": "s2b3_1",
+      "type": "dialogue",
+      "character": null,
+      "text": "Te juro que esto lo soñé.",
+      "activeCharacter": "sara",
+      "next": "s2b3_2"
+    },
+    {
+      "id": "s2b3_2",
+      "type": "dialogue",
+      "character": "sara",
+      "expression": "neutral",
+      "text": "No me digas eso ahora, por favor.",
+      "next": "s2_17"
+    },
+    {
+      "id": "s2_17",
+      "type": "narration",
+      "character": null,
+      "text": "Isa se ducha y van a la cocina.",
+      "next": "s3_01"
+    },
+    {
+      "id": "s3_01",
+      "type": "narration",
+      "character": null,
+      "background": "piso_franco_cocina_dia",
+      "activeCharacter": "sara",
+      "text": "13:00 · Cocina\nLa nevera está surtida: embutidos, yogures, fruta, leche, batidos.",
+      "next": "s3_02"
+    },
+    {
+      "id": "s3_02",
+      "type": "dialogue",
+      "character": "sara",
+      "expression": "neutral",
+      "text": "Hay de todo. Demasiado de todo. ¿Quién llena una nevera así si no sabe que vamos a estar mucho tiempo?",
+      "next": "s3_03"
+    },
+    {
+      "id": "s3_03",
+      "type": "dialogue",
+      "character": null,
+      "text": "Alguien que no quiere que pasemos hambre.",
+      "activeCharacter": "sara",
+      "next": "s3_04"
+    },
+    {
+      "id": "s3_04",
+      "type": "dialogue",
+      "character": "sara",
+      "expression": "neutral",
+      "text": "O alguien que no quiere que salgamos.",
+      "next": "s3_05"
+    },
+    {
+      "id": "s3_05",
+      "type": "thought",
+      "character": null,
+      "protagonistExpression": "neutral",
+      "text": "Hay batidos. Podría ser peor.",
+      "next": "s3_06"
+    },
+    {
+      "id": "s3_06",
+      "type": "narration",
+      "character": null,
+      "activeCharacter": "sara",
+      "text": "Preparan sándwiches y café con leche y se sientan.",
+      "next": "s3_07"
+    },
+    {
+      "id": "s3_07",
+      "type": "dialogue",
+      "character": null,
+      "text": "A ver. Repasamos. Anoche me fui a dormir en mi casa, como siempre. Y me he despertado aquí, dentro de una partida que ya jugamos.",
+      "activeCharacter": "sara",
+      "next": "s3_08"
+    },
+    {
+      "id": "s3_08",
+      "type": "dialogue",
+      "character": "sara",
+      "expression": "neutral",
+      "text": "Dentro del episodio 4. El del piso franco. Que sabemos cómo va: hoy película, mañana interrogatorio, el colgante…",
+      "next": "s3_09"
+    },
+    {
+      "id": "s3_09",
+      "type": "dialogue",
+      "character": null,
+      "text": "Pues entonces tenemos ventaja. Nadie sabe que no somos ellas.",
+      "activeCharacter": "sara",
+      "next": "s3_10"
+    },
+    {
+      "id": "s3_10",
+      "type": "dialogue",
+      "character": "sara",
+      "expression": "neutral",
+      "text": "¿Y qué decimos cuando nos interroguen? «Hola, somos de otra dimensión».",
+      "next": "s3_11"
+    },
+    {
+      "id": "s3_11",
+      "type": "dialogue",
+      "character": null,
+      "text": "Lo mismo que dijeron Soledad y Ayla: lo básico, sin detalles. Y fingimos que somos ellas.",
+      "activeCharacter": "sara",
+      "next": "s3_12"
+    },
+    {
+      "id": "s3_12",
+      "type": "dialogue",
+      "character": "sara",
+      "expression": "neutral",
+      "text": "Yo no sé fingir que soy Soledad. Soledad se disculpa cada dos frases.",
+      "next": "s3_13"
+    },
+    {
+      "id": "s3_13",
+      "type": "dialogue",
+      "character": null,
+      "text": "Pues te disculpas cada dos frases. Fácil.",
+      "activeCharacter": "sara",
+      "next": "s3_14"
+    },
+    {
+      "id": "s3_14",
+      "type": "thought",
+      "character": null,
+      "protagonistExpression": "neutral",
+      "text": "Y yo tengo que fingir que soy Ayla: valiente, directa y con un ligero acento nórdico. Yo, que antes de abrir una puerta prefiero hacer una lista de pros y contras.",
+      "next": "s3_15"
+    },
+    {
+      "id": "s3_15",
+      "type": "dialogue",
+      "character": null,
+      "text": "¿Te acuerdas de cuando fuimos a Guadalajara y vimos el fuerte de día?",
+      "activeCharacter": "sara",
+      "next": "s3_16"
+    },
+    {
+      "id": "s3_16",
+      "type": "dialogue",
+      "character": "sara",
+      "expression": "neutral",
+      "text": "Siii. Dijiste que no te metías ahí ni loca.",
+      "next": "s3_17"
+    },
+    {
+      "id": "s3_17",
+      "type": "dialogue",
+      "character": null,
+      "text": "«Ni persiguiendo a Grace.» Lo dije literal. Y mírame, durmiendo en el piso franco de los sospechosos.",
+      "activeCharacter": "sara",
+      "next": "s3_18"
+    },
+    {
+      "id": "s3_18",
+      "type": "dialogue",
+      "character": "sara",
+      "expression": "neutral",
+      "text": "¡Y vimos a Ryan! A Ryan de carne y hueso.",
+      "next": "s3_19"
+    },
+    {
+      "id": "s3_19",
+      "type": "dialogue",
+      "character": null,
+      "text": "En patinete. (Se ríe.) El Ryan de saldo.",
+      "activeCharacter": "sara",
+      "next": "s3_20"
+    },
+    {
+      "id": "s3_20",
+      "type": "thought",
+      "character": null,
+      "protagonistExpression": "neutral",
+      "text": "Ya está pensando que el del patinete era una fisura. Le veo la cara. Le doy diez minutos para tener una teoría.",
+      "next": "s3_21"
+    },
+    {
+      "id": "s3_21",
+      "type": "dialogue",
+      "character": "sara",
+      "expression": "neutral",
+      "text": "Isa. ¿Y tu sueño?",
+      "next": "s3_22"
+    },
+    {
+      "id": "s3_22",
+      "type": "dialogue",
+      "character": null,
+      "text": "¿Cuál?",
+      "activeCharacter": "sara",
+      "next": "s3_23"
+    },
+    {
+      "id": "s3_23",
+      "type": "dialogue",
+      "character": "sara",
+      "expression": "neutral",
+      "text": "El de julio. La catástrofe, los tráileres volando… Empezabas siendo tú y acababas siendo Ayla.",
+      "next": "s3_24"
+    },
+    {
+      "id": "s3_24",
+      "type": "dialogue",
+      "character": null,
+      "text": "…y buscaba a Soledad, y Soledad no respondía.",
+      "activeCharacter": "sara",
+      "next": "s3_25"
+    },
+    {
+      "id": "s3_25",
+      "type": "narration",
+      "character": null,
+      "activeCharacter": "sara",
+      "text": "Silencio. El café se enfría.",
+      "next": "s3_26"
+    },
+    {
+      "id": "s3_26",
+      "type": "thought",
+      "character": null,
+      "protagonistExpression": "neutral",
+      "text": "No le digo que hace media hora he vuelto a ver los tráileres. Si se lo digo, le monto la conspiración entera en bandeja.",
+      "next": "s3_27"
+    },
+    {
+      "id": "s3_27",
+      "type": "dialogue",
+      "character": "sara",
+      "expression": "neutral",
+      "text": "Pues ya me has encontrado. En un piso franco. Genial.",
+      "next": "s3_28"
+    },
+    {
+      "id": "s3_28",
+      "type": "dialogue",
+      "character": null,
+      "text": "Por lo menos no salen volando tráileres.",
+      "activeCharacter": "sara",
+      "next": "s3_29"
+    },
+    {
+      "id": "s3_29",
+      "type": "dialogue",
+      "character": "sara",
+      "expression": "neutral",
+      "text": "Todavía.",
+      "next": "s3_30"
+    },
+    {
+      "id": "s3_30",
+      "type": "dialogue",
+      "character": null,
+      "text": "Y yo *** *** *** ***. Mira, por *** *** *** ***.",
+      "activeCharacter": "sara",
+      "next": "s3_31"
+    },
+    {
+      "id": "s3_31",
+      "type": "thought",
+      "character": null,
+      "protagonistExpression": "neutral",
+      "text": "Aunque si *** *** *** ***.",
+      "next": "s3_32"
+    },
+    {
+      "id": "s3_32",
+      "type": "dialogue",
+      "character": "sara",
+      "expression": "sad",
+      "text": "Y yo, *** *** ***… ni curro *** *** *** ***. No te *** *** *** ***.",
+      "next": "s3_32b"
+    },
+    {
+      "id": "s3_32b",
+      "type": "thought",
+      "character": null,
+      "protagonistExpression": "sad",
+      "text": "Lo dice *** *** *** ***. Y yo *** *** *** ***».",
+      "next": "s3_32c"
+    },
+    {
+      "id": "s3_32c",
+      "type": "dialogue",
+      "character": null,
+      "text": "Ya *** ***. Cuando acabe *** *** *** ***?",
+      "activeCharacter": "sara",
+      "next": "s3_33"
+    },
+    {
+      "id": "s3_33",
+      "type": "dialogue",
+      "character": null,
+      "text": "¿Habrá wifi?",
+      "activeCharacter": "sara",
+      "next": "s3_34"
+    },
+    {
+      "id": "s3_34",
+      "type": "dialogue",
+      "character": "sara",
+      "expression": "neutral",
+      "text": "Si no hay wifi no podemos avisar a C***. Y si no podemos avisar a C***… a lo mejor es porque C*** no quiere que la avisemos.",
+      "next": "s3_35"
+    },
+    {
+      "id": "s3_35",
+      "type": "dialogue",
+      "character": null,
+      "text": "O porque es un piso franco y no ponen wifi. Le preguntamos al policía de la puerta.",
+      "activeCharacter": "sara",
+      "next": "s4_01"
+    },
+    {
+      "id": "s4_01",
+      "type": "narration",
+      "character": null,
+      "background": "piso_franco_dia",
+      "activeCharacter": "sara",
+      "text": "13:40 · Puerta del piso\nSara mira por la mirilla y abre la puerta lo justo.",
+      "next": "s4_02"
+    },
+    {
+      "id": "s4_02",
+      "type": "narration",
+      "character": null,
+      "activeCharacter": "jackson",
+      "text": "En el hueco de la puerta aparece el policía de la partida.",
+      "next": "s4_03"
+    },
+    {
+      "id": "s4_03",
+      "type": "narration",
+      "character": null,
+      "activeCharacter": "persona_j",
+      "glitch": true,
+      "text": "El policía levanta la cabeza y su cara tiembla como una tele vieja. La señal se pierde un instante y vuelve con otra persona.",
+      "next": "s4_04"
+    },
+    {
+      "id": "s4_04",
+      "type": "thought",
+      "character": null,
+      "protagonistExpression": "neutral",
+      "text": "…¿J***? ¿El novio *** *** *** ***? Vale. Esto es *** *** *** ***. No *** ***. Eres ***.",
+      "next": "s4_05"
+    },
+    {
+      "id": "s4_05",
+      "type": "dialogue",
+      "character": "sara",
+      "expression": "neutral",
+      "text": "Buenos días. Perdona que te moleste. ¿Han llegado ya nuestros compañeros?",
+      "next": "s4_06"
+    },
+    {
+      "id": "s4_06",
+      "type": "dialogue",
+      "character": "persona_j",
+      "expression": "neutral",
+      "text": "Los dos del hospital no van a venir. Estaban inconscientes, así que no son sospechosos. Solo estaréis vosotras y vuestra compañera Grace.",
+      "next": "s4_07"
+    },
+    {
+      "id": "s4_07",
+      "type": "dialogue",
+      "character": null,
+      "text": "¿Podemos avisar a nuestros padres?",
+      "activeCharacter": "persona_j",
+      "next": "s4_08"
+    },
+    {
+      "id": "s4_08",
+      "type": "dialogue",
+      "character": "persona_j",
+      "expression": "neutral",
+      "text": "La comisaría ya se está encargando.",
+      "next": "s4_09"
+    },
+    {
+      "id": "s4_09",
+      "type": "thought",
+      "character": null,
+      "protagonistExpression": "neutral",
+      "text": "Mi madre se va a enterar de que estoy en un piso franco y me va a decir que me lleve chaqueta.",
+      "next": "s4_10"
+    },
+    {
+      "id": "s4_10",
+      "type": "dialogue",
+      "character": null,
+      "text": "¿Y cuándo declaramos?",
+      "activeCharacter": "persona_j",
+      "next": "s4_11"
+    },
+    {
+      "id": "s4_11",
+      "type": "dialogue",
+      "character": "persona_j",
+      "expression": "neutral",
+      "text": "No hay fecha todavía. Esto va como los turnos de mi novia: hoy te dicen una cosa y mañana otra.",
+      "next": "s4_12"
+    },
+    {
+      "id": "s4_12",
+      "type": "dialogue",
+      "character": "sara",
+      "expression": "neutral",
+      "text": "Perdona… ¿y hay wifi?",
+      "next": "s4_13"
+    },
+    {
+      "id": "s4_13",
+      "type": "dialogue",
+      "character": "persona_j",
+      "expression": "neutral",
+      "text": "No.",
+      "next": "s4_14"
+    },
+    {
+      "id": "s4_14",
+      "type": "narration",
+      "character": null,
+      "activeCharacter": "sara",
+      "text": "J*** vuelve a sus papeles. Sara cierra la puerta.",
+      "next": "s4_15"
+    },
+    {
+      "id": "s4_15",
+      "type": "dialogue",
+      "character": "sara",
+      "expression": "neutral",
+      "text": "¿Tú también has visto a J***?",
+      "next": "s4_16"
+    },
+    {
+      "id": "s4_16",
+      "type": "dialogue",
+      "character": null,
+      "text": "Con su cara de «me estoy guardando mi opinión». Sí.",
+      "activeCharacter": "sara",
+      "next": "s4_17"
+    },
+    {
+      "id": "s4_17",
+      "type": "dialogue",
+      "character": "sara",
+      "expression": "neutral",
+      "text": "¿Y por qué vemos a J*** si es el policía de la partida?",
+      "next": "s4_18"
+    },
+    {
+      "id": "s4_18",
+      "type": "dialogue",
+      "character": null,
+      "text": "No lo sé. Pero has pedido perdón tres veces. Ya te sale lo de Soledad.",
+      "activeCharacter": "sara",
+      "next": "s5_01"
+    },
+    {
+      "id": "s5_01",
+      "type": "narration",
+      "character": null,
+      "background": "piso_franco_salon_dia",
+      "activeCharacter": "silueta_hombre",
+      "text": "14:15 · Salón\nEn el sofá del fondo duerme la chica del pelo negro. Grace. Llaman a la puerta y entra un enfermero con un maletín.",
+      "next": "s5_02"
+    },
+    {
+      "id": "s5_02",
+      "type": "narration",
+      "character": null,
+      "activeCharacter": "silueta_hombre",
+      "text": "El enfermero se agacha junto a Grace y le busca el pulso.",
+      "next": "s5_03"
+    },
+    {
+      "id": "s5_03",
+      "type": "narration",
+      "character": null,
+      "activeCharacter": "persona_l",
+      "glitch": true,
+      "text": "Una luz de fluorescente parpadea donde no hay ningún fluorescente. Cuando vuelve, el enfermero tiene una cara conocida.",
+      "next": "s5_04"
+    },
+    {
+      "id": "s5_04",
+      "type": "thought",
+      "character": null,
+      "protagonistExpression": "neutral",
+      "text": "…¿L***? La prima *** *** *** ***. L*** *** ***. No debería *** ***.",
+      "next": "s5_05"
+    },
+    {
+      "id": "s5_05",
+      "type": "dialogue",
+      "character": "persona_l",
+      "expression": "neutral",
+      "text": "Tiene la tensión baja. Necesita descansar.",
+      "next": "s5_06"
+    },
+    {
+      "id": "s5_06",
+      "type": "dialogue",
+      "character": "sara",
+      "expression": "neutral",
+      "text": "Perdona… ¿te conozco?",
+      "next": "s5_07"
+    },
+    {
+      "id": "s5_07",
+      "type": "dialogue",
+      "character": "persona_l",
+      "expression": "neutral",
+      "text": "No creo, prima. (Pausa.) Señorita. Perdone. Llevo muchas horas de guardia.",
+      "next": "s5_08"
+    },
+    {
+      "id": "s5_08",
+      "type": "thought",
+      "character": null,
+      "protagonistExpression": "neutral",
+      "text": "«Prima». Se le ha escapado. Es un recuerdo haciendo de enfermero.",
+      "next": "s5_09"
+    },
+    {
+      "id": "s5_09",
+      "type": "narration",
+      "character": null,
+      "activeCharacter": "grace",
+      "text": "Grace se mueve en el sofá. Abre los ojos y se incorpora.",
+      "next": "s5_10"
+    },
+    {
+      "id": "s5_10",
+      "type": "dialogue",
+      "character": "grace",
+      "expression": "surprised",
+      "text": "¿Qué ha pasado? Yo estaba de fiesta. ¿Qué hago aquí?",
+      "next": "s5_11"
+    },
+    {
+      "id": "s5_11",
+      "type": "narration",
+      "character": null,
+      "activeCharacter": "grace",
+      "text": "Isa parpadea.",
+      "next": "s5_12"
+    },
+    {
+      "id": "s5_12",
+      "type": "narration",
+      "character": null,
+      "activeCharacter": "persona_a",
+      "glitch": true,
+      "text": "Es solo un parpadeo. Pero cuando Isa abre los ojos, la chica del sofá ya no es Grace.",
+      "next": "s5_13"
+    },
+    {
+      "id": "s5_13",
+      "type": "thought",
+      "character": null,
+      "protagonistExpression": "neutral",
+      "text": "…¿A***? Hacía muchísimo *** *** *** ***. Desde que *** *** *** ***. Apenas le *** *** *** ***.",
+      "next": "s5_14"
+    },
+    {
+      "id": "s5_14",
+      "type": "narration",
+      "character": null,
+      "activeCharacter": "persona_a",
+      "text": "Isa mira *** ***. Sara está *** *** *** ***. A ella *** *** *** ***.",
+      "next": "s5_15"
+    },
+    {
+      "id": "s5_15",
+      "type": "narration",
+      "character": null,
+      "activeCharacter": "persona_a",
+      "text": "A*** *** ***. Y ***. Una sonrisa *** *** *** ***.",
+      "next": "s5_16"
+    },
+    {
+      "id": "s5_16",
+      "type": "dialogue",
+      "character": "persona_a",
+      "expression": "neutral",
+      "text": "¡Hola! Ay, *** ***. Me duele *** *** *** ***.",
+      "next": "s5_17"
+    },
+    {
+      "id": "s5_17",
+      "type": "dialogue",
+      "character": "persona_a",
+      "expression": "neutral",
+      "text": "Oye, ¿lo *** *** *** ***? No me *** *** *** ***.",
+      "next": "s5_18"
+    },
+    {
+      "id": "s5_18",
+      "type": "thought",
+      "character": null,
+      "protagonistExpression": "neutral",
+      "text": "«En menos *** *** ***». Para ella *** *** *** ***. Es la *** *** ***. La de *** *** ***.",
+      "next": "s5_19"
+    },
+    {
+      "id": "s5_19",
+      "type": "dialogue",
+      "character": "persona_a",
+      "expression": "neutral",
+      "text": "He mirado *** *** *** ***. Por eso *** *** *** ***. Y C*** *** *** ***…",
+      "next": "s5_20"
+    },
+    {
+      "id": "s5_20",
+      "type": "dialogue",
+      "character": "persona_a",
+      "expression": "neutral",
+      "text": "Dice que *** *** *** ***. Bueno, una *** *** *** ***. (Se ríe.) *** *** *** ***.",
+      "next": "s5_21"
+    },
+    {
+      "id": "s5_21",
+      "type": "choice",
+      "character": null,
+      "text": "A*** os *** *** *** ***. ¿Qué ***?",
+      "choices": [
+        {
+          "label": "(Hacer de *** *** *** ***.»",
+          "affinityChanges": {},
+          "set": {
+            "ayl_esp_d02": "A"
+          },
+          "flag": "isa_hace_de_ayla",
+          "next": "s5b4_1"
+        },
+        {
+          "label": "(Seguirle el *** *** *** ***.»",
+          "affinityChanges": {},
+          "set": {
+            "ayl_esp_d02": "B"
+          },
+          "flag": "isa_sigue_el_rollo",
+          "next": "s5b5_1"
+        },
+        {
+          "label": "(Mirar a *** *** *** ***.)",
+          "affinityChanges": {},
+          "set": {
+            "ayl_esp_d02": "C"
+          },
+          "flag": "isa_espera_a_sara",
+          "next": "s5b6_1"
+        }
+      ]
+    },
+    {
+      "id": "s5b4_1",
+      "type": "dialogue",
+      "character": null,
+      "text": "Primero descansa, *** *** *** ***.",
+      "activeCharacter": "persona_a",
+      "next": "s5b4_2"
+    },
+    {
+      "id": "s5b4_2",
+      "type": "dialogue",
+      "character": "persona_a",
+      "expression": "neutral",
+      "text": "Vale, ***. Qué seria *** ***.",
+      "next": "s5_22"
+    },
+    {
+      "id": "s5b5_1",
+      "type": "dialogue",
+      "character": null,
+      "text": "Sí, sí, *** *** ***.",
+      "activeCharacter": "persona_a",
+      "next": "s5b5_2"
+    },
+    {
+      "id": "s5b5_2",
+      "type": "dialogue",
+      "character": "persona_a",
+      "expression": "neutral",
+      "text": "¡Ya ***! Ya le *** *** *** ***.",
+      "next": "s5_22"
+    },
+    {
+      "id": "s5b6_1",
+      "type": "narration",
+      "character": null,
+      "activeCharacter": "persona_a",
+      "text": "Sara le *** *** *** ***. Isa se *** *** *** ***.",
+      "next": "s5_22"
+    },
+    {
+      "id": "s5_22",
+      "type": "dialogue",
+      "character": "persona_a",
+      "expression": "neutral",
+      "text": "Y lo *** *** ***. Bueno, *** ***. Ya os *** *** *** ***.",
+      "next": "s5_23"
+    },
+    {
+      "id": "s5_23",
+      "type": "dialogue",
+      "character": null,
+      "text": "A***, ***. Acabas *** ***.",
+      "activeCharacter": "persona_a",
+      "next": "s5_24"
+    },
+    {
+      "id": "s5_24",
+      "type": "dialogue",
+      "character": "persona_a",
+      "expression": "neutral",
+      "text": "Si *** ***. (Se ríe.) *** *** *** ***.",
+      "next": "s5_25"
+    },
+    {
+      "id": "s5_25",
+      "type": "thought",
+      "character": null,
+      "protagonistExpression": "neutral",
+      "text": "«Hacía ***». Para ella, *** ***. Para *** ***.",
+      "next": "s5_26"
+    },
+    {
+      "id": "s5_26",
+      "type": "dialogue",
+      "character": "persona_l",
+      "expression": "neutral",
+      "text": "Te tomas *** *** *** ***. (Le da *** *** *** ***.",
+      "next": "s5_27"
+    },
+    {
+      "id": "s5_27",
+      "type": "dialogue",
+      "character": null,
+      "text": "Gracias.",
+      "activeCharacter": "persona_l",
+      "next": "s5_28"
+    },
+    {
+      "id": "s5_28",
+      "type": "thought",
+      "character": null,
+      "protagonistExpression": "neutral",
+      "text": "«La pelirroja». Eso lo ha dicho el enfermero, no L***. L*** me llamaría Isa.",
+      "next": "s5_29"
+    },
+    {
+      "id": "s5_29",
+      "type": "narration",
+      "character": null,
+      "text": "Isa se lleva la mano al pelo sin pensarlo. Por un segundo nota rizos entre los dedos. Luego, nada: su pelo liso de siempre.",
+      "next": "s5_30"
+    },
+    {
+      "id": "s5_30",
+      "type": "thought",
+      "character": null,
+      "protagonistExpression": "neutral",
+      "text": "Eso no ha sido L***. Eso ha sido Ayla.",
+      "next": "s5_31"
+    },
+    {
+      "id": "s5_31",
+      "type": "narration",
+      "character": null,
+      "activeCharacter": "persona_a",
+      "text": "A*** se *** *** *** ***. L*** recoge *** *** *** ***.",
+      "next": "s5_32"
+    },
+    {
+      "id": "s5_32",
+      "type": "thought",
+      "character": null,
+      "protagonistExpression": "neutral",
+      "text": "P***. Hacía un *** *** *** ***. S***, la *** *** ***. L***, el *** *** *** ***.",
+      "next": "s5_33"
+    },
+    {
+      "id": "s5_33",
+      "type": "dialogue",
+      "character": null,
+      "text": "(bajito) *** ***?",
+      "activeCharacter": "persona_a",
+      "next": "s5_34"
+    },
+    {
+      "id": "s5_34",
+      "type": "dialogue",
+      "character": "sara",
+      "expression": "neutral",
+      "text": "(bajito) Es *** *** *** ***. Habla como *** *** *** ***.",
+      "next": "s5_35"
+    },
+    {
+      "id": "s5_35",
+      "type": "dialogue",
+      "character": null,
+      "text": "Vale. Vamos *** ***. Para ella *** *** *** ***. Para la *** *** ***. Le seguimos *** *** *** ***.",
+      "activeCharacter": "sara",
+      "next": "s5_36"
+    },
+    {
+      "id": "s5_36",
+      "type": "thought",
+      "character": null,
+      "protagonistExpression": "neutral",
+      "text": "A Sara *** *** *** ***. Lo mío *** *** *** ***. Y no *** *** *** ***.",
+      "next": "s6_01"
+    },
+    {
+      "id": "s6_01",
+      "type": "narration",
+      "character": null,
+      "background": "piso_franco_salon_dia",
+      "activeCharacter": "sara",
+      "text": "17:00 · Salón\nHan comido, se han duchado y han revisado el piso tres veces. No queda nada que hacer.",
+      "next": "s6_02"
+    },
+    {
+      "id": "s6_02",
+      "type": "dialogue",
+      "character": "sara",
+      "expression": "neutral",
+      "text": "Vale, tenemos toda la tarde. Propuesta: pizza challenge.",
+      "next": "s6_03"
+    },
+    {
+      "id": "s6_03",
+      "type": "dialogue",
+      "character": null,
+      "text": "¿Sin pizza?",
+      "activeCharacter": "sara",
+      "next": "s6_04"
+    },
+    {
+      "id": "s6_04",
+      "type": "dialogue",
+      "character": "sara",
+      "expression": "neutral",
+      "text": "Esta noche pedimos. Gana la que se coma más trozos con piña.",
+      "next": "s6_05"
+    },
+    {
+      "id": "s6_05",
+      "type": "dialogue",
+      "character": "sara",
+      "expression": "neutral",
+      "text": "O un TikTok. «Un día en un piso franco». Lo grabamos ahora y lo subimos cuando volvamos.",
+      "next": "s6_06"
+    },
+    {
+      "id": "s6_06",
+      "type": "thought",
+      "character": null,
+      "protagonistExpression": "neutral",
+      "text": "Un TikTok. Somos sospechosas y quiere hacer un TikTok. Vamos a calmarnos.",
+      "next": "s6_07"
+    },
+    {
+      "id": "s6_07",
+      "type": "dialogue",
+      "character": null,
+      "text": "Sara, somos sospechosas. No vamos a subir un TikTok.",
+      "activeCharacter": "sara",
+      "next": "s6_08"
+    },
+    {
+      "id": "s6_08",
+      "type": "dialogue",
+      "character": null,
+      "text": "Yo propongo una peli. O el podcast de Jordi Wild, que tengo episodios descargados. O el capítulo de Cinco de Oros que tenemos pendiente.",
+      "activeCharacter": "sara",
+      "next": "s6_09"
+    },
+    {
+      "id": "s6_09",
+      "type": "dialogue",
+      "character": null,
+      "text": "Oye, ¿te has dado cuenta de que en la partida Soledad y Ayla casi no hablaban?",
+      "activeCharacter": "sara",
+      "next": "s6_10"
+    },
+    {
+      "id": "s6_10",
+      "type": "dialogue",
+      "character": "sara",
+      "expression": "neutral",
+      "text": "Normal. Ellas acababan de conocerse. Nosotras llevamos toda la vida sin callarnos.",
+      "next": "s6_11"
+    },
+    {
+      "id": "s6_11",
+      "type": "choice",
+      "character": null,
+      "text": "¿Qué ponéis?",
+      "choices": [
+        {
+          "label": "«Una peli de dibujos. Para desconectar.»",
+          "affinityChanges": {},
+          "set": {
+            "ayl_esp_d03": "A"
+          },
+          "flag": "isa_peli",
+          "next": "s6b7_1"
+        },
+        {
+          "label": "«El capítulo de Cinco de Oros.»",
+          "affinityChanges": {},
+          "set": {
+            "ayl_esp_d03": "B"
+          },
+          "flag": "isa_cinco_de_oros",
+          "next": "s6b8_1"
+        },
+        {
+          "label": "«Jordi Wild. A ver quién aguanta despierta.»",
+          "affinityChanges": {},
+          "set": {
+            "ayl_esp_d03": "C"
+          },
+          "flag": "isa_jordi_wild",
+          "next": "s6b9_1"
+        },
+        {
+          "label": "«Vale, el TikTok. Pero sin que se me vea la cara.»",
+          "affinityChanges": {},
+          "set": {
+            "ayl_esp_d03": "D"
+          },
+          "flag": "isa_tiktok",
+          "next": "s6b10_1"
+        }
+      ]
+    },
+    {
+      "id": "s6b7_1",
+      "type": "dialogue",
+      "character": null,
+      "text": "Una peli de dibujos. Para desconectar.",
+      "activeCharacter": "sara",
+      "next": "s6b7_2"
+    },
+    {
+      "id": "s6b7_2",
+      "type": "narration",
+      "character": null,
+      "activeCharacter": "sara",
+      "text": "Lo ponen. Se acomodan en el sofá.",
+      "next": "s6_12"
+    },
+    {
+      "id": "s6b8_1",
+      "type": "dialogue",
+      "character": null,
+      "text": "El capítulo de Cinco de Oros.",
+      "activeCharacter": "sara",
+      "next": "s6b8_2"
+    },
+    {
+      "id": "s6b8_2",
+      "type": "narration",
+      "character": null,
+      "activeCharacter": "sara",
+      "text": "Lo ponen. Se acomodan en el sofá.",
+      "next": "s6_12"
+    },
+    {
+      "id": "s6b9_1",
+      "type": "dialogue",
+      "character": null,
+      "text": "Jordi Wild. A ver quién aguanta despierta.",
+      "activeCharacter": "sara",
+      "next": "s6b9_2"
+    },
+    {
+      "id": "s6b9_2",
+      "type": "narration",
+      "character": null,
+      "activeCharacter": "sara",
+      "text": "Lo ponen. Se acomodan en el sofá.",
+      "next": "s6_12"
+    },
+    {
+      "id": "s6b10_1",
+      "type": "dialogue",
+      "character": null,
+      "text": "Vale, el TikTok. Pero sin que se me vea la cara.",
+      "activeCharacter": "sara",
+      "next": "s6b10_2"
+    },
+    {
+      "id": "s6b10_2",
+      "type": "narration",
+      "character": null,
+      "activeCharacter": "sara",
+      "text": "Sara graba quince segundos del salón con música de suspense. Isa sale con un cojín delante de la cara.",
+      "next": "s6b10_3"
+    },
+    {
+      "id": "s6b10_3",
+      "type": "narration",
+      "character": null,
+      "text": "📱 Borrador guardado.\n«Día 1 en un piso franco 🕵️‍♀️ #edel»",
+      "next": "s6b10_4"
+    },
+    {
+      "id": "s6b10_4",
+      "type": "thought",
+      "character": null,
+      "protagonistExpression": "neutral",
+      "text": "Ese borrador no sale de este piso. Me lo apunto.",
+      "next": "s6_12"
+    },
+    {
+      "id": "s6_12",
+      "type": "narration",
+      "character": null,
+      "activeCharacter": "sara",
+      "text": "A los veinte minutos, a Isa se le cierran los ojos.",
+      "next": "s6_13"
+    },
+    {
+      "id": "s6_13",
+      "type": "thought",
+      "character": null,
+      "protagonistExpression": "neutral",
+      "text": "La pastilla de L*** está haciendo efecto. O eso, o es que dentro de un otome también me quedo dormida en el sofá.",
+      "next": "s6_14"
+    },
+    {
+      "id": "s6_14",
+      "type": "dialogue",
+      "character": "sara",
+      "expression": "neutral",
+      "text": "Isa. Vete a la cama, anda.",
+      "next": "s6_15"
+    },
+    {
+      "id": "s6_15",
+      "type": "dialogue",
+      "character": null,
+      "text": "No estoy dormida. Estoy… procesando.",
+      "activeCharacter": "sara",
+      "next": "s6_16"
+    },
+    {
+      "id": "s6_16",
+      "type": "narration",
+      "character": null,
+      "background": "piso_franco_habitacion",
+      "text": "Isa se mete en la cama sin quitarse los calcetines. Antes de dormirse oye a Sara abrir la puerta del piso y hablar con J***. Distingue la palabra «chinchetas».",
+      "next": "s6_17"
+    },
+    {
+      "id": "s6_17",
+      "type": "thought",
+      "character": null,
+      "protagonistExpression": "neutral",
+      "text": "Chinchetas. Ya está montando algo. Mañana lo gestiono.",
+      "next": "s6_18"
+    },
+    {
+      "id": "s6_18",
+      "type": "narration",
+      "character": null,
+      "text": "Justo antes de dormirse, Isa se descubre tarareando una canción. No la conoce. La letra está en un idioma que no habla, y aun así sabe que es noruego.",
+      "next": "s6_19"
+    },
+    {
+      "id": "s6_19",
+      "type": "thought",
+      "character": null,
+      "protagonistExpression": "neutral",
+      "text": "Vale. Esto ya no es cansancio.",
+      "next": "s7_01"
+    },
+    {
+      "id": "s7_01",
+      "type": "narration",
+      "character": null,
+      "background": "piso_franco_cocina_noche",
+      "activeCharacter": "sara",
+      "text": "01:00 · Cocina\nUn ruido despierta a Isa: tac, tac, tac. Sale a la cocina. Desde allí se ve el salón y, en el salón, un corcho enorme lleno de pósits unidos con hilo rojo.",
+      "next": "s7_02"
+    },
+    {
+      "id": "s7_02",
+      "type": "dialogue",
+      "character": null,
+      "text": "¿Qué hora es?",
+      "activeCharacter": "sara",
+      "next": "s7_03"
+    },
+    {
+      "id": "s7_03",
+      "type": "dialogue",
+      "character": "sara",
+      "expression": "neutral",
+      "text": "La una. Me he puesto a… hacer manualidades. Si quieres chocolate, está ahí.",
+      "next": "s7_04"
+    },
+    {
+      "id": "s7_04",
+      "type": "narration",
+      "character": null,
+      "text": "Isa se acerca al corcho y lee en silencio:\nC*** → «le cambian los turnos» → J*** (¿Jackson?)\nSUEÑO DE ISA → «buscaba a Soledad»\nA*** (versión 20**) → P*** → P*** «en menos de un mes» → S***: LA MIRADA\nM*** ❓❓❓",
+      "next": "s7_05"
+    },
+    {
+      "id": "s7_05",
+      "type": "thought",
+      "character": null,
+      "protagonistExpression": "neutral",
+      "text": "Mi sueño está en el corcho. Pero no es lo más grave.",
+      "next": "s7_06"
+    },
+    {
+      "id": "s7_06",
+      "type": "dialogue",
+      "character": null,
+      "text": "Sara.",
+      "activeCharacter": "sara",
+      "next": "s7_07"
+    },
+    {
+      "id": "s7_07",
+      "type": "dialogue",
+      "character": "sara",
+      "expression": "neutral",
+      "text": "¿Qué?",
+      "next": "s7_08"
+    },
+    {
+      "id": "s7_08",
+      "type": "dialogue",
+      "character": null,
+      "text": "¿Por qué *** *** *** ***?",
+      "activeCharacter": "sara",
+      "next": "s7_09"
+    },
+    {
+      "id": "s7_09",
+      "type": "dialogue",
+      "character": "sara",
+      "expression": "neutral",
+      "text": "Por *** ***.",
+      "next": "s7_10"
+    },
+    {
+      "id": "s7_10",
+      "type": "choice",
+      "character": null,
+      "text": "Sara ha *** *** *** ***.",
+      "choices": [
+        {
+          "label": "«Vamos *** ***. M*** está *** *** *** ***.»",
+          "affinityChanges": {},
+          "set": {
+            "ayl_esp_d04": "A"
+          },
+          "flag": "isa_realidad",
+          "next": "s7b11_1"
+        },
+        {
+          "label": "«Vale. ¿Y yo *** *** ***?»",
+          "affinityChanges": {},
+          "set": {
+            "ayl_esp_d04": "B"
+          },
+          "flag": "isa_en_el_corcho",
+          "next": "s7b12_1"
+        },
+        {
+          "label": "(Coger un *** *** *** ***».)",
+          "affinityChanges": {},
+          "set": {
+            "ayl_esp_d04": "C"
+          },
+          "flag": "isa_se_une",
+          "next": "s7b13_1"
+        }
+      ]
+    },
+    {
+      "id": "s7b11_1",
+      "type": "dialogue",
+      "character": null,
+      "text": "Vamos *** ***. M*** está *** *** *** ***.",
+      "activeCharacter": "sara",
+      "next": "s7_11"
+    },
+    {
+      "id": "s7b12_1",
+      "type": "dialogue",
+      "character": null,
+      "text": "Vale. ¿Y yo *** *** ***?",
+      "activeCharacter": "sara",
+      "next": "s7_11"
+    },
+    {
+      "id": "s7b13_1",
+      "type": "dialogue",
+      "character": "sara",
+      "expression": "neutral",
+      "text": "…¿Tú también *** *** ***?",
+      "next": "s7b13_2"
+    },
+    {
+      "id": "s7b13_2",
+      "type": "dialogue",
+      "character": null,
+      "text": "No. Pero así *** *** ***.",
+      "activeCharacter": "sara",
+      "next": "s7_11"
+    },
+    {
+      "id": "s7_11",
+      "type": "dialogue",
+      "character": null,
+      "text": "Si te *** *** *** ***. Tú a *** *** *** ***. Que haces *** *** *** ***.",
+      "activeCharacter": "sara",
+      "next": "s7_12"
+    },
+    {
+      "id": "s7_12",
+      "type": "dialogue",
+      "character": "sara",
+      "expression": "neutral",
+      "text": "Ya. Pero me *** ***.",
+      "next": "s7_13"
+    },
+    {
+      "id": "s7_13",
+      "type": "dialogue",
+      "character": null,
+      "text": "Aquí no *** ***. Literalmente eres *** *** *** ***.",
+      "activeCharacter": "sara",
+      "next": "s7_14"
+    },
+    {
+      "id": "s7_14",
+      "type": "dialogue",
+      "character": "sara",
+      "expression": "neutral",
+      "text": "(Se ríe.) *** *** ***.",
+      "next": "s7_15"
+    },
+    {
+      "id": "s7_15",
+      "type": "dialogue",
+      "character": null,
+      "text": "¿Y lo *** ***? ¿Cómo ***?",
+      "activeCharacter": "sara",
+      "next": "s7_16"
+    },
+    {
+      "id": "s7_16",
+      "type": "dialogue",
+      "character": "sara",
+      "expression": "neutral",
+      "text": "Rara. Me habla *** *** *** ***. Y yo *** *** *** ***.",
+      "next": "s7_17"
+    },
+    {
+      "id": "s7_17",
+      "type": "dialogue",
+      "character": null,
+      "text": "¿Y te *** *** *** ***?",
+      "activeCharacter": "sara",
+      "next": "s7_18"
+    },
+    {
+      "id": "s7_18",
+      "type": "dialogue",
+      "character": "sara",
+      "expression": "neutral",
+      "text": "No *** ***. Es como *** *** *** ***.",
+      "next": "s7_19"
+    },
+    {
+      "id": "s7_19",
+      "type": "narration",
+      "character": null,
+      "activeCharacter": "sara",
+      "text": "Isa no *** ***. Le da *** *** *** ***.",
+      "next": "s7_20"
+    },
+    {
+      "id": "s7_20",
+      "type": "dialogue",
+      "character": null,
+      "text": "¿Te acuerdas *** *** *** ***?",
+      "activeCharacter": "sara",
+      "next": "s7_21"
+    },
+    {
+      "id": "s7_21",
+      "type": "dialogue",
+      "character": "sara",
+      "expression": "neutral",
+      "text": "Por *** ***. Lo creé *** *** *** ***.",
+      "next": "s7_22"
+    },
+    {
+      "id": "s7_22",
+      "type": "dialogue",
+      "character": null,
+      "text": "El día *** *** *** ***. Y luego, *** *** *** ***.",
+      "activeCharacter": "sara",
+      "next": "s7_23"
+    },
+    {
+      "id": "s7_23",
+      "type": "dialogue",
+      "character": "sara",
+      "expression": "neutral",
+      "text": "Y le *** *** *** ***.",
+      "next": "s7_24"
+    },
+    {
+      "id": "s7_24",
+      "type": "dialogue",
+      "character": null,
+      "text": "Una cereza, *** *** *** ***. Lo más *** *** ***.",
+      "activeCharacter": "sara",
+      "next": "s7_25"
+    },
+    {
+      "id": "s7_25",
+      "type": "dialogue",
+      "character": "sara",
+      "expression": "neutral",
+      "text": "Más discreto *** *** *** ***.",
+      "next": "s7_26"
+    },
+    {
+      "id": "s7_26",
+      "type": "narration",
+      "character": null,
+      "activeCharacter": "sara",
+      "text": "Isa se *** *** *** ***.",
+      "next": "s7_27"
+    },
+    {
+      "id": "s7_27",
+      "type": "dialogue",
+      "character": null,
+      "text": "Mañana ya *** *** ***. Y ahora, *** ***.",
+      "activeCharacter": "sara",
+      "next": "s7_28"
+    },
+    {
+      "id": "s7_28",
+      "type": "narration",
+      "character": null,
+      "text": "Isa se toma un vaso de leche. El hilo rojo que sale de «SUEÑO DE ISA» llega hasta un pósit en blanco: la pista que Sara no ha sabido resolver.",
+      "next": "s7_29"
+    },
+    {
+      "id": "s7_29",
+      "type": "thought",
+      "character": null,
+      "protagonistExpression": "neutral",
+      "text": "Un pósit en blanco. En el sueño yo buscaba a alguien y no lo encontraba. Pues ya lo cierro yo: el sueño es mío.",
+      "next": "s7_30"
+    },
+    {
+      "id": "s7_30",
+      "type": "narration",
+      "character": null,
+      "text": "Isa coge el rotulador de Sara para escribir su nombre en el pósit. Piensa «Isa». Nota cómo la mano dibuja las letras. Y cuando mira el papel, pone otra cosa: «AYLA». Con una letra que no es la suya: más inclinada, más rápida, la A cerrada de otra manera.",
+      "next": "s7_31"
+    },
+    {
+      "id": "s7_31",
+      "type": "thought",
+      "character": null,
+      "protagonistExpression": "neutral",
+      "text": "Yo he escrito Isa. Lo he pensado, lo he notado en los dedos. Y la mano ha escrito Ayla.",
+      "next": "s7_32"
+    },
+    {
+      "id": "s7_32",
+      "type": "narration",
+      "character": null,
+      "text": "Lo intenta otra vez debajo, muy despacio, mirando cada letra. Esta vez sale «ISA», con su letra de siempre. Los dos nombres quedan uno encima del otro, como dos personas compartiendo el mismo papel.",
+      "next": "s7_33"
+    },
+    {
+      "id": "s7_33",
+      "type": "thought",
+      "character": null,
+      "protagonistExpression": "neutral",
+      "text": "Cuando no pienso, escribe ella. Cuando me concentro, vuelvo a ser yo. Esto lo arranco antes de que lo vea Sara, que si no me hace un corcho a mí.",
+      "next": "s7_34"
+    },
+    {
+      "id": "s7_34",
+      "type": "narration",
+      "character": null,
+      "text": "Arranca el pósit y se lo guarda en el bolsillo del pijama.",
+      "next": "s8_01"
+    },
+    {
+      "id": "s8_01",
+      "type": "narration",
+      "character": null,
+      "background": "piso_franco_dia",
+      "text": "Lunes, 09:10 · Puerta del piso\nGolpes en la puerta. Sara e Isa salen a la vez, despeinadas. Por la mirilla se ve al policía rubio de la partida: Frey.",
+      "next": "s8_02"
+    },
+    {
+      "id": "s8_02",
+      "type": "narration",
+      "character": null,
+      "text": "Sara abre.",
+      "next": "s8_03"
+    },
+    {
+      "id": "s8_03",
+      "type": "narration",
+      "character": null,
+      "activeCharacter": "frey",
+      "text": "En el hueco de la puerta aparece Frey.",
+      "next": "s8_04"
+    },
+    {
+      "id": "s8_04",
+      "type": "narration",
+      "character": null,
+      "activeCharacter": "frey",
+      "text": "Frey las mira y, por primera vez en toda la campaña, sonríe de oreja a oreja. Frey no sonríe así. Así sonríe C*** cuando alguien acierta una teoría de la partida.",
+      "next": "s8_05"
+    },
+    {
+      "id": "s8_05",
+      "type": "narration",
+      "character": null,
+      "activeCharacter": "persona_c",
+      "glitch": true,
+      "text": "La imagen de Frey se dobla por la mitad como un póster mal pegado y, debajo, aparece alguien con su uniforme y su placa. Esta vez nada tiembla: está nítida, como si de verdad estuviera aquí.",
+      "next": "s8_06"
+    },
+    {
+      "id": "s8_06",
+      "type": "dialogue",
+      "character": "persona_c",
+      "expression": "neutral",
+      "text": "Buenos días, sospechosas.",
+      "next": "s8_07"
+    },
+    {
+      "id": "s8_07",
+      "type": "dialogue",
+      "character": null,
+      "text": "(muy bajito, a Sara) ¿Es C***?",
+      "activeCharacter": "persona_c",
+      "next": "s8_08"
+    },
+    {
+      "id": "s8_08",
+      "type": "dialogue",
+      "character": "sara",
+      "expression": "neutral",
+      "text": "(muy bajito) O es Ona haciéndose pasar por C***.",
+      "next": "s8_09"
+    },
+    {
+      "id": "s8_09",
+      "type": "dialogue",
+      "character": null,
+      "text": "(muy bajito) Si es Ona, por lo menos es guapa.",
+      "activeCharacter": "sara",
+      "next": "s8_10"
+    },
+    {
+      "id": "s8_10",
+      "type": "dialogue",
+      "character": "persona_c",
+      "expression": "neutral",
+      "text": "Os estoy oyendo. Y Ona no sabe hacer mi voz.",
+      "next": "s8_11"
+    },
+    {
+      "id": "s8_11",
+      "type": "narration",
+      "character": null,
+      "activeCharacter": "persona_c",
+      "text": "C*** entra, cierra la puerta y se sienta en el brazo del sofá.",
+      "next": "s8_12"
+    },
+    {
+      "id": "s8_12",
+      "type": "dialogue",
+      "character": "persona_c",
+      "expression": "neutral",
+      "text": "Vale. Esta mañana me he despertado en la comisaría con el uniforme de Frey. Os juro que yo no he hecho nada. Bueno, creo que no. A lo mejor anoche soñé algo. Ya sabéis que mis sueños aumentan mi mente perversa de máster.",
+      "next": "s8_13"
+    },
+    {
+      "id": "s8_13",
+      "type": "dialogue",
+      "character": null,
+      "text": "¿Y tú también ves a L*** y a J***?",
+      "activeCharacter": "persona_c",
+      "next": "s8_14"
+    },
+    {
+      "id": "s8_14",
+      "type": "dialogue",
+      "character": "persona_c",
+      "expression": "neutral",
+      "text": "Yo veo al enfermero y a Jackson. Lo de L*** lo ponéis vosotras. Son recuerdos vuestros haciendo de personajes, como actores. Dicen lo que dirían el enfermero o Grace, con la cara y la forma de ser de quien recordáis.",
+      "next": "s8_15"
+    },
+    {
+      "id": "s8_15",
+      "type": "dialogue",
+      "character": "sara",
+      "expression": "neutral",
+      "text": "¿Y J***?",
+      "next": "s8_16"
+    },
+    {
+      "id": "s8_16",
+      "type": "dialogue",
+      "character": "persona_c",
+      "expression": "neutral",
+      "text": "…A J*** también lo veo yo. Pero eso es cosa mía.",
+      "next": "s8_17"
+    },
+    {
+      "id": "s8_17",
+      "type": "dialogue",
+      "character": "sara",
+      "expression": "neutral",
+      "text": "¿Y a Grace?",
+      "next": "s8_18"
+    },
+    {
+      "id": "s8_18",
+      "type": "narration",
+      "character": null,
+      "activeCharacter": "persona_c",
+      "text": "C*** se pone seria.",
+      "next": "s8_19"
+    },
+    {
+      "id": "s8_19",
+      "type": "dialogue",
+      "character": "persona_c",
+      "expression": "neutral",
+      "text": "A Grace *** *** *** ***. Pero tengo *** *** *** ***. Veo *** ***.",
+      "next": "s8_20"
+    },
+    {
+      "id": "s8_20",
+      "type": "dialogue",
+      "character": "sara",
+      "expression": "neutral",
+      "text": "¿Tú ***?",
+      "next": "s8_21"
+    },
+    {
+      "id": "s8_21",
+      "type": "dialogue",
+      "character": "persona_c",
+      "expression": "neutral",
+      "text": "A*** es *** *** *** ***. Pero la *** *** *** ***.",
+      "next": "s8_22"
+    },
+    {
+      "id": "s8_22",
+      "type": "dialogue",
+      "character": "persona_c",
+      "expression": "neutral",
+      "text": "A A*** *** *** *** ***. Y a *** *** *** ***. Le cogía *** *** *** ***. Y al *** *** *** ***.",
+      "next": "s8_23"
+    },
+    {
+      "id": "s8_23",
+      "type": "dialogue",
+      "character": "persona_c",
+      "expression": "neutral",
+      "text": "Luego me *** *** *** ***. Y al *** *** *** ***.",
+      "next": "s8_24"
+    },
+    {
+      "id": "s8_24",
+      "type": "dialogue",
+      "character": null,
+      "text": "Lo *** ***.",
+      "activeCharacter": "persona_c",
+      "next": "s8_25"
+    },
+    {
+      "id": "s8_25",
+      "type": "dialogue",
+      "character": "persona_c",
+      "expression": "neutral",
+      "text": "Yo *** ***. No quiero *** *** *** ***. Pero os *** *** *** ***. Sobre todo *** *** *** ***. Y aquí *** *** *** ***.",
+      "next": "s8_26"
+    },
+    {
+      "id": "s8_26",
+      "type": "thought",
+      "character": null,
+      "protagonistExpression": "neutral",
+      "text": "Como *** ***. C*** cortó, *** *** *** ***.",
+      "next": "s8_27"
+    },
+    {
+      "id": "s8_27",
+      "type": "dialogue",
+      "character": "sara",
+      "expression": "neutral",
+      "text": "Gracias *** ***.",
+      "next": "s8_28"
+    },
+    {
+      "id": "s8_28",
+      "type": "dialogue",
+      "character": "persona_c",
+      "expression": "neutral",
+      "text": "De ***. A las *** *** *** ***. Y luego *** *** *** ***.",
+      "next": "s8_29"
+    },
+    {
+      "id": "s8_29",
+      "type": "dialogue",
+      "character": null,
+      "text": "¿Nos puedes traer libros? Algo para entretenernos. Si puede ser uno policíaco, que aquí hay que resolver cosas.",
+      "activeCharacter": "persona_c",
+      "next": "s8_30"
+    },
+    {
+      "id": "s8_30",
+      "type": "dialogue",
+      "character": "sara",
+      "expression": "neutral",
+      "text": "Y un abogado. Y wifi. Y que me expliques por qué te queda tan bien el uniforme de Frey.",
+      "next": "s8_31"
+    },
+    {
+      "id": "s8_31",
+      "type": "dialogue",
+      "character": "persona_c",
+      "expression": "neutral",
+      "text": "Libros, sí. Lo demás, ya veremos. (Se toca la placa.) Y el piercing es de pega, pero me encanta.",
+      "next": "s8_32"
+    },
+    {
+      "id": "s8_32",
+      "type": "narration",
+      "character": null,
+      "activeCharacter": "sara",
+      "text": "C*** sale. La puerta se cierra.",
+      "next": "s8_33"
+    },
+    {
+      "id": "s8_33",
+      "type": "dialogue",
+      "character": null,
+      "text": "(bostezando) Son las nueve y cuarto. Yo me vuelvo a la cama. Si pasa algo, me despiertas.",
+      "activeCharacter": "sara",
+      "next": "s8_34"
+    },
+    {
+      "id": "s8_34",
+      "type": "dialogue",
+      "character": "sara",
+      "expression": "neutral",
+      "text": "Vale.",
+      "next": "s8_35"
+    },
+    {
+      "id": "s8_35",
+      "type": "narration",
+      "character": null,
+      "text": "Isa se va a su habitación. Sara se queda en el salón, mirando la puerta del fondo.",
+      "next": "s9_01"
+    },
+    {
+      "id": "s9_01",
+      "type": "narration",
+      "character": null,
+      "background": "piso_franco_habitacion",
+      "text": "09:40 · Habitación\nIsa se mete otra vez en la cama. Desde el salón le llegan voces, apagadas: la de A*** y la de Sara. Luego la puerta del piso.",
+      "next": "s9_02"
+    },
+    {
+      "id": "s9_02",
+      "type": "thought",
+      "character": null,
+      "protagonistExpression": "neutral",
+      "text": "Sara está *** *** ***. Si salgo, *** *** *** ***. Que lo *** ***.",
+      "next": "s9_03"
+    },
+    {
+      "id": "s9_03",
+      "type": "narration",
+      "character": null,
+      "text": "Se le cierran los ojos. Y entonces nota que el colchón se hunde un poco, en el borde, como si alguien se hubiera sentado a su lado a velar que se duerma.",
+      "next": "s9_04"
+    },
+    {
+      "id": "s9_04",
+      "type": "thought",
+      "character": null,
+      "protagonistExpression": "neutral",
+      "text": "Frey. Así acabó Ayla la noche de la fiesta: con Frey sentado junto a la cama hasta que se durmió. Esto no lo estoy recordando yo. Lo está recordando ella.",
+      "next": "s9_05"
+    },
+    {
+      "id": "s9_05",
+      "type": "narration",
+      "character": null,
+      "text": "Isa abre los ojos. En el borde de la cama no hay nadie. Se vuelve a dormir con la mano en el bolsillo, encima del pósit.",
+      "next": "s10_01"
+    },
+    {
+      "id": "s10_01",
+      "type": "narration",
+      "character": null,
+      "background": "piso_franco_cocina_dia",
+      "activeCharacter": "sara",
+      "text": "11:00 · Cocina\nIsa aparece en la cocina con el pelo aplastado y la marca de la almohada en la cara. Sara está sentada a la mesa, con un café frío delante.",
+      "next": "s10_02"
+    },
+    {
+      "id": "s10_02",
+      "type": "dialogue",
+      "character": null,
+      "text": "¿Se ha ido ya?",
+      "activeCharacter": "sara",
+      "next": "s10_03"
+    },
+    {
+      "id": "s10_03",
+      "type": "dialogue",
+      "character": "sara",
+      "expression": "neutral",
+      "text": "Sí. Se la ha llevado C***.",
+      "next": "s10_04"
+    },
+    {
+      "id": "s10_04",
+      "type": "dialogue",
+      "character": null,
+      "text": "¿Y esa cara?",
+      "activeCharacter": "sara",
+      "next": "s10_05"
+    },
+    {
+      "id": "s10_05",
+      "type": "dialogue",
+      "character": "sara",
+      "expression": "neutral",
+      "text": "Ha salido *** *** ***. Como *** ***. Y le *** *** *** ***.",
+      "next": "s10_06"
+    },
+    {
+      "id": "s10_06",
+      "type": "dialogue",
+      "character": null,
+      "text": "¿Y qué *** *** ***?",
+      "activeCharacter": "sara",
+      "next": "s10_07"
+    },
+    {
+      "id": "s10_07",
+      "type": "dialogue",
+      "character": "sara",
+      "expression": "neutral",
+      "text": "Que no *** *** ***. Que soy *** *** *** ***. Que lo *** *** *** ***…",
+      "next": "s10_08"
+    },
+    {
+      "id": "s10_08",
+      "type": "dialogue",
+      "character": null,
+      "text": "Lo *** ***.",
+      "activeCharacter": "sara",
+      "next": "s10_09"
+    },
+    {
+      "id": "s10_09",
+      "type": "dialogue",
+      "character": "sara",
+      "expression": "neutral",
+      "text": "Le he *** *** ***. Que *** ***. Y que *** *** ***.",
+      "next": "s10_10"
+    },
+    {
+      "id": "s10_10",
+      "type": "dialogue",
+      "character": "sara",
+      "expression": "neutral",
+      "text": "Y me *** *** ***. Como *** ***. Aquel día *** *** *** ***.",
+      "next": "s10_11"
+    },
+    {
+      "id": "s10_11",
+      "type": "narration",
+      "character": null,
+      "activeCharacter": "sara",
+      "text": "Isa se *** *** *** ***.",
+      "next": "s10_12"
+    },
+    {
+      "id": "s10_12",
+      "type": "dialogue",
+      "character": null,
+      "text": "Escúchame. Lo hace *** *** *** ***. Siempre *** ***. Por *** ***.",
+      "activeCharacter": "sara",
+      "next": "s10_13"
+    },
+    {
+      "id": "s10_13",
+      "type": "dialogue",
+      "character": null,
+      "text": "Y si *** *** *** ***. No le *** *** *** ***.",
+      "activeCharacter": "sara",
+      "next": "s10_14"
+    },
+    {
+      "id": "s10_14",
+      "type": "dialogue",
+      "character": null,
+      "text": "A A*** *** *** *** ***. Si se *** *** *** ***.",
+      "activeCharacter": "sara",
+      "next": "s10_15"
+    },
+    {
+      "id": "s10_15",
+      "type": "dialogue",
+      "character": null,
+      "text": "Y lo *** *** *** ***. Lo hemos *** ***.",
+      "activeCharacter": "sara",
+      "next": "s10_16"
+    },
+    {
+      "id": "s10_16",
+      "type": "dialogue",
+      "character": "sara",
+      "expression": "neutral",
+      "text": "Ya. Lo ***.",
+      "next": "s10_17"
+    },
+    {
+      "id": "s10_17",
+      "type": "dialogue",
+      "character": null,
+      "text": "Y a *** *** *** ***. Si se *** *** *** ***.",
+      "activeCharacter": "sara",
+      "next": "s10_18"
+    },
+    {
+      "id": "s10_18",
+      "type": "narration",
+      "character": null,
+      "activeCharacter": "sara",
+      "text": "Pausa.",
+      "next": "s10_19"
+    },
+    {
+      "id": "s10_19",
+      "type": "dialogue",
+      "character": null,
+      "text": "Perdona si *** *** ***. Es que *** *** *** ***.",
+      "activeCharacter": "sara",
+      "next": "s10_20"
+    },
+    {
+      "id": "s10_20",
+      "type": "dialogue",
+      "character": "sara",
+      "expression": "neutral",
+      "text": "No *** ***. Suenas *** ***.",
+      "next": "s10_21"
+    },
+    {
+      "id": "s10_21",
+      "type": "dialogue",
+      "character": null,
+      "text": "(Sonríe.) Pues eso. Y ahora haz otro café, que este está asqueroso.",
+      "activeCharacter": "sara",
+      "next": "s10_22"
+    },
+    {
+      "id": "s10_22",
+      "type": "dialogue",
+      "character": null,
+      "text": "Por cierto. En la esquina del baño, subida al borde de la bañera, hay una raya de cobertura. Activa la racha, que la pierdes.",
+      "activeCharacter": "sara",
+      "next": "s10_23"
+    },
+    {
+      "id": "s10_23",
+      "type": "dialogue",
+      "character": "sara",
+      "expression": "neutral",
+      "text": "¿La racha? ¿Ahora?",
+      "next": "s10_24"
+    },
+    {
+      "id": "s10_24",
+      "type": "dialogue",
+      "character": null,
+      "text": "Con lo que nos ha costado. No la vamos a perder por un piso franco.",
+      "activeCharacter": "sara",
+      "next": "s10_25"
+    },
+    {
+      "id": "s10_25",
+      "type": "thought",
+      "character": null,
+      "protagonistExpression": "neutral",
+      "text": "Y porque necesita algo normal. Algo que sea de aquí, de nosotras, y no de EDEL.",
+      "next": "s10_26"
+    },
+    {
+      "id": "s10_26",
+      "type": "narration",
+      "character": null,
+      "text": "Desde la cocina, Isa oye a Sara subirse a la bañera y quejarse de que «media raya no es una raya».",
+      "next": "s10_27"
+    },
+    {
+      "id": "s10_27",
+      "type": "narration",
+      "character": null,
+      "text": "🔥 Racha mantenida.",
+      "next": "s10_28"
+    },
+    {
+      "id": "s10_28",
+      "type": "dialogue",
+      "character": "sara",
+      "hideSprite": true,
+      "text": "Ha entrado. Y el mensaje a C*** se ha quedado en «enviando…». Esto lo ha diseñado ella así, te lo digo yo.",
+      "next": "s10_29"
+    },
+    {
+      "id": "s10_29",
+      "type": "thought",
+      "character": null,
+      "protagonistExpression": "neutral",
+      "text": "Ahí está. Ya vuelve a sonar a Sara.",
+      "next": "s11_01"
+    },
+    {
+      "id": "s11_01",
+      "type": "narration",
+      "character": null,
+      "background": "piso_franco_salon_dia",
+      "activeCharacter": "persona_c",
+      "text": "12:00 · Salón\nC*** vuelve con una carpeta y se sienta a la mesa con ellas.",
+      "next": "s11_02"
+    },
+    {
+      "id": "s11_02",
+      "type": "dialogue",
+      "character": "persona_c",
+      "expression": "neutral",
+      "text": "Vale. Primero, lo oficial. La sustancia verde no ha sido identificada. Se barajan teorías: asesinato, robo de órganos, intoxicación masiva…",
+      "next": "s11_03"
+    },
+    {
+      "id": "s11_03",
+      "type": "dialogue",
+      "character": "sara",
+      "expression": "neutral",
+      "text": "C***, por favor.",
+      "next": "s11_04"
+    },
+    {
+      "id": "s11_04",
+      "type": "dialogue",
+      "character": "persona_c",
+      "expression": "neutral",
+      "text": "Vale, vale. Lo no oficial. Grace ya está en el hospital. Está bien.",
+      "next": "s11_05"
+    },
+    {
+      "id": "s11_05",
+      "type": "narration",
+      "character": null,
+      "activeCharacter": "persona_c",
+      "text": "Mira a Sara un segundo más de la cuenta. Sara asiente.",
+      "next": "s11_06"
+    },
+    {
+      "id": "s11_06",
+      "type": "dialogue",
+      "character": "persona_c",
+      "expression": "neutral",
+      "text": "Y otra cosa oficial: la universidad ya sabe que faltáis. Declaráis mañana y el miércoles volvéis a clase.",
+      "next": "s11_07"
+    },
+    {
+      "id": "s11_07",
+      "type": "dialogue",
+      "character": null,
+      "text": "¿A ***? Si yo *** *** *** ***. ¿Y en *** *** *** ***? Mañana tenía *** ***. Las administrativas *** *** *** ***.",
+      "activeCharacter": "persona_c",
+      "next": "s11_08"
+    },
+    {
+      "id": "s11_08",
+      "type": "dialogue",
+      "character": "persona_c",
+      "expression": "neutral",
+      "text": "Soledad y *** *** *** ***. Vuestros trabajos *** *** ***. Lo de *** *** *** ***.",
+      "next": "s11_09"
+    },
+    {
+      "id": "s11_09",
+      "type": "dialogue",
+      "character": "sara",
+      "expression": "neutral",
+      "text": "El mío *** *** *** ***. Estoy *** ***… y ni *** *** *** ***.",
+      "next": "s11_10"
+    },
+    {
+      "id": "s11_10",
+      "type": "dialogue",
+      "character": "persona_c",
+      "expression": "neutral",
+      "text": "Lo *** ***. Eso lo *** *** *** ***.",
+      "next": "s11_11"
+    },
+    {
+      "id": "s11_11",
+      "type": "dialogue",
+      "character": "persona_c",
+      "expression": "neutral",
+      "text": "Tengo una teoría, pero todavía está a medias. Cuando la tenga entera, os la cuento.",
+      "next": "s11_12"
+    },
+    {
+      "id": "s11_12",
+      "type": "dialogue",
+      "character": "sara",
+      "expression": "neutral",
+      "text": "¿Y cómo salimos?",
+      "next": "s11_13"
+    },
+    {
+      "id": "s11_13",
+      "type": "dialogue",
+      "character": "persona_c",
+      "expression": "neutral",
+      "text": "Eso no lo sé. Pero sé una cosa: el Frey de verdad sigue existiendo. Y Frey ve las fisuras. Si aparece por aquí, no dejéis que os vea.",
+      "next": "s11_14"
+    },
+    {
+      "id": "s11_14",
+      "type": "thought",
+      "character": null,
+      "protagonistExpression": "neutral",
+      "text": "El Frey de verdad. El que besó a Ayla. Que vea las fisuras me preocupa. Que me mire a mí, más.",
+      "next": "s11_15"
+    },
+    {
+      "id": "s11_15",
+      "type": "dialogue",
+      "character": null,
+      "text": "¿Y si nos ve?",
+      "activeCharacter": "persona_c",
+      "next": "s11_16"
+    },
+    {
+      "id": "s11_16",
+      "type": "dialogue",
+      "character": "persona_c",
+      "expression": "neutral",
+      "text": "Os toca improvisar. Que para algo jugáis a rol.",
+      "next": "s11_17"
+    },
+    {
+      "id": "s11_17",
+      "type": "dialogue",
+      "character": "persona_c",
+      "expression": "neutral",
+      "text": "Y lo del interrogatorio de mañana va en serio. Decid lo que dijeron ellas. Lo básico.",
+      "next": "s11_18"
+    },
+    {
+      "id": "s11_18",
+      "type": "dialogue",
+      "character": "sara",
+      "expression": "neutral",
+      "text": "¿Tenemos derecho a un abogado?",
+      "next": "s11_19"
+    },
+    {
+      "id": "s11_19",
+      "type": "dialogue",
+      "character": null,
+      "text": "Yo creo que sí. Pero Sara, es C***.",
+      "activeCharacter": "sara",
+      "next": "s11_20"
+    },
+    {
+      "id": "s11_20",
+      "type": "dialogue",
+      "character": "sara",
+      "expression": "neutral",
+      "text": "Precisamente.",
+      "next": "s12_01"
+    },
+    {
+      "id": "s12_01",
+      "type": "narration",
+      "character": null,
+      "background": "piso_franco_habitacion",
+      "text": "13:30 · Habitación de Grace\nMientras Sara recoge los platos, Isa entra en la habitación de Grace. Cama hecha, armario medio vacío.",
+      "next": "s12_02"
+    },
+    {
+      "id": "s12_02",
+      "type": "thought",
+      "character": null,
+      "protagonistExpression": "neutral",
+      "text": "Se lo ha llevado todo. Ni una horquilla.",
+      "next": "s12_03"
+    },
+    {
+      "id": "s12_03",
+      "type": "narration",
+      "character": null,
+      "activeCharacter": "sara",
+      "text": "No encuentra nada. Al rato entra Sara, porque Sara no se fía de un registro que no ha hecho ella. Abre el cajón del armario y saca una cajita de madera.",
+      "next": "s12_04"
+    },
+    {
+      "id": "s12_04",
+      "type": "thought",
+      "character": null,
+      "protagonistExpression": "neutral",
+      "text": "Claro. En la partida estaba ahí. Ventaja de jugadora. Se me había olvidado.",
+      "next": "s12_05"
+    },
+    {
+      "id": "s12_05",
+      "type": "narration",
+      "character": null,
+      "activeCharacter": "sara",
+      "text": "Dentro hay un colgante con una estrella plateada y una letra grabada.",
+      "next": "s12_06"
+    },
+    {
+      "id": "s12_06",
+      "type": "dialogue",
+      "character": null,
+      "text": "Una A.",
+      "activeCharacter": "sara",
+      "next": "s12_07"
+    },
+    {
+      "id": "s12_07",
+      "type": "dialogue",
+      "character": "sara",
+      "expression": "neutral",
+      "text": "A de A***. Obvio.",
+      "next": "s12_08"
+    },
+    {
+      "id": "s12_08",
+      "type": "dialogue",
+      "character": null,
+      "text": "O de Ayla.",
+      "activeCharacter": "sara",
+      "next": "s12_09"
+    },
+    {
+      "id": "s12_09",
+      "type": "narration",
+      "character": null,
+      "activeCharacter": "sara",
+      "text": "Silencio. Isa nota frío en el cuello, justo donde iría un colgante.",
+      "next": "s12_10"
+    },
+    {
+      "id": "s12_10",
+      "type": "thought",
+      "character": null,
+      "protagonistExpression": "neutral",
+      "text": "¿Por qué he dicho eso? Me ha salido de dentro. De la parte de mí que es Ayla. Ayla sabe algo que yo no sé.",
+      "next": "s12_11"
+    },
+    {
+      "id": "s12_11",
+      "type": "narration",
+      "character": null,
+      "text": "Durante un segundo, Isa no está en la habitación de Grace. Está a oscuras, delante de una puerta que no se abre desde dentro, golpeándola con las dos manos. Luego vuelve la luz y vuelve la cajita.",
+      "next": "s12_12"
+    },
+    {
+      "id": "s12_12",
+      "type": "thought",
+      "character": null,
+      "protagonistExpression": "neutral",
+      "text": "Ayla se quedó encerrada. Lo sé porque lo jugamos. Pero esto no ha sido saberlo: ha sido estar ahí.",
+      "next": "s12_13"
+    },
+    {
+      "id": "s12_13",
+      "type": "dialogue",
+      "character": "sara",
+      "expression": "neutral",
+      "text": "No digas eso.",
+      "next": "s12_14"
+    },
+    {
+      "id": "s12_14",
+      "type": "dialogue",
+      "character": null,
+      "text": "Vale, vamos a calmarnos. Puede ser de un familiar. Hay millones de personas con A.",
+      "activeCharacter": "sara",
+      "next": "s12_15"
+    },
+    {
+      "id": "s12_15",
+      "type": "dialogue",
+      "character": "sara",
+      "expression": "neutral",
+      "text": "Nombra tres.",
+      "next": "s12_16"
+    },
+    {
+      "id": "s12_16",
+      "type": "dialogue",
+      "character": null,
+      "text": "A***. Ayla. A***, tu hermano.",
+      "activeCharacter": "sara",
+      "next": "s12_17"
+    },
+    {
+      "id": "s12_17",
+      "type": "dialogue",
+      "character": "sara",
+      "expression": "neutral",
+      "text": "…¿Mi hermano está en esto?",
+      "next": "s12_18"
+    },
+    {
+      "id": "s12_18",
+      "type": "dialogue",
+      "character": null,
+      "text": "No, Sara. Tu hermano toca el piano.",
+      "activeCharacter": "sara",
+      "next": "s12_19"
+    },
+    {
+      "id": "s12_19",
+      "type": "choice",
+      "character": null,
+      "text": "¿Qué hacéis con el colgante?",
+      "choices": [
+        {
+          "label": "«Le hacemos una foto, lo dejamos donde estaba y no decimos nada.»",
+          "affinityChanges": {},
+          "set": {
+            "ayl_esp_d05": "A"
+          },
+          "flag": "colgante_foto",
+          "next": "s12b14_1"
+        },
+        {
+          "label": "«Me lo pruebo un segundo.»",
+          "affinityChanges": {},
+          "set": {
+            "ayl_esp_d05": "B"
+          },
+          "flag": "isa_colgante_puesto",
+          "next": "s12b15_1"
+        },
+        {
+          "label": "«Ni se te ocurra llevarlo al corcho.»",
+          "affinityChanges": {},
+          "set": {
+            "ayl_esp_d05": "C"
+          },
+          "flag": "isa_veta_corcho",
+          "next": "s12b16_1"
+        }
+      ]
+    },
+    {
+      "id": "s12b14_1",
+      "type": "dialogue",
+      "character": null,
+      "text": "Le hacemos una foto, lo dejamos donde estaba y no decimos nada.",
+      "activeCharacter": "sara",
+      "next": "s12_20"
+    },
+    {
+      "id": "s12b15_1",
+      "type": "dialogue",
+      "character": null,
+      "text": "Me lo pruebo un segundo.",
+      "activeCharacter": "sara",
+      "next": "s12b15_2"
+    },
+    {
+      "id": "s12b15_2",
+      "type": "narration",
+      "character": null,
+      "activeCharacter": "sara",
+      "text": "Isa se lo acerca al cuello. La realidad parpadea y, muy lejos, se oye un tráiler. Lo suelta enseguida.",
+      "next": "s12b15_3"
+    },
+    {
+      "id": "s12b15_3",
+      "type": "dialogue",
+      "character": null,
+      "text": "No. Mejor no.",
+      "activeCharacter": "sara",
+      "next": "s12_20"
+    },
+    {
+      "id": "s12b16_1",
+      "type": "dialogue",
+      "character": null,
+      "text": "Ni se te ocurra llevarlo al corcho.",
+      "activeCharacter": "sara",
+      "next": "s12b16_2"
+    },
+    {
+      "id": "s12b16_2",
+      "type": "dialogue",
+      "character": "sara",
+      "expression": "neutral",
+      "text": "…No iba a hacerlo.",
+      "next": "s12b16_3"
+    },
+    {
+      "id": "s12b16_3",
+      "type": "dialogue",
+      "character": null,
+      "text": "Ya tenías la chincheta en la mano, Sara.",
+      "activeCharacter": "sara",
+      "next": "s12_20"
+    },
+    {
+      "id": "s12_20",
+      "type": "narration",
+      "character": null,
+      "activeCharacter": "sara",
+      "text": "Buscan un mecanismo o un doble fondo. Nada. Le hacen una foto y lo dejan todo como estaba.",
+      "next": "s13_01"
+    },
+    {
+      "id": "s13_01",
+      "type": "narration",
+      "character": null,
+      "background": "piso_franco_salon_dia",
+      "activeCharacter": "persona_j",
+      "text": "17:00 · Salón\nLlaman a la puerta. J*** asoma la cabeza, más serio que nunca.",
+      "next": "s13_02"
+    },
+    {
+      "id": "s13_02",
+      "type": "dialogue",
+      "character": "persona_j",
+      "expression": "neutral",
+      "text": "Viene el inspector Frey a revisar la habitación de vuestra compañera. Subo con él, que os traigo los libros.",
+      "next": "s13_03"
+    },
+    {
+      "id": "s13_03",
+      "type": "narration",
+      "character": null,
+      "activeCharacter": "jackson",
+      "glitch": true,
+      "text": "La cara de J*** parpadea. Por un segundo, en la puerta, está el policía de la partida.",
+      "next": "s13_04"
+    },
+    {
+      "id": "s13_04",
+      "type": "dialogue",
+      "character": "jackson",
+      "expression": "neutral",
+      "text": "…Ya están subiendo.",
+      "next": "s13_05"
+    },
+    {
+      "id": "s13_05",
+      "type": "narration",
+      "character": null,
+      "activeCharacter": "persona_j",
+      "glitch": true,
+      "text": "La señal vuelve.",
+      "next": "s13_06"
+    },
+    {
+      "id": "s13_06",
+      "type": "narration",
+      "character": null,
+      "text": "Antes de que J*** cierre, al otro lado de la puerta se oye una voz, desde el rellano.",
+      "next": "s13_07"
+    },
+    {
+      "id": "s13_07",
+      "type": "dialogue",
+      "character": "frey",
+      "hideSprite": true,
+      "text": "¿Ayla? Soy Frey. Esta mañana me pediste libros. Te los traigo yo.",
+      "next": "s13_08"
+    },
+    {
+      "id": "s13_08",
+      "type": "thought",
+      "character": null,
+      "protagonistExpression": "neutral",
+      "text": "Los libros. Se los pedí yo, con la cara de Ayla. Y ha venido a dármelos en persona. Vale. Disimula. Habla como Ayla: directa, tranquila, con un ligero acento nórdico. Tú puedes.",
+      "next": "s13_09"
+    },
+    {
+      "id": "s13_09",
+      "type": "choice",
+      "character": null,
+      "text": "Frey está al otro lado de la puerta y espera que conteste Ayla. ¿Cómo disimulas?",
+      "choices": [
+        {
+          "label": "«Gracias, Frey. Déjaselos al agente, que acabo de ducharme. Nos vemos mañana en el interrogatorio.»",
+          "affinityChanges": {},
+          "set": {
+            "ayl_esp_d06": "A"
+          },
+          "flag": "isa_disimula",
+          "next": "s13b17_1"
+        },
+        {
+          "label": "«¡Ayla no está! Digo… soy yo. Ayla. Estoy en la ducha. Con champú… noruego.»",
+          "affinityChanges": {},
+          "set": {
+            "ayl_esp_d06": "B"
+          },
+          "flag": "isa_champu_noruego",
+          "next": "s13b18_1"
+        },
+        {
+          "label": "(Quedarte callada y esperar a que se vaya.)",
+          "affinityChanges": {},
+          "set": {
+            "ayl_esp_d06": "C"
+          },
+          "flag": "isa_silencio",
+          "next": "s13b19_1"
+        }
+      ]
+    },
+    {
+      "id": "s13b17_1",
+      "type": "dialogue",
+      "character": null,
+      "text": "Gracias, Frey. Déjaselos al agente, que acabo de ducharme. Nos vemos mañana en el interrogatorio.",
+      "activeCharacter": "persona_j",
+      "next": "s13_10"
+    },
+    {
+      "id": "s13b18_1",
+      "type": "dialogue",
+      "character": null,
+      "text": "¡Ayla no está! Digo… soy yo. Ayla. Estoy en la ducha. Con champú… noruego.",
+      "activeCharacter": "persona_j",
+      "next": "s13b18_2"
+    },
+    {
+      "id": "s13b18_2",
+      "type": "dialogue",
+      "character": "frey",
+      "hideSprite": true,
+      "text": "¿Champú noruego?",
+      "next": "s13b18_3"
+    },
+    {
+      "id": "s13b18_3",
+      "type": "narration",
+      "character": null,
+      "text": "Silencio. El pomo de la puerta gira.",
+      "next": "s13b18_4"
+    },
+    {
+      "id": "s13b18_4",
+      "type": "narration",
+      "character": null,
+      "activeCharacter": "frey",
+      "text": "Frey entra en el salón con dos libros en la mano y se encuentra a Isa de pie, en mitad de la sala, con la boca abierta.",
+      "next": "s13_16"
+    },
+    {
+      "id": "s13b19_1",
+      "type": "dialogue",
+      "character": "frey",
+      "hideSprite": true,
+      "text": "¿Ayla? …¿Estás bien?",
+      "next": "s13b19_2"
+    },
+    {
+      "id": "s13b19_2",
+      "type": "narration",
+      "character": null,
+      "text": "Silencio. El pomo de la puerta gira.",
+      "next": "s13b19_3"
+    },
+    {
+      "id": "s13b19_3",
+      "type": "narration",
+      "character": null,
+      "activeCharacter": "frey",
+      "text": "Frey entra en el salón con dos libros en la mano y se encuentra a Isa de pie, en mitad de la sala, con la boca abierta.",
+      "next": "s13_16"
+    },
+    {
+      "id": "s13_10",
+      "type": "dialogue",
+      "character": "frey",
+      "hideSprite": true,
+      "text": "…Vale. Mañana, entonces.",
+      "next": "s13_11"
+    },
+    {
+      "id": "s13_11",
+      "type": "dialogue",
+      "character": "frey",
+      "hideSprite": true,
+      "text": "Tengo que revisar la habitación de Grace. No te preocupes, a la tuya no entraré.",
+      "next": "s13_12"
+    },
+    {
+      "id": "s13_12",
+      "type": "thought",
+      "character": null,
+      "protagonistExpression": "neutral",
+      "text": "Ha colado. Bueno, casi: el «acabo de ducharme» me ha salido con acento de Madrid. Pero ha colado.",
+      "next": "s13_13"
+    },
+    {
+      "id": "s13_13",
+      "type": "narration",
+      "character": null,
+      "text": "Sara sale disparada hacia el baño. Isa se queda en el salón mirando a su alrededor: el baño, la cortina, la habitación vacía de Grace y la de Soledad.",
+      "next": "s13_14"
+    },
+    {
+      "id": "s13_14",
+      "type": "thought",
+      "character": null,
+      "protagonistExpression": "neutral",
+      "text": "Piensa como Frey. ¿Adónde va a ir nada más entrar?",
+      "next": "s13_15"
+    },
+    {
+      "id": "s13_15",
+      "type": "choice",
+      "character": null,
+      "text": "¡Rápido! ¿Dónde te escondes?",
+      "choices": [
+        {
+          "label": "En el baño, con Sara.",
+          "affinityChanges": {},
+          "set": {
+            "ayl_esp_d07": "A"
+          },
+          "flag": "isa_pillada_bano",
+          "next": "s13b20_1"
+        },
+        {
+          "label": "Detrás de la cortina del salón.",
+          "affinityChanges": {},
+          "set": {
+            "ayl_esp_d07": "B"
+          },
+          "flag": "isa_pillada_cortina",
+          "next": "s13b21_1"
+        },
+        {
+          "label": "Debajo de la cama de la habitación de Grace.",
+          "affinityChanges": {},
+          "set": {
+            "ayl_esp_d07": "C"
+          },
+          "flag": "isa_pillada_grace",
+          "next": "s13b22_1"
+        },
+        {
+          "label": "En el armario de la habitación de Soledad.",
+          "affinityChanges": {},
+          "set": {
+            "ayl_esp_d07": "D"
+          },
+          "flag": "isa_escondida",
+          "next": "s13b23_1"
+        }
+      ]
+    },
+    {
+      "id": "s13b20_1",
+      "type": "narration",
+      "character": null,
+      "background": "pantalla_negra",
+      "text": "Se abre la puerta del piso. Pasos en el recibidor.",
+      "next": "s13b20_2"
+    },
+    {
+      "id": "s13b20_2",
+      "type": "dialogue",
+      "character": "frey",
+      "hideSprite": true,
+      "text": "Tengo que revisar el baño.",
+      "next": "s13b20_3"
+    },
+    {
+      "id": "s13b20_3",
+      "type": "narration",
+      "character": null,
+      "activeCharacter": "sara",
+      "text": "Se abre la puerta del baño. Se descorre la cortina de la ducha. Dentro de la bañera están Sara e Isa, apretadas y con las manos en alto.",
+      "next": "s13b20_4"
+    },
+    {
+      "id": "s13b20_4",
+      "type": "dialogue",
+      "character": "sara",
+      "expression": "neutral",
+      "text": "…Estamos haciendo un TikTok.",
+      "next": "s13_16"
+    },
+    {
+      "id": "s13b21_1",
+      "type": "narration",
+      "character": null,
+      "text": "Se abre la puerta del piso. Pasos en el recibidor.",
+      "next": "s13b21_2"
+    },
+    {
+      "id": "s13b21_2",
+      "type": "narration",
+      "character": null,
+      "background": "piso_franco_salon_dia",
+      "activeCharacter": "jackson",
+      "text": "Frey y Jackson entran en el salón.",
+      "next": "s13b21_3"
+    },
+    {
+      "id": "s13b21_3",
+      "type": "dialogue",
+      "character": "jackson",
+      "expression": "neutral",
+      "text": "Aquí no hay quien respire. (Abre la cortina para ventilar.) Ah.",
+      "next": "s13_16"
+    },
+    {
+      "id": "s13b22_1",
+      "type": "narration",
+      "character": null,
+      "text": "Se abre la puerta del piso. Pasos en el recibidor.",
+      "next": "s13b22_2"
+    },
+    {
+      "id": "s13b22_2",
+      "type": "narration",
+      "character": null,
+      "background": "piso_franco_habitacion",
+      "activeCharacter": "frey",
+      "text": "Frey entra en la habitación de Grace y se agacha a mirar debajo de la cama.",
+      "next": "s13b22_3"
+    },
+    {
+      "id": "s13b22_3",
+      "type": "dialogue",
+      "character": "frey",
+      "expression": "surprised",
+      "text": "Hola.",
+      "next": "s13b22_4"
+    },
+    {
+      "id": "s13b22_4",
+      "type": "thought",
+      "character": null,
+      "protagonistExpression": "neutral",
+      "text": "Me muero. Me muero aquí mismo, debajo de una cama.",
+      "next": "s13_16"
+    },
+    {
+      "id": "s13b23_1",
+      "type": "narration",
+      "character": null,
+      "background": "piso_franco_habitacion",
+      "text": "Isa se mete en el armario de la habitación de Soledad y cierra la puerta despacio. Se abre la puerta del piso.",
+      "next": "s13b23_2"
+    },
+    {
+      "id": "s13b23_2",
+      "type": "dialogue",
+      "character": "frey",
+      "hideSprite": true,
+      "text": "Voy a revisar la habitación de Grace.",
+      "next": "s13b23_3"
+    },
+    {
+      "id": "s13b23_3",
+      "type": "thought",
+      "character": null,
+      "protagonistExpression": "neutral",
+      "text": "Es Frey. El de verdad. Y el corazón que se me acelera no es mío: es el de Ayla.",
+      "next": "s13b23_4"
+    },
+    {
+      "id": "s13b23_4",
+      "type": "narration",
+      "character": null,
+      "text": "Pasos. Un cajón que se abre. Silencio.",
+      "next": "s13b23_5"
+    },
+    {
+      "id": "s13b23_5",
+      "type": "dialogue",
+      "character": "frey",
+      "hideSprite": true,
+      "text": "…Sigue aquí.",
+      "next": "s13b23_6"
+    },
+    {
+      "id": "s13b23_6",
+      "type": "thought",
+      "character": null,
+      "protagonistExpression": "neutral",
+      "text": "¿El colgante? ¿Lo sabía? Esto me lo apunto. Mentalmente. Nada de corchos.",
+      "next": "s13b23_7"
+    },
+    {
+      "id": "s13b23_7",
+      "type": "dialogue",
+      "character": "jackson",
+      "hideSprite": true,
+      "text": "Dejo los libros en la mesa. ¿Y esto? Un corcho. Pone «J*** (¿Jackson?)». ¿Por qué salgo yo con interrogaciones?",
+      "next": "s13b23_8"
+    },
+    {
+      "id": "s13b23_8",
+      "type": "dialogue",
+      "character": "frey",
+      "hideSprite": true,
+      "text": "No toques nada. Dile a Ayla que mañana estaré en el interrogatorio.",
+      "next": "s13b23_9"
+    },
+    {
+      "id": "s13b23_9",
+      "type": "dialogue",
+      "character": "jackson",
+      "hideSprite": true,
+      "text": "Se lo digo.",
+      "next": "s13b23_10"
+    },
+    {
+      "id": "s13b23_10",
+      "type": "thought",
+      "character": null,
+      "protagonistExpression": "neutral",
+      "text": "Ayla lo va a tener muy difícil para fingir. Y yo también.",
+      "next": "s13b23_11"
+    },
+    {
+      "id": "s13b23_11",
+      "type": "dialogue",
+      "character": "frey",
+      "hideSprite": true,
+      "text": "En este piso hay algo raro. Lo noto en las paredes. Vámonos.",
+      "next": "s13b23_12"
+    },
+    {
+      "id": "s13b23_12",
+      "type": "narration",
+      "character": null,
+      "text": "Se cierra la puerta del piso. Isa espera a dejar de oír el ascensor para salir del armario.",
+      "next": "s13_37"
+    },
+    {
+      "id": "s13_16",
+      "type": "narration",
+      "character": null,
+      "background": "piso_franco_salon_dia",
+      "activeCharacter": "frey",
+      "text": "Frey y Jackson tienen delante a Isa.",
+      "next": "s13_17"
+    },
+    {
+      "id": "s13_17",
+      "type": "dialogue",
+      "character": "frey",
+      "expression": "surprised",
+      "text": "¿Ayla?",
+      "next": "s13_18"
+    },
+    {
+      "id": "s13_18",
+      "type": "dialogue",
+      "character": null,
+      "text": "Soy… su prima. De Madrid.",
+      "activeCharacter": "frey",
+      "next": "s13_19"
+    },
+    {
+      "id": "s13_19",
+      "type": "dialogue",
+      "character": "frey",
+      "expression": "neutral",
+      "text": "Ayla no tiene prima.",
+      "next": "s13_20"
+    },
+    {
+      "id": "s13_20",
+      "type": "dialogue",
+      "character": null,
+      "text": "Ahora sí. Noruega. Solberg. Lo pone en el apellido.",
+      "activeCharacter": "frey",
+      "next": "s13_21"
+    },
+    {
+      "id": "s13_21",
+      "type": "thought",
+      "character": null,
+      "protagonistExpression": "neutral",
+      "text": "Está muy cerca. Y me mira como la miraba a ella en el sofá. No. Isa, no. Eso es de Ayla. Respira.",
+      "next": "s13_22"
+    },
+    {
+      "id": "s13_22",
+      "type": "dialogue",
+      "character": "frey",
+      "expression": "neutral",
+      "text": "¿Ella está bien?",
+      "next": "s13_23"
+    },
+    {
+      "id": "s13_23",
+      "type": "dialogue",
+      "character": null,
+      "text": "Está a salvo. Me lo dijiste tú. Bueno… se lo dirás.",
+      "activeCharacter": "frey",
+      "next": "s13_24"
+    },
+    {
+      "id": "s13_24",
+      "type": "dialogue",
+      "character": "frey",
+      "expression": "surprised",
+      "text": "¿Cuándo?",
+      "next": "s13_25"
+    },
+    {
+      "id": "s13_25",
+      "type": "dialogue",
+      "character": null,
+      "text": "Olvídalo.",
+      "activeCharacter": "frey",
+      "next": "s13_26"
+    },
+    {
+      "id": "s13_26",
+      "type": "narration",
+      "character": null,
+      "activeCharacter": "sara",
+      "text": "Sara aparece por el pasillo con las manos en alto, si no estaba ya en la bañera.",
+      "next": "s13_27"
+    },
+    {
+      "id": "s13_27",
+      "type": "dialogue",
+      "character": "sara",
+      "expression": "neutral",
+      "text": "Si cae una, caemos las dos.",
+      "next": "s13_28"
+    },
+    {
+      "id": "s13_28",
+      "type": "dialogue",
+      "character": "frey",
+      "expression": "neutral",
+      "text": "Y tú no eres Soledad.",
+      "next": "s13_29"
+    },
+    {
+      "id": "s13_29",
+      "type": "dialogue",
+      "character": "sara",
+      "expression": "neutral",
+      "text": "Perdona. Es el estrés. El estrés te cambia mucho la cara.",
+      "next": "s13_30"
+    },
+    {
+      "id": "s13_30",
+      "type": "dialogue",
+      "character": "frey",
+      "expression": "angry",
+      "text": "El estrés no te cambia la cara. Las fisuras, sí.",
+      "next": "s13_31"
+    },
+    {
+      "id": "s13_31",
+      "type": "dialogue",
+      "character": "jackson",
+      "expression": "neutral",
+      "text": "¿No eras tú la de las galletas?",
+      "next": "s13_32"
+    },
+    {
+      "id": "s13_32",
+      "type": "dialogue",
+      "character": "sara",
+      "expression": "neutral",
+      "text": "Ahora hago corchos.",
+      "next": "s13_33"
+    },
+    {
+      "id": "s13_33",
+      "type": "dialogue",
+      "character": "frey",
+      "expression": "neutral",
+      "text": "Esto no lo pongo en el informe. Vámonos.",
+      "next": "s13_34"
+    },
+    {
+      "id": "s13_34",
+      "type": "narration",
+      "character": null,
+      "activeCharacter": "sara",
+      "text": "Se cierra la puerta.",
+      "next": "s13_35"
+    },
+    {
+      "id": "s13_35",
+      "type": "dialogue",
+      "character": null,
+      "text": "C*** lo va a usar en la próxima partida.",
+      "activeCharacter": "sara",
+      "next": "s13_36"
+    },
+    {
+      "id": "s13_36",
+      "type": "dialogue",
+      "character": "sara",
+      "expression": "neutral",
+      "text": "C*** nos va a hacer un episodio entero con esto.",
+      "next": "s13_37"
+    },
+    {
+      "id": "s13_37",
+      "type": "narration",
+      "character": null,
+      "background": "piso_franco_salon_dia",
+      "text": "En la mesa del comedor quedan los libros: romance, policíacas y filosofía. Isa se queda con el policíaco.",
+      "next": "s13_38"
+    },
+    {
+      "id": "s13_38",
+      "type": "narration",
+      "character": null,
+      "background": "piso_franco_habitacion",
+      "text": "17:40 · Habitación\nIsa se encierra en la habitación con el libro policíaco. No lo abre. Se sienta en el borde de la cama y se mira las manos: le tiemblan.",
+      "next": "s13_39"
+    },
+    {
+      "id": "s13_39",
+      "type": "thought",
+      "character": null,
+      "protagonistExpression": "neutral",
+      "text": "Cuando Frey ha dicho «Ayla» al otro lado de la puerta, se me ha acelerado el corazón. Y no ha sido de miedo a que nos pillara.",
+      "next": "s13_40"
+    },
+    {
+      "id": "s13_40",
+      "type": "thought",
+      "character": null,
+      "protagonistExpression": "neutral",
+      "text": "Ha sido otra cosa. Algo que yo no siento por Frey. Lo siente ella.",
+      "next": "s13_41"
+    },
+    {
+      "id": "s13_41",
+      "type": "narration",
+      "character": null,
+      "text": "En el espejo del armario, durante medio segundo, la chica sentada en la cama tiene el pelo rojo y rizado. Isa parpadea y vuelve a ser ella.",
+      "next": "s13_42"
+    },
+    {
+      "id": "s13_42",
+      "type": "thought",
+      "character": null,
+      "protagonistExpression": "neutral",
+      "text": "Los rizos, la canción, la letra, la puerta… eran recuerdos. Esto no. Esto ha sido sentir lo que siente ella, como si fuera mío. Y por un momento no he sabido dónde acababa yo.",
+      "next": "s13_43"
+    },
+    {
+      "id": "s13_43",
+      "type": "narration",
+      "character": null,
+      "text": "Isa respira hondo. Hace lo que hace siempre antes de un examen, cuando los nervios la desbordan: cierra los ojos y repasa el temario en voz baja.",
+      "next": "s13_44"
+    },
+    {
+      "id": "s13_44",
+      "type": "dialogue",
+      "character": null,
+      "text": "(en voz baja) Tema uno. La Constitución española de 1978. Estructura. Título preliminar…",
+      "next": "s13_45"
+    },
+    {
+      "id": "s13_45",
+      "type": "thought",
+      "character": null,
+      "protagonistExpression": "neutral",
+      "text": "Esto es mío. Las tardes estudiando, los simulacros, los nervios antes de cada examen de la opo. Ayla no ha estudiado nunca una oposición. Esto es solo mío.",
+      "next": "s13_46"
+    },
+    {
+      "id": "s13_46",
+      "type": "narration",
+      "character": null,
+      "text": "Poco a poco, las manos dejan de temblar. Isa coge un pósit de los de Sara, escribe su nombre muy despacio, con su letra, y lo pega por dentro de la puerta del armario.",
+      "next": "s13_47"
+    },
+    {
+      "id": "s13_47",
+      "type": "thought",
+      "character": null,
+      "protagonistExpression": "neutral",
+      "text": "Para acordarme de quién soy cuando me mire en ese espejo.",
+      "next": "s13_48"
+    },
+    {
+      "id": "s13_48",
+      "type": "thought",
+      "character": null,
+      "protagonistExpression": "neutral",
+      "text": "A Sara no se lo cuento todavía. Ella tiene lo de A***. Esto lo hablo esta noche con C***, si viene.",
+      "next": "s14_01"
+    },
+    {
+      "id": "s14_01",
+      "type": "narration",
+      "character": null,
+      "background": "piso_franco_noche",
+      "activeCharacter": "persona_j",
+      "text": "19:00 · Puerta del piso\nJ*** se asoma a la puerta.",
+      "next": "s14_02"
+    },
+    {
+      "id": "s14_02",
+      "type": "dialogue",
+      "character": "persona_j",
+      "expression": "neutral",
+      "text": "Otra visita. Una chica con el pelo morado pregunta por Ayla. Lydia. Le han dado el alta esta mañana y trae algo.",
+      "next": "s14_03"
+    },
+    {
+      "id": "s14_03",
+      "type": "thought",
+      "character": null,
+      "protagonistExpression": "neutral",
+      "text": "Lydia. La de verdad, la de la partida. Habla muchísimo y duerme a dos metros de Ayla: me calaría en medio segundo.",
+      "next": "s14_04"
+    },
+    {
+      "id": "s14_04",
+      "type": "dialogue",
+      "character": "sara",
+      "expression": "neutral",
+      "text": "Que no te vea. O sí. No sé. Yo solo opino.",
+      "next": "s14_05"
+    },
+    {
+      "id": "s14_05",
+      "type": "choice",
+      "character": null,
+      "text": "Lydia espera en el rellano. ¿Qué haces?",
+      "choices": [
+        {
+          "label": "«Que se lo dé a J***. Desde aquí no me ve.»",
+          "affinityChanges": {},
+          "set": {
+            "ayl_esp_d08": "A"
+          },
+          "flag": "isa_lydia_persona_j",
+          "next": "s14b24_1"
+        },
+        {
+          "label": "Abrir con la cadena puesta. Solo una rendija.",
+          "affinityChanges": {},
+          "set": {
+            "ayl_esp_d08": "B"
+          },
+          "flag": "isa_lydia_cadena",
+          "next": "s14b25_1"
+        }
+      ]
+    },
+    {
+      "id": "s14b24_1",
+      "type": "dialogue",
+      "character": null,
+      "text": "Que se lo dé a J***. Desde aquí no me ve.",
+      "activeCharacter": "sara",
+      "next": "s14b24_2"
+    },
+    {
+      "id": "s14b24_2",
+      "type": "narration",
+      "character": null,
+      "activeCharacter": "persona_j",
+      "text": "Lydia se queda en el rellano.",
+      "next": "s14b24_3"
+    },
+    {
+      "id": "s14b24_3",
+      "type": "dialogue",
+      "character": "lydia",
+      "hideSprite": true,
+      "text": "¡Dale esto a Ayla! Es una planta. Es para que no esté sola en ese piso.",
+      "next": "s14b24_4"
+    },
+    {
+      "id": "s14b24_4",
+      "type": "dialogue",
+      "character": "lydia",
+      "hideSprite": true,
+      "text": "Y dile que estoy bien, que ya me han dado el alta, que ya le contaré todo, y que…",
+      "next": "s14b24_5"
+    },
+    {
+      "id": "s14b24_5",
+      "type": "dialogue",
+      "character": "persona_j",
+      "expression": "neutral",
+      "text": "Se lo digo.",
+      "next": "s14b24_6"
+    },
+    {
+      "id": "s14b24_6",
+      "type": "dialogue",
+      "character": "lydia",
+      "hideSprite": true,
+      "text": "¡Y que la quiero!",
+      "next": "s14b24_7"
+    },
+    {
+      "id": "s14b24_7",
+      "type": "thought",
+      "character": null,
+      "protagonistExpression": "neutral",
+      "text": "Lydia. Habla por los codos y aun así se le nota cuánto la quiere. Ayla, tienes mucha suerte.",
+      "next": "s14_06"
+    },
+    {
+      "id": "s14b25_1",
+      "type": "narration",
+      "character": null,
+      "activeCharacter": "lydia",
+      "text": "Isa abre con la cadena puesta. Por la rendija aparece Lydia, con su pelo violeta y una maceta pequeña en las manos.",
+      "next": "s14b25_2"
+    },
+    {
+      "id": "s14b25_2",
+      "type": "dialogue",
+      "character": "lydia",
+      "expression": "happy",
+      "text": "¡Ayla! …Espera.",
+      "next": "s14b25_3"
+    },
+    {
+      "id": "s14b25_3",
+      "type": "dialogue",
+      "character": "lydia",
+      "expression": "surprised",
+      "text": "Tú no eres Ayla.",
+      "next": "s14b25_4"
+    },
+    {
+      "id": "s14b25_4",
+      "type": "dialogue",
+      "character": null,
+      "text": "Soy Ayla. Con el pelo liso. Me lo he planchado.",
+      "activeCharacter": "lydia",
+      "next": "s14b25_5"
+    },
+    {
+      "id": "s14b25_5",
+      "type": "dialogue",
+      "character": "lydia",
+      "expression": "surprised",
+      "text": "¿En un piso franco?",
+      "next": "s14b25_6"
+    },
+    {
+      "id": "s14b25_6",
+      "type": "dialogue",
+      "character": null,
+      "text": "Hay plancha. Es un piso franco muy completo.",
+      "activeCharacter": "lydia",
+      "next": "s14b25_7"
+    },
+    {
+      "id": "s14b25_7",
+      "type": "narration",
+      "character": null,
+      "activeCharacter": "lydia",
+      "text": "Lydia la mira con los ojos entrecerrados. Luego se encoge de hombros y le pasa la maceta por la rendija.",
+      "next": "s14b25_8"
+    },
+    {
+      "id": "s14b25_8",
+      "type": "dialogue",
+      "character": "lydia",
+      "expression": "neutral",
+      "text": "Bueno, dale esto a Ayla. O quédatelo tú. Es para que el piso no esté tan triste.",
+      "next": "s14b25_9"
+    },
+    {
+      "id": "s14b25_9",
+      "type": "dialogue",
+      "character": null,
+      "text": "Gracias, Lydia. De verdad.",
+      "activeCharacter": "lydia",
+      "next": "s14b25_10"
+    },
+    {
+      "id": "s14b25_10",
+      "type": "narration",
+      "character": null,
+      "text": "Lydia se va hablando sola por la escalera.",
+      "next": "s14b25_11"
+    },
+    {
+      "id": "s14b25_11",
+      "type": "thought",
+      "character": null,
+      "protagonistExpression": "neutral",
+      "text": "Me ha calado y le ha dado igual. Lydia es la mejor.",
+      "next": "s14_06"
+    },
+    {
+      "id": "s14_06",
+      "type": "narration",
+      "character": null,
+      "text": "Isa pone la planta en la ventana de la cocina y, sin pensarlo, gira la maceta para que le dé la luz por un lado concreto.",
+      "next": "s14_07"
+    },
+    {
+      "id": "s14_07",
+      "type": "thought",
+      "character": null,
+      "protagonistExpression": "neutral",
+      "text": "¿Por qué sé yo que esta planta tiene un lado bueno? Yo no sé nada de plantas. Ayla, por lo visto, sí.",
+      "next": "s15_01"
+    },
+    {
+      "id": "s15_01",
+      "type": "narration",
+      "character": null,
+      "background": "piso_franco_cocina_noche",
+      "activeCharacter": "persona_j",
+      "text": "20:30 · Cocina\nJ*** trae las pizzas: una hawaiana con piña y otra barbacoa. Sara le da tres onzas de chocolate.",
+      "next": "s15_02"
+    },
+    {
+      "id": "s15_02",
+      "type": "dialogue",
+      "character": "persona_j",
+      "expression": "neutral",
+      "text": "Ay, muchas gracias. (Mira el corcho desde la puerta.) ¿Eso soy yo?",
+      "next": "s15_03"
+    },
+    {
+      "id": "s15_03",
+      "type": "dialogue",
+      "character": "sara",
+      "expression": "neutral",
+      "text": "No.",
+      "next": "s15_04"
+    },
+    {
+      "id": "s15_04",
+      "type": "dialogue",
+      "character": "persona_j",
+      "expression": "neutral",
+      "text": "Pone «J*** (¿Jackson?)».",
+      "next": "s15_05"
+    },
+    {
+      "id": "s15_05",
+      "type": "dialogue",
+      "character": "sara",
+      "expression": "neutral",
+      "text": "Es otro J***.",
+      "next": "s15_06"
+    },
+    {
+      "id": "s15_06",
+      "type": "dialogue",
+      "character": "persona_j",
+      "expression": "neutral",
+      "text": "¿Y la hawaiana es para las dos? (Las mira raro.)",
+      "next": "s15_07"
+    },
+    {
+      "id": "s15_07",
+      "type": "dialogue",
+      "character": null,
+      "text": "Para las dos.",
+      "activeCharacter": "persona_j",
+      "next": "s15_08"
+    },
+    {
+      "id": "s15_08",
+      "type": "thought",
+      "character": null,
+      "protagonistExpression": "neutral",
+      "text": "Pobre J***. Viene a hacer un turno tranquilo y acaba de sospechoso en un corcho. Bueno, el J*** de mi cabeza.",
+      "next": "s15_09"
+    },
+    {
+      "id": "s15_09",
+      "type": "dialogue",
+      "character": "sara",
+      "expression": "neutral",
+      "text": "En la partida, aquí Soledad le preguntaba a Ayla si a ella también le gustaba con piña.",
+      "next": "s15_10"
+    },
+    {
+      "id": "s15_10",
+      "type": "dialogue",
+      "character": null,
+      "text": "Me encanta. Mucha gente no la soporta, pero a mí sí. ¿Te acuerdas del día en mi casa? La piscina, las pizzas…",
+      "activeCharacter": "sara",
+      "next": "s15_11"
+    },
+    {
+      "id": "s15_11",
+      "type": "dialogue",
+      "character": "sara",
+      "expression": "neutral",
+      "text": "Siii. Ese día fue perfecto.",
+      "next": "s15_12"
+    },
+    {
+      "id": "s15_12",
+      "type": "dialogue",
+      "character": null,
+      "text": "Pues esto es igual, pero con policías en la puerta.",
+      "activeCharacter": "sara",
+      "next": "s15_13"
+    },
+    {
+      "id": "s15_13",
+      "type": "dialogue",
+      "character": "sara",
+      "expression": "neutral",
+      "text": "Yo creo que mañana nos separarán. Para ver si nuestras versiones cuadran.",
+      "next": "s15_14"
+    },
+    {
+      "id": "s15_14",
+      "type": "dialogue",
+      "character": null,
+      "text": "Tiene sentido. Juntas intentaríamos que cuadraran.",
+      "activeCharacter": "sara",
+      "next": "s15_15"
+    },
+    {
+      "id": "s15_15",
+      "type": "dialogue",
+      "character": "sara",
+      "expression": "neutral",
+      "text": "¿Y si me preguntan cómo me llamo? ¿Digo Soledad o digo Sara?",
+      "next": "s15_16"
+    },
+    {
+      "id": "s15_16",
+      "type": "dialogue",
+      "character": null,
+      "text": "Di la verdad, en orden. Y el resto, en manos del destino. O de C***, que viene a ser lo mismo.",
+      "activeCharacter": "sara",
+      "next": "s15_17"
+    },
+    {
+      "id": "s15_17",
+      "type": "dialogue",
+      "character": null,
+      "text": "Además, esto es como un examen de la opo: te pasas meses preparándote y luego te cae la pregunta que no te sabes. Y sobrevives.",
+      "activeCharacter": "sara",
+      "next": "s15_18"
+    },
+    {
+      "id": "s15_18",
+      "type": "dialogue",
+      "character": "sara",
+      "expression": "neutral",
+      "text": "No te acuestes tarde. Mañana tenemos que estar frescas.",
+      "next": "s15_19"
+    },
+    {
+      "id": "s15_19",
+      "type": "dialogue",
+      "character": null,
+      "text": "Solo un par de capítulos, para no pensar.",
+      "activeCharacter": "sara",
+      "next": "s15_20"
+    },
+    {
+      "id": "s15_20",
+      "type": "thought",
+      "character": null,
+      "protagonistExpression": "neutral",
+      "text": "Mentira. No voy a leer. Voy a poner la alarma a medianoche. Cambio de turno. Si alguien entiende lo que pasa, es la máster.",
+      "next": "s16_01"
+    },
+    {
+      "id": "s16_01",
+      "type": "narration",
+      "character": null,
+      "background": "piso_franco_noche",
+      "text": "00:00 · Puerta del piso\nSuena la alarma. Isa sale de puntillas. En el sofá del salón está Sara dormida, hecha un ovillo delante del corcho, con el libro de romance en el suelo.",
+      "next": "s16_02"
+    },
+    {
+      "id": "s16_02",
+      "type": "thought",
+      "character": null,
+      "protagonistExpression": "neutral",
+      "text": "Se ha quedado vigilando el corcho. Claro que sí.",
+      "next": "s16_03"
+    },
+    {
+      "id": "s16_03",
+      "type": "narration",
+      "character": null,
+      "text": "Isa la tapa con la manta y mira por la mirilla. Es el cambio de turno: J*** recoge sus papeles y llega C***. Por la mirilla solo se ven a medias, deformados por el cristal.",
+      "next": "s16_04"
+    },
+    {
+      "id": "s16_04",
+      "type": "dialogue",
+      "character": "persona_c",
+      "hideSprite": true,
+      "text": "Holiiii. Ya estoy aquí.",
+      "next": "s16_05"
+    },
+    {
+      "id": "s16_05",
+      "type": "dialogue",
+      "character": "persona_j",
+      "hideSprite": true,
+      "text": "Una me ha pedido hilo rojo.",
+      "next": "s16_06"
+    },
+    {
+      "id": "s16_06",
+      "type": "dialogue",
+      "character": "persona_c",
+      "hideSprite": true,
+      "text": "Ya me *** ***. Es ***.",
+      "next": "s16_07"
+    },
+    {
+      "id": "s16_07",
+      "type": "narration",
+      "character": null,
+      "text": "Por la *** *** *** ***. Pizza. Ella le *** *** ***. Luego ***. Isa aparta *** ***.",
+      "next": "s16_08"
+    },
+    {
+      "id": "s16_08",
+      "type": "thought",
+      "character": null,
+      "protagonistExpression": "neutral",
+      "text": "Vale. Esta es *** *** *** ***. Menos mal *** *** ***. Bueno, *** ***»… Me alegro *** *** *** ***.",
+      "next": "s16_09"
+    },
+    {
+      "id": "s16_09",
+      "type": "narration",
+      "character": null,
+      "activeCharacter": "persona_c",
+      "text": "J*** se va. Isa espera tres segundos por dignidad y abre la puerta.",
+      "next": "s16_10"
+    },
+    {
+      "id": "s16_10",
+      "type": "dialogue",
+      "character": null,
+      "text": "Hola.",
+      "activeCharacter": "persona_c",
+      "next": "s16_11"
+    },
+    {
+      "id": "s16_11",
+      "type": "dialogue",
+      "character": "persona_c",
+      "expression": "neutral",
+      "text": "Hola. ¿No duermes?",
+      "next": "s16_12"
+    },
+    {
+      "id": "s16_12",
+      "type": "dialogue",
+      "character": null,
+      "text": "Estoy un poco nerviosa por… todo.",
+      "activeCharacter": "persona_c",
+      "next": "s16_13"
+    },
+    {
+      "id": "s16_13",
+      "type": "dialogue",
+      "character": "persona_c",
+      "expression": "neutral",
+      "text": "¿Quieres que hablemos? Puedo pasar.",
+      "next": "s16_14"
+    },
+    {
+      "id": "s16_14",
+      "type": "dialogue",
+      "character": null,
+      "text": "Claro. No me tienes que pedir permiso.",
+      "activeCharacter": "persona_c",
+      "next": "s16_15"
+    },
+    {
+      "id": "s16_15",
+      "type": "dialogue",
+      "character": "persona_c",
+      "expression": "neutral",
+      "text": "Prefiero pedírtelo. Lo dice el personaje. Me lo sé de memoria: lo escribí yo.",
+      "next": "s17_01"
+    },
+    {
+      "id": "s17_01",
+      "type": "narration",
+      "character": null,
+      "background": "piso_franco_cocina_noche",
+      "activeCharacter": "persona_c",
+      "text": "00:10 · Cocina\nNo se sientan en el sofá, porque está Sara dormida. Se van a la cocina y hablan en susurros, con la luz del extractor encendida.",
+      "next": "s17_02"
+    },
+    {
+      "id": "s17_02",
+      "type": "dialogue",
+      "character": null,
+      "text": "C***, ¿esto es real?",
+      "activeCharacter": "persona_c",
+      "next": "s17_03"
+    },
+    {
+      "id": "s17_03",
+      "type": "dialogue",
+      "character": "persona_c",
+      "expression": "neutral",
+      "text": "Define real.",
+      "next": "s17_04"
+    },
+    {
+      "id": "s17_04",
+      "type": "dialogue",
+      "character": null,
+      "text": "No me hagas eso.",
+      "activeCharacter": "persona_c",
+      "next": "s17_05"
+    },
+    {
+      "id": "s17_05",
+      "type": "dialogue",
+      "character": "persona_c",
+      "expression": "neutral",
+      "text": "Vale, vale. Cuéntame qué te preocupa.",
+      "next": "s17_06"
+    },
+    {
+      "id": "s17_06",
+      "type": "dialogue",
+      "character": null,
+      "text": "¿Te acuerdas *** *** *** ***? Empezaba siendo *** *** *** ***. Y luego *** *** *** ***.",
+      "activeCharacter": "persona_c",
+      "next": "s17_07"
+    },
+    {
+      "id": "s17_07",
+      "type": "dialogue",
+      "character": "persona_c",
+      "expression": "neutral",
+      "text": "Sí. Luna, Frey, Lydia y Ethan estaban vivos. Leo, Xavier y Ryan no respondían.",
+      "next": "s17_08"
+    },
+    {
+      "id": "s17_08",
+      "type": "dialogue",
+      "character": null,
+      "text": "¿Te lo sabes de memoria?",
+      "activeCharacter": "persona_c",
+      "next": "s17_09"
+    },
+    {
+      "id": "s17_09",
+      "type": "dialogue",
+      "character": "persona_c",
+      "expression": "neutral",
+      "text": "Me hizo sentir muy orgullosa de mi historia. Claro que me lo sé.",
+      "next": "s17_10"
+    },
+    {
+      "id": "s17_10",
+      "type": "dialogue",
+      "character": null,
+      "text": "Pues el sueño acababa conmigo buscando a Soledad. Y Soledad no respondía. Me desperté sin encontrarla.",
+      "activeCharacter": "persona_c",
+      "next": "s17_11"
+    },
+    {
+      "id": "s17_11",
+      "type": "dialogue",
+      "character": null,
+      "text": "El domingo, en el sofá, volví a ver los tráileres volando. Y ahora Sara está ahí dormida y me da miedo que mañana, cuando se despierte, ya no sea Sara. O que no esté.",
+      "activeCharacter": "persona_c",
+      "next": "s17_12"
+    },
+    {
+      "id": "s17_12",
+      "type": "dialogue",
+      "character": null,
+      "text": "Y no es solo el sueño. Desde el domingo noto cosas que no son mías. Rizos que no tengo. Una canción en noruego. Esto.",
+      "activeCharacter": "persona_c",
+      "next": "s17_13"
+    },
+    {
+      "id": "s17_13",
+      "type": "narration",
+      "character": null,
+      "activeCharacter": "persona_c",
+      "text": "Isa saca el pósit del bolsillo del pijama y lo deja en la encimera: «AYLA» arriba, con una letra que no es la suya, e «ISA» debajo, con la suya.",
+      "next": "s17_14"
+    },
+    {
+      "id": "s17_14",
+      "type": "dialogue",
+      "character": null,
+      "text": "Quería escribir mi nombre. Me ha salido el suyo. Solo me ha salido el mío cuando me he concentrado.",
+      "activeCharacter": "persona_c",
+      "next": "s17_15"
+    },
+    {
+      "id": "s17_15",
+      "type": "dialogue",
+      "character": null,
+      "text": "Y cuando he tocado la cajita del colgante he estado delante de una puerta cerrada. Como cuando a Ayla la encerraron.",
+      "activeCharacter": "persona_c",
+      "next": "s17_16"
+    },
+    {
+      "id": "s17_16",
+      "type": "dialogue",
+      "character": null,
+      "text": "Y esta tarde, cuando Frey la ha llamado desde el rellano, he sentido lo que siente ella por él. Como si fuera mío. Me he tenido que poner a repasar el temario de la opo para volver.",
+      "activeCharacter": "persona_c",
+      "next": "s17_17"
+    },
+    {
+      "id": "s17_17",
+      "type": "thought",
+      "character": null,
+      "protagonistExpression": "neutral",
+      "text": "Ya está. Lo he dicho en voz alta. Qué vergüenza.",
+      "next": "s17_18"
+    },
+    {
+      "id": "s17_18",
+      "type": "dialogue",
+      "character": "persona_c",
+      "expression": "neutral",
+      "text": "Vale. Te voy a contar una teoría, y tú me dices si es una locura.",
+      "next": "s17_19"
+    },
+    {
+      "id": "s17_19",
+      "type": "dialogue",
+      "character": null,
+      "text": "Va a ser una locura.",
+      "activeCharacter": "persona_c",
+      "next": "s17_20"
+    },
+    {
+      "id": "s17_20",
+      "type": "dialogue",
+      "character": "persona_c",
+      "expression": "neutral",
+      "text": "Seguro. ¿Y si tu sueño fue una fisura?",
+      "next": "s17_21"
+    },
+    {
+      "id": "s17_21",
+      "type": "dialogue",
+      "character": null,
+      "text": "¿Una fisura de EDEL?",
+      "activeCharacter": "persona_c",
+      "next": "s17_22"
+    },
+    {
+      "id": "s17_22",
+      "type": "dialogue",
+      "character": "persona_c",
+      "expression": "neutral",
+      "text": "Frey ve las fisuras, las cruza y las cierra. ¿Y si tu sueño fue una grieta entre tu mundo y el de Ayla? Por eso empezabas siendo tú y acababas siendo ella. Y por eso estamos aquí.",
+      "next": "s17_23"
+    },
+    {
+      "id": "s17_23",
+      "type": "dialogue",
+      "character": "persona_c",
+      "expression": "neutral",
+      "text": "Y si las fisuras se pueden cruzar, se cruzan en los dos sentidos. Tú estás en Ayla, pero Ayla también está en ti. Lo que notas son sus recuerdos, que se le escapan por la grieta. Y el pósit lo dice claro: cuando escribes sin pensar, escribe ella. Cuando te concentras, vuelves a ser tú.",
+      "next": "s17_24"
+    },
+    {
+      "id": "s17_24",
+      "type": "dialogue",
+      "character": "persona_c",
+      "expression": "neutral",
+      "text": "Y no encontrabas a Soledad porque buscabas en el sitio equivocado. No estaba en un refugio. Estaba aquí, esperándote, haciendo un corcho.",
+      "next": "s17_25"
+    },
+    {
+      "id": "s17_25",
+      "type": "dialogue",
+      "character": null,
+      "text": "(Se ríe bajito.) C***, de verdad.",
+      "activeCharacter": "persona_c",
+      "next": "s17_26"
+    },
+    {
+      "id": "s17_26",
+      "type": "choice",
+      "character": null,
+      "text": "¿Qué le respondes a la teoría de C***?",
+      "choices": [
+        {
+          "label": "«Es una locura. Pero me tranquiliza.»",
+          "affinityChanges": {},
+          "set": {
+            "ayl_esp_d09": "A"
+          },
+          "flag": "isa_acepta_fisura",
+          "next": "s17b26_1"
+        },
+        {
+          "label": "«Vale, pero si es una fisura, ¿quién la cierra?»",
+          "affinityChanges": {},
+          "set": {
+            "ayl_esp_d09": "B"
+          },
+          "flag": "isa_pregunta_cierre",
+          "next": "s17b27_1"
+        },
+        {
+          "label": "«No se lo cuentes a Sara, que lo mete en el corcho y no salimos de aquí.»",
+          "affinityChanges": {},
+          "set": {
+            "ayl_esp_d09": "C"
+          },
+          "flag": "isa_protege_sara",
+          "next": "s17b28_1"
+        }
+      ]
+    },
+    {
+      "id": "s17b26_1",
+      "type": "dialogue",
+      "character": null,
+      "text": "Es una locura. Pero me tranquiliza.",
+      "activeCharacter": "persona_c",
+      "next": "s17_27"
+    },
+    {
+      "id": "s17b27_1",
+      "type": "dialogue",
+      "character": null,
+      "text": "Vale, pero si es una fisura, ¿quién la cierra?",
+      "activeCharacter": "persona_c",
+      "next": "s17b27_2"
+    },
+    {
+      "id": "s17b27_2",
+      "type": "dialogue",
+      "character": "persona_c",
+      "expression": "neutral",
+      "text": "Vosotras. Cuando dejéis de tener miedo de perderos.",
+      "next": "s17_27"
+    },
+    {
+      "id": "s17b28_1",
+      "type": "dialogue",
+      "character": null,
+      "text": "No se lo cuentes a Sara, que lo mete en el corcho y no salimos de aquí.",
+      "activeCharacter": "persona_c",
+      "next": "s17b28_2"
+    },
+    {
+      "id": "s17b28_2",
+      "type": "dialogue",
+      "character": "persona_c",
+      "expression": "neutral",
+      "text": "Trato hecho. Nuestro secreto.",
+      "next": "s17_27"
+    },
+    {
+      "id": "s17_27",
+      "type": "dialogue",
+      "character": "persona_c",
+      "expression": "neutral",
+      "text": "Escúchame. Voy a asegurarme de que nada os ponga en peligro. A ninguna de las dos.",
+      "next": "s17_28"
+    },
+    {
+      "id": "s17_28",
+      "type": "dialogue",
+      "character": null,
+      "text": "C***. Eso lo dice Frey.",
+      "activeCharacter": "persona_c",
+      "next": "s17_29"
+    },
+    {
+      "id": "s17_29",
+      "type": "dialogue",
+      "character": "persona_c",
+      "expression": "neutral",
+      "text": "Ya. Llevo todo el día con su uniforme y se me pega. Pero lo digo yo. Y lo digo en serio.",
+      "next": "s17_30"
+    },
+    {
+      "id": "s17_30",
+      "type": "dialogue",
+      "character": null,
+      "text": "Ya lo sé. Me lo decís siempre, de una forma u otra.",
+      "activeCharacter": "persona_c",
+      "next": "s17_31"
+    },
+    {
+      "id": "s17_31",
+      "type": "thought",
+      "character": null,
+      "protagonistExpression": "neutral",
+      "text": "En Nochevieja *** *** *** ***. Por seguir *** *** *** ***. Y aquí *** *** *** ***.",
+      "next": "s17_32"
+    },
+    {
+      "id": "s17_32",
+      "type": "dialogue",
+      "character": "persona_c",
+      "expression": "neutral",
+      "text": "¿Eso es importante para ti?",
+      "next": "s17_33"
+    },
+    {
+      "id": "s17_33",
+      "type": "dialogue",
+      "character": null,
+      "text": "¿Me estás haciendo la escena del sofá?",
+      "activeCharacter": "persona_c",
+      "next": "s17_34"
+    },
+    {
+      "id": "s17_34",
+      "type": "dialogue",
+      "character": "persona_c",
+      "expression": "neutral",
+      "text": "Un poquito. Contesta, que es bonita.",
+      "next": "s17_35"
+    },
+    {
+      "id": "s17_35",
+      "type": "dialogue",
+      "character": null,
+      "text": "Confiar. Sí. Sois las personas de las que más me fío.",
+      "activeCharacter": "persona_c",
+      "next": "s17_36"
+    },
+    {
+      "id": "s17_36",
+      "type": "dialogue",
+      "character": "persona_c",
+      "expression": "neutral",
+      "text": "Ay. Me vas a hacer llorar con el uniforme de Frey, y Frey no llora.",
+      "next": "s17_37"
+    },
+    {
+      "id": "s17_37",
+      "type": "narration",
+      "character": null,
+      "activeCharacter": "persona_c",
+      "text": "C*** le da un abrazo. Un abrazo de amiga, de los de verdad. Luego mira hacia el salón, donde Sara ronca muy bajito.",
+      "next": "s17_38"
+    },
+    {
+      "id": "s17_38",
+      "type": "dialogue",
+      "character": "persona_c",
+      "expression": "neutral",
+      "text": "Me voy, que J*** me ha dejado pizza y un ladrón de manzanas en el rellano, y como tarde me lo quita.",
+      "next": "s17_39"
+    },
+    {
+      "id": "s17_39",
+      "type": "dialogue",
+      "character": "persona_c",
+      "expression": "neutral",
+      "text": "¿Serás capaz de fingir delante de mí mañana, en el interrogatorio?",
+      "next": "s17_40"
+    },
+    {
+      "id": "s17_40",
+      "type": "dialogue",
+      "character": null,
+      "text": "Seguro que sí. (Pausa.) Eso también era de Frey. Lo estás haciendo a propósito.",
+      "activeCharacter": "persona_c",
+      "next": "s17_41"
+    },
+    {
+      "id": "s17_41",
+      "type": "dialogue",
+      "character": "persona_c",
+      "expression": "neutral",
+      "text": "Solo te estoy haciendo rabiar. Ve a descansar.",
+      "next": "s17_42"
+    },
+    {
+      "id": "s17_42",
+      "type": "narration",
+      "character": null,
+      "text": "Le da un beso en la mejilla. Isa vuelve a su habitación y cierra la puerta. Mientras se mete en la cama, oye a C*** en el recibidor, poniéndose la chaqueta, y luego la voz de Sara, medio dormida, en el salón: «Espera. Espera un momento».",
+      "next": "s17_43"
+    },
+    {
+      "id": "s17_43",
+      "type": "thought",
+      "character": null,
+      "protagonistExpression": "neutral",
+      "text": "Sara se *** ***. Bien. Lo de *** *** *** ***.",
+      "next": "s18_01"
+    },
+    {
+      "id": "s18_01",
+      "type": "narration",
+      "character": null,
+      "background": "pantalla_negra",
+      "text": "P***, ***\nA las *** *** *** ***. Vuelve al *** *** *** ***. Cierra *** ***.",
+      "next": "s18_02"
+    },
+    {
+      "id": "s18_02",
+      "type": "narration",
+      "character": null,
+      "text": "Un ***. A*** al *** *** *** ***. C*** y *** *** *** ***.",
+      "next": "s18_03"
+    },
+    {
+      "id": "s18_03",
+      "type": "narration",
+      "character": null,
+      "text": "S***. La casa *** *** *** ***.",
+      "next": "s18_04"
+    },
+    {
+      "id": "s18_04",
+      "type": "narration",
+      "character": null,
+      "text": "L***, *** ***. A Sara *** *** *** ***. Pasteles de *** *** *** ***.",
+      "next": "s18_05"
+    },
+    {
+      "id": "s18_05",
+      "type": "narration",
+      "character": null,
+      "text": "En ese *** *** *** ***.",
+      "next": "s18_06"
+    },
+    {
+      "id": "s18_06",
+      "type": "narration",
+      "character": null,
+      "text": "Tres años *** *** *** ***. A*** se *** *** *** ***. Ellas ***.",
+      "next": "s19_01"
+    },
+    {
+      "id": "s19_01",
+      "type": "narration",
+      "character": null,
+      "background": "piso_franco_salon_noche",
+      "text": "04:00 · Salón\nEn el salón, Sara duerme delante del corcho.",
+      "next": "s19_02"
+    },
+    {
+      "id": "s19_02",
+      "type": "thought",
+      "character": null,
+      "protagonistExpression": "neutral",
+      "text": "En el sueño buscaba a Soledad y no la encontraba. Ahora la tengo aquí, a un metro, dormida delante del corcho. Ya no la estoy buscando: la he encontrado.",
+      "next": "s19_03"
+    },
+    {
+      "id": "s19_03",
+      "type": "narration",
+      "character": null,
+      "glitch": true,
+      "text": "La tele apagada refleja el salón. En el reflejo, junto al sofá, hay alguien más. Isa se gira despacio: a su lado, en el suelo, empieza a dibujarse Ayla, fundiéndose con la penumbra y con la luz de la farola.",
+      "activeCharacter": "ayla",
+      "spriteOpacity": 0.5,
+      "next": "s19_04"
+    },
+    {
+      "id": "s19_04",
+      "type": "narration",
+      "character": null,
+      "text": "Isa la mira. Ayla está ahí, sentada a su lado, y a la vez no del todo: a través de sus rizos se ven las rayas de la persiana.",
+      "activeCharacter": "ayla",
+      "spriteOpacity": 0.5,
+      "next": "s19_05"
+    },
+    {
+      "id": "s19_05",
+      "type": "dialogue",
+      "character": "ayla",
+      "expression": "neutral",
+      "text": "Te he visto en la cocina con C***. Te tiemblan las manos igual que a mí.",
+      "activeCharacter": "ayla",
+      "spriteOpacity": 0.5,
+      "next": "s19_06"
+    },
+    {
+      "id": "s19_06",
+      "type": "dialogue",
+      "character": null,
+      "text": "(muy bajito, para no despertar a Sara) Hola, Ayla. Sí. Me tiemblan desde el domingo.",
+      "activeCharacter": "ayla",
+      "spriteOpacity": 0.5,
+      "next": "s19_07"
+    },
+    {
+      "id": "s19_07",
+      "type": "dialogue",
+      "character": null,
+      "text": "Los rizos, la canción, la letra del pósit, la puerta… ¿eras tú?",
+      "activeCharacter": "ayla",
+      "spriteOpacity": 0.5,
+      "next": "s19_08"
+    },
+    {
+      "id": "s19_08",
+      "type": "dialogue",
+      "character": "ayla",
+      "expression": "neutral",
+      "text": "Te iba dejando cosas mías. Para que no te perdieras, como en tu sueño.",
+      "activeCharacter": "ayla",
+      "spriteOpacity": 0.5,
+      "next": "s19_09"
+    },
+    {
+      "id": "s19_09",
+      "type": "dialogue",
+      "character": null,
+      "text": "Casi me pierdo igual. Pero gracias por no soltarme.",
+      "activeCharacter": "ayla",
+      "spriteOpacity": 0.5,
+      "next": "s19_10"
+    },
+    {
+      "id": "s19_10",
+      "type": "dialogue",
+      "character": "ayla",
+      "expression": "sad",
+      "text": "¿Te cuesta ser yo?",
+      "activeCharacter": "ayla",
+      "spriteOpacity": 0.5,
+      "next": "s19_11"
+    },
+    {
+      "id": "s19_11",
+      "type": "dialogue",
+      "character": null,
+      "text": "A veces, la verdad. Tú eres valiente y directa, y yo prefiero calmarnos todas antes de abrir una puerta. Y las escenas románticas en voz alta me dan muchísima vergüenza. Cuando Frey se acercó en el sofá, C*** tuvo que narrar los gestos porque yo me moría.",
+      "activeCharacter": "ayla",
+      "spriteOpacity": 0.5,
+      "next": "s19_12"
+    },
+    {
+      "id": "s19_12",
+      "type": "dialogue",
+      "character": "ayla",
+      "expression": "surprised",
+      "text": "Pues lo hiciste bien.",
+      "activeCharacter": "ayla",
+      "spriteOpacity": 0.5,
+      "next": "s19_13"
+    },
+    {
+      "id": "s19_13",
+      "type": "dialogue",
+      "character": null,
+      "text": "Lo hice bien porque me lo creí. Y ese es el problema.",
+      "activeCharacter": "ayla",
+      "spriteOpacity": 0.5,
+      "next": "s19_14"
+    },
+    {
+      "id": "s19_14",
+      "type": "dialogue",
+      "character": null,
+      "text": "Esta tarde, cuando Frey te ha llamado por la puerta, el corazón que se me ha acelerado era el tuyo. Y me he tenido que agarrar a la Constitución para acordarme de quién era yo.",
+      "activeCharacter": "ayla",
+      "spriteOpacity": 0.5,
+      "next": "s19_15"
+    },
+    {
+      "id": "s19_15",
+      "type": "dialogue",
+      "character": "ayla",
+      "expression": "surprised",
+      "text": "¿A la Constitución?",
+      "activeCharacter": "ayla",
+      "spriteOpacity": 0.5,
+      "next": "s19_16"
+    },
+    {
+      "id": "s19_16",
+      "type": "dialogue",
+      "character": null,
+      "text": "Era lo primero que tenía a mano que fuera solo mío. Luego me acordé de todo lo demás.",
+      "activeCharacter": "ayla",
+      "spriteOpacity": 0.5,
+      "next": "s19_17"
+    },
+    {
+      "id": "s19_17",
+      "type": "dialogue",
+      "character": "ayla",
+      "expression": "neutral",
+      "text": "¿De qué más?",
+      "activeCharacter": "ayla",
+      "spriteOpacity": 0.5,
+      "next": "s19_18"
+    },
+    {
+      "id": "s19_18",
+      "type": "dialogue",
+      "character": null,
+      "text": "De *** ***. De Sara *** *** ***. De mi *** *** *** ***. De una *** *** *** ***.",
+      "activeCharacter": "ayla",
+      "spriteOpacity": 0.5,
+      "next": "s19_19"
+    },
+    {
+      "id": "s19_19",
+      "type": "dialogue",
+      "character": null,
+      "text": "Cuando dijiste *** *** *** ***. En mi *** *** *** ***. Y el *** *** *** ***. Eso tiene *** ***. Lo que *** *** *** ***.",
+      "activeCharacter": "ayla",
+      "spriteOpacity": 0.5,
+      "next": "s19_20"
+    },
+    {
+      "id": "s19_20",
+      "type": "dialogue",
+      "character": null,
+      "text": "Y este *** *** *** ***. En ***. En la *** *** *** ***. Fui buscando *** *** *** ***.",
+      "activeCharacter": "ayla",
+      "spriteOpacity": 0.5,
+      "next": "s19_21"
+    },
+    {
+      "id": "s19_21",
+      "type": "dialogue",
+      "character": "ayla",
+      "expression": "neutral",
+      "text": "¿La encontraste?",
+      "activeCharacter": "ayla",
+      "spriteOpacity": 0.5,
+      "next": "s19_22"
+    },
+    {
+      "id": "s19_22",
+      "type": "dialogue",
+      "character": null,
+      "text": "No. Allí las casas son como graneros enormes de madera, y ninguna te pegaba. (Pausa.) Pero te sentí tan cerca que me dio un poco de miedo.",
+      "activeCharacter": "ayla",
+      "spriteOpacity": 0.5,
+      "next": "s19_23"
+    },
+    {
+      "id": "s19_23",
+      "type": "dialogue",
+      "character": "ayla",
+      "expression": "neutral",
+      "text": "Tú los ves desde fuera. Dime qué piensas de ellos.",
+      "activeCharacter": "ayla",
+      "spriteOpacity": 0.5,
+      "next": "s19_24"
+    },
+    {
+      "id": "s19_24",
+      "type": "dialogue",
+      "character": null,
+      "text": "Frey… lo que tú sientes por él es tuyo. Yo no tengo que sentirlo. Y cuando lo siento, me lío, porque ya no sé de quién es.",
+      "activeCharacter": "ayla",
+      "spriteOpacity": 0.5,
+      "next": "s19_25"
+    },
+    {
+      "id": "s19_25",
+      "type": "dialogue",
+      "character": null,
+      "text": "A Grace no la sueltes, aunque ahora esté rara y no se acuerde de nada.",
+      "activeCharacter": "ayla",
+      "spriteOpacity": 0.5,
+      "next": "s19_26"
+    },
+    {
+      "id": "s19_26",
+      "type": "dialogue",
+      "character": null,
+      "text": "Lydia es lo más parecido a una mejor amiga que tienes aquí. Te quiere muchísimo. Habla por los codos, pero se le nota. Ayer te trajo una planta para que no estuvieras sola.",
+      "activeCharacter": "ayla",
+      "spriteOpacity": 0.5,
+      "next": "s19_27"
+    },
+    {
+      "id": "s19_27",
+      "type": "dialogue",
+      "character": null,
+      "text": "Ethan ahora está en el hospital. Cuando vuelva, déjale estar cerca. Y Soledad… Soledad es a ti lo que Sara es a mí. Todavía no lo sabéis, pero lo vais a saber.",
+      "activeCharacter": "ayla",
+      "spriteOpacity": 0.5,
+      "next": "s19_28"
+    },
+    {
+      "id": "s19_28",
+      "type": "dialogue",
+      "character": "ayla",
+      "expression": "happy",
+      "text": "¿Y Sara?",
+      "activeCharacter": "ayla",
+      "spriteOpacity": 0.5,
+      "next": "s19_29"
+    },
+    {
+      "id": "s19_29",
+      "type": "dialogue",
+      "character": null,
+      "text": "(Mira a Sara dormida.) Sara es la que lleva conmigo desde siempre. La que monta un corcho porque tiene miedo. Igual que tú abres puertas porque tienes miedo. Cada una tiene su manera.",
+      "activeCharacter": "ayla",
+      "spriteOpacity": 0.5,
+      "next": "s19_30"
+    },
+    {
+      "id": "s19_30",
+      "type": "narration",
+      "character": null,
+      "text": "Isa se queda callada mucho rato. En el reflejo, Ayla espera. No la apura.",
+      "activeCharacter": "ayla",
+      "spriteOpacity": 0.5,
+      "next": "s19_31"
+    },
+    {
+      "id": "s19_31",
+      "type": "dialogue",
+      "character": null,
+      "text": "Ayla, te tengo que decir una cosa. Necesito alejarme un poco de ti.",
+      "activeCharacter": "ayla",
+      "spriteOpacity": 0.5,
+      "next": "s19_32"
+    },
+    {
+      "id": "s19_32",
+      "type": "dialogue",
+      "character": "ayla",
+      "expression": "sad",
+      "text": "¿He hecho algo mal?",
+      "activeCharacter": "ayla",
+      "spriteOpacity": 0.5,
+      "next": "s19_33"
+    },
+    {
+      "id": "s19_33",
+      "type": "dialogue",
+      "character": null,
+      "text": "No. Al ***. Te tengo *** ***. Tanto que *** *** *** ***. Y el *** *** *** ***. Hay que *** *** *** ***.",
+      "activeCharacter": "ayla",
+      "spriteOpacity": 0.5,
+      "next": "s19_34"
+    },
+    {
+      "id": "s19_34",
+      "type": "dialogue",
+      "character": null,
+      "text": "Necesito ser *** *** *** ***. La del *** *** *** ***. Para poder *** *** *** ***.",
+      "activeCharacter": "ayla",
+      "spriteOpacity": 0.5,
+      "next": "s19_35"
+    },
+    {
+      "id": "s19_35",
+      "type": "dialogue",
+      "character": "ayla",
+      "expression": "sad",
+      "text": "Yo nunca había tenido a nadie que me cuidara. Y ahora que te tengo, te vas.",
+      "activeCharacter": "ayla",
+      "spriteOpacity": 0.5,
+      "next": "s19_36"
+    },
+    {
+      "id": "s19_36",
+      "type": "narration",
+      "character": null,
+      "text": "A Isa se le escapa una lágrima. No se la seca.",
+      "activeCharacter": "ayla",
+      "spriteOpacity": 0.5,
+      "next": "s19_37"
+    },
+    {
+      "id": "s19_37",
+      "type": "dialogue",
+      "character": null,
+      "text": "No me voy. Me echo un poco hacia atrás, para verte entera. Y ya sabes cuidarte, Ayla. Te he dado lo que yo tenía, que es la calma. Lo demás ya es tuyo. Y tienes a Frey, a Lydia, a Grace y a Soledad.",
+      "activeCharacter": "ayla",
+      "spriteOpacity": 0.5,
+      "next": "s19_38"
+    },
+    {
+      "id": "s19_38",
+      "type": "dialogue",
+      "character": "ayla",
+      "expression": "neutral",
+      "text": "¿Y a ti? ¿Quién te cuida a ti?",
+      "activeCharacter": "ayla",
+      "spriteOpacity": 0.5,
+      "next": "s19_39"
+    },
+    {
+      "id": "s19_39",
+      "type": "narration",
+      "character": null,
+      "text": "Isa mira *** ***. Sara duerme *** *** *** ***.",
+      "activeCharacter": "ayla",
+      "spriteOpacity": 0.5,
+      "next": "s19_40"
+    },
+    {
+      "id": "s19_40",
+      "type": "dialogue",
+      "character": null,
+      "text": "Ellas. Las que *** *** *** ***.",
+      "activeCharacter": "ayla",
+      "spriteOpacity": 0.5,
+      "next": "s19_41"
+    },
+    {
+      "id": "s19_41",
+      "type": "dialogue",
+      "character": "ayla",
+      "expression": "happy",
+      "text": "Entonces el borde está aquí. En el reflejo de la tele. Cuando te mires en él, sabrás cuál de las dos eres.",
+      "activeCharacter": "ayla",
+      "spriteOpacity": 0.5,
+      "next": "s19_42"
+    },
+    {
+      "id": "s19_42",
+      "type": "dialogue",
+      "character": null,
+      "text": "Y la planta de Lydia en medio, para que nadie esté sola.",
+      "activeCharacter": "ayla",
+      "spriteOpacity": 0.5,
+      "next": "s19_43"
+    },
+    {
+      "id": "s19_43",
+      "type": "dialogue",
+      "character": "ayla",
+      "expression": "happy",
+      "text": "Trato hecho.",
+      "activeCharacter": "ayla",
+      "spriteOpacity": 0.5,
+      "next": "s19_44"
+    },
+    {
+      "id": "s19_44",
+      "type": "dialogue",
+      "character": null,
+      "text": "Hoy te toca declarar a ti. Lo básico, lo que viste, sin detalles. No mientas. (Con los ojos mojados.) Yo voy a estar mirando, aunque no me veas.",
+      "activeCharacter": "ayla",
+      "spriteOpacity": 0.5,
+      "next": "s19_45"
+    },
+    {
+      "id": "s19k29_1",
+      "type": "narration",
+      "character": null,
+      "text": "Ayla se pone de pie. Sigue al 50 %, la persiana se ve a través de ella, pero cuando Isa le tiende la mano, por fin la nota.",
+      "activeCharacter": "ayla",
+      "spriteOpacity": 0.5,
+      "next": "s19k29_2"
+    },
+    {
+      "id": "s19k29_2",
+      "type": "dialogue",
+      "character": "ayla",
+      "expression": "happy",
+      "text": "No me tienes que pedir permiso.",
+      "activeCharacter": "ayla",
+      "spriteOpacity": 0.5,
+      "next": "s19k29_3"
+    },
+    {
+      "id": "s19k29_3",
+      "type": "dialogue",
+      "character": null,
+      "text": "Ya. Pero prefiero pedírtelo. (Pausa.) ¿Puedo?",
+      "activeCharacter": "ayla",
+      "spriteOpacity": 0.5,
+      "next": "s19k29_4"
+    },
+    {
+      "id": "s19k29_4",
+      "type": "dialogue",
+      "character": "ayla",
+      "expression": "happy",
+      "text": "Ven.",
+      "activeCharacter": "ayla",
+      "spriteOpacity": 0.5,
+      "next": "s19k29_5"
+    },
+    {
+      "id": "s19k29_5",
+      "type": "narration",
+      "character": null,
+      "text": "Ayla la abraza fuerte, sin preguntar, como abraza Ayla. A Isa se le doblan un poco las rodillas.",
+      "activeCharacter": "ayla",
+      "spriteOpacity": 0.5,
+      "next": "s19k29_6"
+    },
+    {
+      "id": "s19k29_6",
+      "type": "dialogue",
+      "character": "ayla",
+      "expression": "neutral",
+      "text": "(al oído) Ve a ser Isa. Yo te espero aquí, al otro lado de la tele.",
+      "activeCharacter": "ayla",
+      "spriteOpacity": 0.5,
+      "next": "s19k29_7"
+    },
+    {
+      "id": "s19k29_7",
+      "type": "narration",
+      "character": null,
+      "unlockImage": "isa_ayla_abrazo",
+      "text": "Se abrazan en mitad del salón, en silencio para no despertar a Sara. Una línea de estática las recorre a las dos a la vez, como si la realidad no supiera dónde acaba una y empieza la otra.",
+      "activeCharacter": "ayla",
+      "spriteOpacity": 0.5,
+      "next": "s19k29_8"
+    },
+    {
+      "id": "s19k29_8",
+      "type": "thought",
+      "character": null,
+      "protagonistExpression": "neutral",
+      "text": "Vale. Ahora sí sé dónde está el borde.",
+      "activeCharacter": "ayla",
+      "spriteOpacity": 0.5,
+      "next": "s19_46"
+    },
+    {
+      "id": "s19k30_1",
+      "type": "narration",
+      "character": null,
+      "revealImage": "cg_bloqueado",
+      "text": "No has conseguido la imagen.",
+      "activeCharacter": "ayla",
+      "spriteOpacity": 0.5,
+      "next": "s19k30_2"
+    },
+    {
+      "id": "s19k30_2",
+      "type": "dialogue",
+      "character": "ayla",
+      "expression": "neutral",
+      "text": "Ve a ser Isa. Yo te espero aquí, al otro lado de la tele. Nos vemos en la próxima partida.",
+      "activeCharacter": "ayla",
+      "spriteOpacity": 0.5,
+      "next": "s19k30_3"
+    },
+    {
+      "id": "s19k30_3",
+      "type": "narration",
+      "character": null,
+      "text": "Ayla se va borrando despacio, con el mismo fundido con el que llegó. En la tele apagada solo queda el reflejo de Isa.",
+      "activeCharacter": "ayla",
+      "spriteOpacity": 0,
+      "next": "s19k30_4"
+    },
+    {
+      "id": "s19k30_4",
+      "type": "thought",
+      "character": null,
+      "protagonistExpression": "neutral",
+      "text": "Nos vemos, Ayla. Cuida de Soledad.",
+      "next": "s19_46"
+    },
+    {
+      "id": "s19_45",
+      "type": "check",
+      "character": null,
+      "conditions": {
+        "ayl_esp_d01": "A",
+        "ayl_esp_d05": "A",
+        "ayl_esp_d06": "A",
+        "ayl_esp_d07": "D",
+        "ayl_esp_d08": "A",
+        "ayl_esp_d09": "A"
+      },
+      "next": "s19k29_1",
+      "else": "s19k30_1"
+    },
+    {
+      "id": "s19_46",
+      "type": "narration",
+      "character": null,
+      "text": "Isa le arregla la manta a Sara y vuelve a su habitación.",
+      "next": "s19_47"
+    },
+    {
+      "id": "s19_47",
+      "type": "narration",
+      "character": null,
+      "glitch": true,
+      "portrait": "default",
+      "text": "Las paredes parpadean una vez. Muy lejos, como un eco, pasa un tráiler volando. El círculo deja de dudar y se queda quieto.",
+      "next": "s20_01"
+    },
+    {
+      "id": "s20_01",
+      "type": "narration",
+      "character": null,
+      "background": "piso_franco_habitacion",
+      "text": "04:15 · Habitación\nAyla está de pie en medio de su habitación. Tiene el pelo revuelto y el corazón a mil. No sabe cuánto tiempo lleva ahí.",
+      "next": "s20_02"
+    },
+    {
+      "id": "s20_02",
+      "type": "thought",
+      "character": null,
+      "protagonistExpression": "neutral",
+      "text": "Frey ha venido al salón. Hemos hablado. Me ha dicho que estaré a salvo.",
+      "next": "s20_03"
+    },
+    {
+      "id": "s20_03",
+      "type": "thought",
+      "character": null,
+      "protagonistExpression": "surprised",
+      "text": "…Juraría que en algún momento llevaba el pelo largo. Y me habló de una pizza.",
+      "next": "s20_04"
+    },
+    {
+      "id": "s20_04",
+      "type": "narration",
+      "character": null,
+      "text": "En el suelo, junto a sus pies, hay un pósit doblado. Lo abre: «AYLA», con su propia letra. Y debajo, otro nombre, con una letra que no conoce: «ISA». No recuerda haber escrito ninguno de los dos.",
+      "next": "s20_05"
+    },
+    {
+      "id": "s20_05",
+      "type": "thought",
+      "character": null,
+      "protagonistExpression": "surprised",
+      "text": "¿Y esto?",
+      "next": "s20_06"
+    },
+    {
+      "id": "s20_06",
+      "type": "thought",
+      "character": null,
+      "protagonistExpression": "neutral",
+      "text": "Y tengo la sensación de que alguien me está esperando al otro lado de la tele.",
+      "next": "s20_07"
+    },
+    {
+      "id": "s20_07",
+      "type": "narration",
+      "character": null,
+      "text": "Se da una ducha fría, se pone el pijama y se duerme pensando en lo que acaba de pasar.",
+      "next": null,
+      "endEpisode": true
+    }
+  ]
+}
