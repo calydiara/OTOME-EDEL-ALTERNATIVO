@@ -74,7 +74,7 @@
       "type": "thought",
       "character": null,
       "protagonistExpression": "neutral",
-      "text": "…¿Esto es el salón del piso franco? ¿El del episodio 4? Paredes crema, la nevera llena, la tele de los dibujos… Esto ya lo jugamos: nos lo narró C*** en enero.",
+      "text": "…¿Esto es el salón del piso franco? ¿El del episodio 4? Paredes crema, la nevera llena, la tele de los dibujos… Esto ya lo jugamos: nos lo narró Claudia en enero.",
       "next": "s2_06"
     },
     {
@@ -82,7 +82,7 @@
       "type": "thought",
       "character": null,
       "protagonistExpression": "neutral",
-      "text": "Vale. Yo no soy Soledad. Soy Sara. Estaba en mi cuarto, con los cascos, y ahora estoy DENTRO de la partida. C***, ¿qué has hecho?",
+      "text": "Vale. Yo no soy Soledad. Soy Sara. Estaba en mi cuarto, con los cascos, y ahora estoy DENTRO de la partida. Claudia, ¿qué has hecho?",
       "next": "s2_07"
     },
     {
@@ -174,7 +174,7 @@
           "next": "s2b1_1"
         },
         {
-          "label": "«Esto es cosa de C***. Lo sé. Lo SÉ.»",
+          "label": "«Esto es cosa de Claudia. Lo sé. Lo SÉ.»",
           "affinityChanges": {},
           "set": {
             "sol_esp_d01": "B"
@@ -221,7 +221,7 @@
       "id": "s2b2_1",
       "type": "dialogue",
       "character": null,
-      "text": "Esto es cosa de C***. Lo sé. Lo SÉ.",
+      "text": "Esto es cosa de Claudia. Lo sé. Lo SÉ.",
       "activeCharacter": "isa",
       "next": "s2b2_2"
     },
@@ -463,14 +463,14 @@
       "type": "dialogue",
       "character": "isa",
       "expression": "neutral",
-      "text": "Y yo *** *** *** ***. Mira, por *** *** *** ***.",
+      "text": "Y yo que mañana tenía curro y luego tema de la opo. Mira, por lo menos aquí no tengo que estudiar.",
       "next": "s3_28"
     },
     {
       "id": "s3_28",
       "type": "dialogue",
       "character": null,
-      "text": "Y yo, *** *** ***… ni curro *** *** *** ***. No te *** *** *** ***.",
+      "text": "Y yo, con el ERTE… ni curro ni M***, y sin saber cuándo me llamarán. No te voy a mentir: eso me pesa más que lo del fuerte.",
       "activeCharacter": "isa",
       "next": "s3_28b"
     },
@@ -479,7 +479,7 @@
       "type": "thought",
       "character": null,
       "protagonistExpression": "sad",
-      "text": "Lo digo *** *** *** ***. Que no *** *** *** ***. Que el *** *** *** ***.",
+      "text": "Lo digo a medias, casi riéndome, pero me da miedo. Que no me vuelvan a llamar. Que el último día de M***, sin despedirse, fuera una señal.",
       "next": "s3_28c"
     },
     {
@@ -487,7 +487,7 @@
       "type": "dialogue",
       "character": "isa",
       "expression": "neutral",
-      "text": "Eh, ***. Eso no *** *** *** ***? Cuando salgamos *** *** *** ***. Sin ***.",
+      "text": "Eh, Sara. Eso no es una broma, ¿verdad? Cuando salgamos de aquí lo hablamos con calma. Sin prisa.",
       "next": "s3_29"
     },
     {
@@ -502,7 +502,7 @@
       "id": "s3_30",
       "type": "dialogue",
       "character": null,
-      "text": "Si no hay wifi no podemos avisar a C***. Y si no podemos avisar a C***… a lo mejor es porque C*** no quiere que la avisemos.",
+      "text": "Si no hay wifi no podemos avisar a Claudia. Y si no podemos avisar a Claudia… a lo mejor es porque Claudia no quiere que la avisemos.",
       "activeCharacter": "isa",
       "next": "s3_31"
     },
@@ -536,7 +536,7 @@
       "type": "thought",
       "character": null,
       "protagonistExpression": "neutral",
-      "text": "Jackson. C*** se lo inventó sobre la marcha cuando le pregunté cómo se llamaba: «Como tenga que hacer un personaje que de verdad se llame Jackson, de verdad».",
+      "text": "Jackson. Claudia se lo inventó sobre la marcha cuando le pregunté cómo se llamaba: «Como tenga que hacer un personaje que de verdad se llame Jackson, de verdad».",
       "next": "s4_04"
     },
     {
@@ -561,7 +561,7 @@
       "type": "thought",
       "character": null,
       "protagonistExpression": "neutral",
-      "text": "…¿J***? ¿El novio *** ***? No. No *** ***. Es mi *** *** *** ***. Disimula, ***. Eres ***.",
+      "text": "…¿Julio? ¿El novio de Claudia? No. No puede ser. Es mi cabeza poniéndole una cara conocida. Disimula, Sara. Eres Soledad.",
       "next": "s4_07"
     },
     {
@@ -641,14 +641,14 @@
       "type": "narration",
       "character": null,
       "activeCharacter": "isa",
-      "text": "J*** vuelve a sus papeles. Sara cierra la puerta despacio y se gira hacia Isa.",
+      "text": "Julio vuelve a sus papeles. Sara cierra la puerta despacio y se gira hacia Isa.",
       "next": "s4_17"
     },
     {
       "id": "s4_17",
       "type": "dialogue",
       "character": null,
-      "text": "¿Tú también has visto a J***?",
+      "text": "¿Tú también has visto a Julio?",
       "activeCharacter": "isa",
       "next": "s4_18"
     },
@@ -664,7 +664,7 @@
       "id": "s4_19",
       "type": "dialogue",
       "character": null,
-      "text": "¿Y por qué vemos a J*** si es el policía de la partida?",
+      "text": "¿Y por qué vemos a Julio si es el policía de la partida?",
       "activeCharacter": "isa",
       "next": "s4_20"
     },
@@ -707,7 +707,7 @@
       "type": "thought",
       "character": null,
       "protagonistExpression": "neutral",
-      "text": "…¿L***? Mi prima, *** *** *** ***. L*** *** ***. No debería *** ***.",
+      "text": "…¿Lore? Mi prima, con uniforme de enfermera. Lore estudia Farmacia. No debería estar aquí.",
       "next": "s5_05"
     },
     {
@@ -739,7 +739,7 @@
       "type": "thought",
       "character": null,
       "protagonistExpression": "neutral",
-      "text": "«Prima». Se le *** ***. No es *** *** *** ***. Pero mi *** *** *** ***. Estoy *** ***.",
+      "text": "«Prima». Se le ha escapado. No es Lore: es el enfermero de la partida. Pero mi cabeza le ha puesto la cara de Lore. Estoy viendo recuerdos.",
       "next": "s5_09"
     },
     {
@@ -796,7 +796,7 @@
       "type": "thought",
       "character": null,
       "protagonistExpression": "neutral",
-      "text": "A***. Pero… ¿yo no *** *** ***?",
+      "text": "Ana. Pero… ¿yo no te había bloqueado?",
       "next": "s5_16"
     },
     {
@@ -804,7 +804,7 @@
       "type": "thought",
       "character": null,
       "protagonistExpression": "neutral",
-      "text": "Junio *** ***. El mensaje *** *** *** ***. Si me *** *** *** ***…",
+      "text": "Junio de 2025. El mensaje largo, el «yo no lo veo así», el bloqueo. Si me reconoce, si se acuerda de eso…",
       "next": "s5_17"
     },
     {
@@ -812,7 +812,7 @@
       "type": "narration",
       "character": null,
       "activeCharacter": "persona_a",
-      "text": "Isa también *** *** *** ***. Mira a *** *** *** ***.",
+      "text": "Isa también se ha quedado quieta. Mira a Ana, mira a Sara, y no dice nada.",
       "next": "s5_18"
     },
     {
@@ -820,7 +820,7 @@
       "type": "narration",
       "character": null,
       "activeCharacter": "persona_a",
-      "text": "A*** *** ***. Y ***. Una sonrisa *** *** *** ***.",
+      "text": "Ana las mira. Y sonríe. Una sonrisa enorme, de las de antes.",
       "next": "s5_19"
     },
     {
@@ -828,7 +828,7 @@
       "type": "dialogue",
       "character": "persona_a",
       "expression": "neutral",
-      "text": "¡Hola! Ay, *** ***. Me duele *** *** *** ***.",
+      "text": "¡Hola! Ay, qué susto. Me duele un poco la cabeza, pero bien.",
       "next": "s5_20"
     },
     {
@@ -836,7 +836,7 @@
       "type": "dialogue",
       "character": "persona_a",
       "expression": "neutral",
-      "text": "Oye, ¿lo *** *** *** ***? No me *** *** *** ***.",
+      "text": "Oye, ¿lo de Portugal sigue en pie? No me creo que en menos de un mes nos vayamos juntas.",
       "next": "s5_21"
     },
     {
@@ -844,7 +844,7 @@
       "type": "thought",
       "character": null,
       "protagonistExpression": "neutral",
-      "text": "«En menos *** *** ***». P*** fue *** *** *** ***. Para ella *** *** *** ***. No es *** *** *** ***. Es la *** *** *** ***.",
+      "text": "«En menos de un mes». Portugal fue en julio de 2023. Para ella todavía no ha pasado. No es la Ana de ahora. Es la de 2023: antes del viaje, antes de todo.",
       "next": "s5_22"
     },
     {
@@ -852,7 +852,7 @@
       "type": "thought",
       "character": null,
       "protagonistExpression": "neutral",
-      "text": "Vale. Respira. No sabe *** *** *** ***. Le sigo *** *** *** ***.",
+      "text": "Vale. Respira. No sabe nada de lo que vino después. Le sigo el rollo y que no se note.",
       "next": "s5_23"
     },
     {
@@ -860,7 +860,7 @@
       "type": "dialogue",
       "character": "persona_a",
       "expression": "neutral",
-      "text": "He mirado *** *** *** ***. Por eso *** *** *** ***. Y C*** *** *** ***…",
+      "text": "He mirado lo del autobús y no hay ninguno directo a Setúbal. Por eso os dije lo de la casa de mi madre, por el alojamiento. Y Clau tiene unas ganas…",
       "next": "s5_24"
     },
     {
@@ -868,17 +868,17 @@
       "type": "dialogue",
       "character": "persona_a",
       "expression": "neutral",
-      "text": "Dice que *** *** *** ***. Bueno, una *** *** *** ***. (Se ríe.) *** *** *** ***.",
+      "text": "Dice que nunca ha estado en Portugal. Bueno, una vez sí: dentro de su madre. (Se ríe.) O sea, cuando estaba embarazada de ella.",
       "next": "s5_25"
     },
     {
       "id": "s5_25",
       "type": "choice",
       "character": null,
-      "text": "A*** te *** *** *** ***. ¿Qué ***?",
+      "text": "Ana te habla como si fuera 2023. ¿Qué haces?",
       "choices": [
         {
-          "label": "(Seguirle el *** *** ***! Ya *** ***.»",
+          "label": "(Seguirle el rollo.) «¡Qué ganas! Ya queda nada.»",
           "affinityChanges": {},
           "set": {
             "sol_esp_d02": "A"
@@ -887,7 +887,7 @@
           "next": "s5b4_1"
         },
         {
-          "label": "«A***… eso *** ***.»",
+          "label": "«Ana… eso ya pasó.»",
           "affinityChanges": {},
           "set": {
             "sol_esp_d02": "B"
@@ -896,7 +896,7 @@
           "next": "s5b5_1"
         },
         {
-          "label": "(Sonreír sin *** *** *** ***.)",
+          "label": "(Sonreír sin decir nada, con el estómago encogido.)",
           "affinityChanges": {},
           "set": {
             "sol_esp_d02": "C"
@@ -910,7 +910,7 @@
       "id": "s5b4_1",
       "type": "dialogue",
       "character": null,
-      "text": "¡Qué ***! Ya *** ***.",
+      "text": "¡Qué ganas! Ya queda nada.",
       "activeCharacter": "persona_a",
       "next": "s5b4_2"
     },
@@ -919,14 +919,14 @@
       "type": "dialogue",
       "character": "persona_a",
       "expression": "neutral",
-      "text": "¡Ya ***! Ya le *** *** *** ***.",
+      "text": "¡Ya ves! Ya le dije a Clau que es más que bienvenida.",
       "next": "s5_26"
     },
     {
       "id": "s5b5_1",
       "type": "dialogue",
       "character": null,
-      "text": "A***… eso *** ***.",
+      "text": "Ana… eso ya pasó.",
       "activeCharacter": "persona_a",
       "next": "s5b5_2"
     },
@@ -935,14 +935,14 @@
       "type": "dialogue",
       "character": "persona_a",
       "expression": "neutral",
-      "text": "¿Qué *** ***? ¿Lo *** ***? (Se pone *** *** *** ***.",
+      "text": "¿Qué ha pasado? ¿Lo has cancelado? (Se pone seria de golpe.) No me digas eso, que si ya te ha dado permiso tu jefe y todo.",
       "next": "s5b5_3"
     },
     {
       "id": "s5b5_3",
       "type": "dialogue",
       "character": null,
-      "text": "No, ***. Me *** ***. Perdona. Es el *** *** *** ***.",
+      "text": "No, no. Me he liado. Perdona. Es el golpe de la fiesta.",
       "activeCharacter": "persona_a",
       "next": "s5_26"
     },
@@ -951,7 +951,7 @@
       "type": "narration",
       "character": null,
       "activeCharacter": "persona_a",
-      "text": "A*** no *** *** *** ***. Sigue ***.",
+      "text": "Ana no se da cuenta de nada. Sigue hablando.",
       "next": "s5_26"
     },
     {
@@ -959,7 +959,7 @@
       "type": "dialogue",
       "character": "persona_a",
       "expression": "neutral",
-      "text": "Y lo *** *** ***. Bueno, *** ***. Ya os *** *** *** ***.",
+      "text": "Y lo de Pablo, mejor. Bueno, a ratos. Ya os contaré, que es largo.",
       "next": "s5_27"
     },
     {
@@ -967,7 +967,7 @@
       "type": "dialogue",
       "character": "isa",
       "expression": "neutral",
-      "text": "A***, ***. Acabas *** ***.",
+      "text": "Ana, tranquila. Acabas de despertarte.",
       "next": "s5_28"
     },
     {
@@ -975,7 +975,7 @@
       "type": "dialogue",
       "character": "persona_a",
       "expression": "neutral",
-      "text": "Si *** ***. (Se ríe.) *** *** *** ***.",
+      "text": "Si estoy tranquilísima. (Se ríe.) Es que hacía mucho que no hablábamos las tres así.",
       "next": "s5_29"
     },
     {
@@ -983,7 +983,7 @@
       "type": "thought",
       "character": null,
       "protagonistExpression": "neutral",
-      "text": "«Hacía ***». Para ella, *** ***. Para nosotras, *** *** *** ***.",
+      "text": "«Hacía mucho». Para ella, una semana. Para nosotras, más de un año.",
       "next": "s5_30"
     },
     {
@@ -991,7 +991,7 @@
       "type": "dialogue",
       "character": "persona_l",
       "expression": "neutral",
-      "text": "Te tomas *** *** *** ***. (Le da *** *** *** ***.",
+      "text": "Te tomas esto y a descansar. (Le da una pastilla a Ana.) Y tú, la pelirroja, toma, para el dolor de cabeza.",
       "next": "s5_31"
     },
     {
@@ -1007,7 +1007,7 @@
       "type": "narration",
       "character": null,
       "activeCharacter": "persona_a",
-      "text": "A*** se *** *** *** ***. L*** recoge *** *** *** ***.",
+      "text": "Ana se levanta con la pastilla en la mano y se va hacia su habitación, todavía hablando de horarios de autobús, hasta que cierra la puerta. Lore recoge el maletín y se va.",
       "next": "s5_33"
     },
     {
@@ -1015,7 +1015,7 @@
       "type": "thought",
       "character": null,
       "protagonistExpression": "neutral",
-      "text": "P***. S***, en *** *** ***. El tranvía *** ***. Y aquella *** *** *** ***. Unos morritos *** *** *** ***. Esta A*** *** *** *** ***.",
+      "text": "Portugal. Setúbal, en casa de Felisa. El tranvía de Lisboa. Y aquella mirada en casa de su madre, delante de Felisa y de su hermana. Unos morritos que no eran para la foto: eran para mí. Esta Ana todavía no me ha mirado así.",
       "next": "s5_34"
     },
     {
@@ -1023,7 +1023,7 @@
       "type": "thought",
       "character": null,
       "protagonistExpression": "neutral",
-      "text": "Le faltan *** ***.",
+      "text": "Le faltan unas semanas.",
       "next": "s5_35"
     },
     {
@@ -1031,14 +1031,14 @@
       "type": "dialogue",
       "character": "isa",
       "expression": "neutral",
-      "text": "(bajito) *** ***?",
+      "text": "(bajito) ¿Estás bien?",
       "next": "s5_36"
     },
     {
       "id": "s5_36",
       "type": "dialogue",
       "character": null,
-      "text": "(bajito) Es *** *** *** ***. Habla como *** *** *** ***.",
+      "text": "(bajito) Es la Ana de 2023. Habla como si no hubiera pasado nada.",
       "activeCharacter": "isa",
       "next": "s5_37"
     },
@@ -1047,7 +1047,7 @@
       "type": "dialogue",
       "character": "isa",
       "expression": "neutral",
-      "text": "Vale. Vamos *** ***. Para ella *** *** *** ***. Para la *** *** ***. Le seguimos *** *** *** ***.",
+      "text": "Vale. Vamos a calmarnos. Para ella no ha pasado nada. Para la partida, es Grace. Le seguimos el rollo hasta que se vaya.",
       "next": "s5_38"
     },
     {
@@ -1055,7 +1055,7 @@
       "type": "thought",
       "character": null,
       "protagonistExpression": "neutral",
-      "text": "Le sigo *** ***. Como ***. Es lo *** *** *** ***.",
+      "text": "Le sigo el rollo. Como antes. Es lo que mejor se me daba.",
       "next": "s6_01"
     },
     {
@@ -1306,7 +1306,7 @@
       "type": "narration",
       "character": null,
       "activeCharacter": "persona_j",
-      "text": "Sara abre la puerta. J*** levanta la vista.",
+      "text": "Sara abre la puerta. Julio levanta la vista.",
       "next": "s6_18"
     },
     {
@@ -1367,14 +1367,14 @@
       "id": "s6_25",
       "type": "narration",
       "character": null,
-      "text": "En el corcho:\n📌 C*** (máster) → «le cambian los turnos» → J*** (¿Jackson?)\n📌 SUEÑO DE ISA (tráileres) → «buscaba a Soledad»\n📌 FUERTE (abril) → RYAN EN PATINETE (¿fisura?)",
+      "text": "En el corcho:\n📌 CLAUDIA (máster) → «le cambian los turnos» → JULIO (¿Jackson?)\n📌 SUEÑO DE ISA (tráileres) → «buscaba a Soledad»\n📌 FUERTE (abril) → RYAN EN PATINETE (¿fisura?)",
       "next": "s6_26"
     },
     {
       "id": "s6_26",
       "type": "narration",
       "character": null,
-      "text": "📌 A*** *** *** *** ***\n📌 L*** *** ***… señorita»\n📌 *** ***",
+      "text": "📌 ANA (versión 2023) → PABLO → PORTUGAL «en menos de un mes» → SETÚBAL: LA MIRADA\n📌 LORE → «prima… señorita»\n📌 M*** ❓❓❓",
       "next": "s6_27"
     },
     {
@@ -1382,7 +1382,7 @@
       "type": "thought",
       "character": null,
       "protagonistExpression": "neutral",
-      "text": "M*** no *** *** *** ***. Pero el *** *** *** ***. Se queda *** *** ***.",
+      "text": "M*** no tiene nada que ver. Pero el último día antes del ERTE no me saludó al irse. Se queda en el corcho.",
       "next": "s7_01"
     },
     {
@@ -1398,7 +1398,7 @@
       "type": "thought",
       "character": null,
       "protagonistExpression": "neutral",
-      "text": "Guadalajara. El palacio *** *** *** ***… C*** vive *** ***. EDEL pasa *** ***. Este libro *** *** *** ***.",
+      "text": "Guadalajara. El palacio del Infantado, los monumentos que no se conservaron… Claudia vive en Guadalajara. EDEL pasa en Guadalajara. Este libro no está aquí por casualidad.",
       "next": "s7_03"
     },
     {
@@ -1469,14 +1469,14 @@
       "type": "dialogue",
       "character": "isa",
       "expression": "neutral",
-      "text": "¿Por qué *** *** *** ***?",
+      "text": "¿Por qué está M*** en el corcho?",
       "next": "s8_07"
     },
     {
       "id": "s8_07",
       "type": "dialogue",
       "character": null,
-      "text": "Por *** ***.",
+      "text": "Por si acaso.",
       "activeCharacter": "isa",
       "next": "s8_08"
     },
@@ -1485,14 +1485,14 @@
       "type": "dialogue",
       "character": "isa",
       "expression": "neutral",
-      "text": "Vale, vamos *** ***. M*** está *** *** *** ***. Y si *** *** *** ***. Tú a *** *** *** ***.",
+      "text": "Vale, vamos a calmarnos. M*** está en Alcobendas, no en EDEL. Y si te trató raro antes del ERTE, es problema suyo, no tuyo. Tú a lo tuyo, que ellos se lo pierden.",
       "next": "s8_09"
     },
     {
       "id": "s8_09",
       "type": "dialogue",
       "character": null,
-      "text": "Ya. Pero me *** ***.",
+      "text": "Ya. Pero me sentí invisible.",
       "activeCharacter": "isa",
       "next": "s8_10"
     },
@@ -1501,14 +1501,14 @@
       "type": "dialogue",
       "character": "isa",
       "expression": "neutral",
-      "text": "Aquí no *** ***. Literalmente eres *** *** *** ***.",
+      "text": "Aquí no eres invisible. Literalmente eres la protagonista de un otome.",
       "next": "s8_11"
     },
     {
       "id": "s8_11",
       "type": "dialogue",
       "character": null,
-      "text": "(Se ríe.) *** *** ***.",
+      "text": "(Se ríe.) Eso es verdad.",
       "activeCharacter": "isa",
       "next": "s8_12"
     },
@@ -1517,14 +1517,14 @@
       "type": "dialogue",
       "character": "isa",
       "expression": "neutral",
-      "text": "¿Y lo *** ***? ¿Cómo ***?",
+      "text": "¿Y lo de Ana? ¿Cómo estás?",
       "next": "s8_13"
     },
     {
       "id": "s8_13",
       "type": "dialogue",
       "character": null,
-      "text": "Rara. Me habla *** *** *** ***. Y yo *** *** *** ***.",
+      "text": "Rara. Me habla como en 2023, como si fuéramos a irnos a Portugal la semana que viene. Y yo le sigo el rollo.",
       "activeCharacter": "isa",
       "next": "s8_14"
     },
@@ -1533,14 +1533,14 @@
       "type": "dialogue",
       "character": "isa",
       "expression": "neutral",
-      "text": "¿Y te *** *** *** ***?",
+      "text": "¿Y te viene bien seguirle el rollo?",
       "next": "s8_15"
     },
     {
       "id": "s8_15",
       "type": "dialogue",
       "character": null,
-      "text": "No *** ***. Es como *** *** *** ***.",
+      "text": "No lo sé. Es como volver a un sitio en el que ya no vivo.",
       "activeCharacter": "isa",
       "next": "s8_16"
     },
@@ -1549,7 +1549,7 @@
       "type": "narration",
       "character": null,
       "activeCharacter": "isa",
-      "text": "Isa no *** ***. Le da *** *** *** ***.",
+      "text": "Isa no dice nada. Le da un trozo de chocolate y le aprieta el hombro.",
       "next": "s8_17"
     },
     {
@@ -1557,14 +1557,14 @@
       "type": "dialogue",
       "character": "isa",
       "expression": "neutral",
-      "text": "¿Te acuerdas *** *** *** ***?",
+      "text": "¿Te acuerdas de cómo empezó el grupo?",
       "next": "s8_18"
     },
     {
       "id": "s8_18",
       "type": "dialogue",
       "character": null,
-      "text": "Por *** ***. Lo creé *** *** *** ***.",
+      "text": "Por tu cumple. Lo creé ese día, el de la Feria del Libro, si no me equivoco.",
       "activeCharacter": "isa",
       "next": "s8_19"
     },
@@ -1573,14 +1573,14 @@
       "type": "dialogue",
       "character": "isa",
       "expression": "neutral",
-      "text": "El día *** *** *** ***. Y luego, *** *** *** ***.",
+      "text": "El día que conocí a Claudia. Y luego, en el viaje, ya hablábamos todo el rato.",
       "next": "s8_20"
     },
     {
       "id": "s8_20",
       "type": "dialogue",
       "character": null,
-      "text": "Y le *** *** *** ***.",
+      "text": "Y le pusimos las frutas para que Ana no sospechara.",
       "activeCharacter": "isa",
       "next": "s8_21"
     },
@@ -1589,14 +1589,14 @@
       "type": "dialogue",
       "character": "isa",
       "expression": "neutral",
-      "text": "Una cereza, *** *** *** ***. Lo más *** *** ***.",
+      "text": "Una cereza, una sandía y una fresa. Lo más discreto del mundo.",
       "next": "s8_22"
     },
     {
       "id": "s8_22",
       "type": "dialogue",
       "character": null,
-      "text": "Más discreto *** *** *** ***.",
+      "text": "Más discreto que mi corcho, seguro.",
       "activeCharacter": "isa",
       "next": "s8_23"
     },
@@ -1605,7 +1605,7 @@
       "type": "narration",
       "character": null,
       "activeCharacter": "isa",
-      "text": "Isa se *** *** *** ***.",
+      "text": "Isa se ríe por la nariz, con el chocolate en la boca.",
       "next": "s8_24"
     },
     {
@@ -1613,7 +1613,7 @@
       "type": "dialogue",
       "character": "isa",
       "expression": "neutral",
-      "text": "Mañana ya *** *** ***. Y ahora, *** ***.",
+      "text": "Mañana ya se la llevan. Y ahora, a dormir.",
       "next": "s8_25"
     },
     {
@@ -1659,7 +1659,7 @@
       "type": "narration",
       "character": null,
       "activeCharacter": "frey",
-      "text": "Frey las mira y, por primera vez en toda la campaña, sonríe de oreja a oreja. Frey no sonríe así. Así sonríe C*** cuando alguien acierta una teoría de la partida.",
+      "text": "Frey las mira y, por primera vez en toda la campaña, sonríe de oreja a oreja. Frey no sonríe así. Así sonríe Claudia cuando alguien acierta una teoría de la partida.",
       "next": "s9_05"
     },
     {
@@ -1684,14 +1684,14 @@
       "type": "dialogue",
       "character": "isa",
       "expression": "neutral",
-      "text": "(muy bajito, a Sara) ¿Es C***?",
+      "text": "(muy bajito, a Sara) ¿Es Claudia?",
       "next": "s9_08"
     },
     {
       "id": "s9_08",
       "type": "dialogue",
       "character": null,
-      "text": "(muy bajito) O es Ona haciéndose pasar por C***.",
+      "text": "(muy bajito) O es Ona haciéndose pasar por Claudia.",
       "activeCharacter": "isa",
       "next": "s9_09"
     },
@@ -1716,7 +1716,7 @@
       "type": "narration",
       "character": null,
       "activeCharacter": "persona_c",
-      "text": "C*** entra, cierra la puerta y se sienta en el brazo del sofá.",
+      "text": "Claudia entra, cierra la puerta y se sienta en el brazo del sofá.",
       "next": "s9_12"
     },
     {
@@ -1732,7 +1732,7 @@
       "type": "dialogue",
       "character": "isa",
       "expression": "neutral",
-      "text": "¿Y tú también ves a L*** y a J***?",
+      "text": "¿Y tú también ves a Lore y a Julio?",
       "next": "s9_14"
     },
     {
@@ -1740,14 +1740,14 @@
       "type": "dialogue",
       "character": "persona_c",
       "expression": "neutral",
-      "text": "Yo veo al enfermero y a Jackson. Lo de L*** lo ponéis vosotras. Son recuerdos vuestros haciendo de personajes, como actores. Dicen lo que dirían el enfermero o Grace, con la cara y la forma de ser de quien recordáis.",
+      "text": "Yo veo al enfermero y a Jackson. Lo de Lore lo ponéis vosotras. Son recuerdos vuestros haciendo de personajes, como actores. Dicen lo que dirían el enfermero o Grace, con la cara y la forma de ser de quien recordáis.",
       "next": "s9_15"
     },
     {
       "id": "s9_15",
       "type": "dialogue",
       "character": null,
-      "text": "¿Y J***?",
+      "text": "¿Y Julio?",
       "activeCharacter": "persona_c",
       "next": "s9_16"
     },
@@ -1756,7 +1756,7 @@
       "type": "dialogue",
       "character": "persona_c",
       "expression": "neutral",
-      "text": "…A J*** también lo veo yo. Pero eso es cosa mía.",
+      "text": "…A Julio también lo veo yo. Pero eso es cosa mía.",
       "next": "s9_17"
     },
     {
@@ -1772,7 +1772,7 @@
       "type": "narration",
       "character": null,
       "activeCharacter": "persona_c",
-      "text": "C*** se pone seria.",
+      "text": "Claudia se pone seria.",
       "next": "s9_19"
     },
     {
@@ -1780,14 +1780,14 @@
       "type": "dialogue",
       "character": "persona_c",
       "expression": "neutral",
-      "text": "A Grace *** *** *** ***. Pero tengo *** *** *** ***. Veo *** ***.",
+      "text": "A Grace os la llevo yo al hospital a las diez. Pero tengo que avisaros de una cosa: debajo de Grace yo también veo a alguien. Veo a Ana.",
       "next": "s9_20"
     },
     {
       "id": "s9_20",
       "type": "dialogue",
       "character": null,
-      "text": "¿Tú ***?",
+      "text": "¿Tú también?",
       "activeCharacter": "persona_c",
       "next": "s9_21"
     },
@@ -1796,7 +1796,7 @@
       "type": "dialogue",
       "character": "persona_c",
       "expression": "neutral",
-      "text": "A*** es *** *** *** ***. Pero la *** *** *** ***. Y los *** *** *** ***.",
+      "text": "Ana es un recuerdo que tenemos las tres. Pero la que habéis visto en el sofá es la de 2023, la de antes de Portugal. Y los recuerdos no se quedan quietos: cuanto más tiempo paséis con ella, más se va a parecer a la que vino después.",
       "next": "s9_22"
     },
     {
@@ -1804,7 +1804,7 @@
       "type": "dialogue",
       "character": "persona_c",
       "expression": "neutral",
-      "text": "A A*** *** *** *** ***. Y a *** *** *** ***. Le cogía *** *** *** ***. Y al *** *** *** ***.",
+      "text": "A Ana la conozco desde la uni, desde 2017. Y a la que vino después también la conocí: en abril de 2025 estuvo semanas hablando conmigo. Le cogía el teléfono, la escuchaba, intentaba ayudarla. Y al final, según ella, yo pasaba de sus cosas y la culpa de todo era mía.",
       "next": "s9_23"
     },
     {
@@ -1812,7 +1812,7 @@
       "type": "dialogue",
       "character": "persona_c",
       "expression": "neutral",
-      "text": "Luego me *** *** *** ***. Y al *** *** *** ***.",
+      "text": "Luego me pidió que no le hablara más. Y al día siguiente, como si nada, quería seguir con los planes.",
       "next": "s9_24"
     },
     {
@@ -1820,7 +1820,7 @@
       "type": "dialogue",
       "character": "isa",
       "expression": "neutral",
-      "text": "Lo *** ***.",
+      "text": "Lo de siempre.",
       "next": "s9_25"
     },
     {
@@ -1828,7 +1828,7 @@
       "type": "dialogue",
       "character": "persona_c",
       "expression": "neutral",
-      "text": "Yo *** ***. No quiero *** *** *** ***. Pero os *** *** *** ***. Sobre todo *** *** *** ***. Y aquí *** *** *** ***.",
+      "text": "Yo tomé distancia. No quiero cerca a alguien que siempre me hace sentir culpable. Pero os lo digo por una cosa: cuando yo me aparté, fue a por vosotras. Sobre todo a por ti, Saly. Y aquí dentro puede volver a pasar.",
       "next": "s9_26"
     },
     {
@@ -1836,14 +1836,14 @@
       "type": "thought",
       "character": null,
       "protagonistExpression": "neutral",
-      "text": "Como *** ***. C*** cortó, *** *** *** ***. Esto ya *** *** ***.",
+      "text": "Como en 2025. Claudia cortó, y Ana vino a buscarme a mí. Esto ya lo he vivido.",
       "next": "s9_27"
     },
     {
       "id": "s9_27",
       "type": "dialogue",
       "character": null,
-      "text": "Gracias *** ***.",
+      "text": "Gracias por avisar.",
       "activeCharacter": "persona_c",
       "next": "s9_28"
     },
@@ -1852,7 +1852,7 @@
       "type": "dialogue",
       "character": "persona_c",
       "expression": "neutral",
-      "text": "De ***. A las *** *** *** ***. Y luego *** *** *** ***.",
+      "text": "De nada. A las diez vengo a por ella. Y luego vuelvo con la carpeta, que hay cosas oficiales.",
       "next": "s9_29"
     },
     {
@@ -1884,7 +1884,7 @@
       "type": "narration",
       "character": null,
       "activeCharacter": "isa",
-      "text": "C*** sale. La puerta se cierra.",
+      "text": "Claudia sale. La puerta se cierra.",
       "next": "s9_33"
     },
     {
@@ -1923,7 +1923,7 @@
       "type": "narration",
       "character": null,
       "activeCharacter": "persona_a",
-      "text": "A*** sale *** *** *** ***. Es A***, *** *** *** ***. No viene *** *** *** ***. Saluda a *** *** *** ***.",
+      "text": "Ana sale con la mochila al hombro. Es Ana, pero no la de ayer. No viene sonriendo de oreja a oreja. Saluda a Sara con un «hola» corto, de los que antes reservaba para la gente que no le importaba mucho.",
       "next": "s10_03"
     },
     {
@@ -1931,7 +1931,7 @@
       "type": "dialogue",
       "character": "persona_a",
       "expression": "neutral",
-      "text": "Hola. Me llevan *** *** *** ***. Bueno, ya *** *** *** ***.",
+      "text": "Hola. Me llevan a hacerme una revisión. Bueno, ya sabes cómo va esto.",
       "next": "s10_04"
     },
     {
@@ -1939,7 +1939,7 @@
       "type": "thought",
       "character": null,
       "protagonistExpression": "neutral",
-      "text": "No es *** *** ***. La de *** *** *** ***. Esta ya *** *** *** ***. Esta es *** *** ***.",
+      "text": "No es la de ayer. La de ayer hablaba de Portugal y de Pablo, y me miraba como si fuéramos a irnos juntas en un mes. Esta ya ha estado en Setúbal. Esta es la de 2025.",
       "next": "s10_05"
     },
     {
@@ -1947,7 +1947,7 @@
       "type": "thought",
       "character": null,
       "protagonistExpression": "neutral",
-      "text": "C*** lo *** *** *** ***.",
+      "text": "Claudia lo dijo hace media hora: los recuerdos no se quedan quietos.",
       "next": "s10_06"
     },
     {
@@ -1955,7 +1955,7 @@
       "type": "narration",
       "character": null,
       "activeCharacter": "persona_a",
-      "text": "A*** se *** *** *** ***. Muy ***. Como si *** *** *** ***.",
+      "text": "Ana se sienta a su lado en el sofá. Muy cerca. Como si no hubiera pasado nada.",
       "next": "s10_07"
     },
     {
@@ -1963,7 +1963,7 @@
       "type": "dialogue",
       "character": "persona_a",
       "expression": "neutral",
-      "text": "Bueno, te *** *** *** ***. Estoy conociendo *** *** *** ***. Es ***. A veces *** *** *** ***?",
+      "text": "Bueno, te cuento, que tengo un montón de cosas. Estoy conociendo a un chico, Emilio. Es majísimo. A veces tarda en contestar, pero eso es normal, ¿no?",
       "next": "s10_08"
     },
     {
@@ -1971,7 +1971,7 @@
       "type": "dialogue",
       "character": "persona_a",
       "expression": "neutral",
-      "text": "Tú, que *** *** *** ***. Que si *** *** *** ***.",
+      "text": "Tú, que eres la que mejor organiza, ayúdame a planear algo para el finde. Que si no, se me va.",
       "next": "s10_09"
     },
     {
@@ -1979,7 +1979,7 @@
       "type": "thought",
       "character": null,
       "protagonistExpression": "neutral",
-      "text": "«La que *** ***». La que *** ***. La que *** ***. Antes era *** *** *** ***.",
+      "text": "«La que mejor organiza». La que está disponible. La que siempre contesta. Antes era Pablo y ahora es Emilio: cambia el nombre y es la misma conversación.",
       "next": "s10_10"
     },
     {
@@ -1987,7 +1987,7 @@
       "type": "dialogue",
       "character": "persona_a",
       "expression": "neutral",
-      "text": "Porque el *** *** *** ***. Y yo, *** *** *** ***. ¿Sabes *** ***? Me presenté *** *** ***.",
+      "text": "Porque el otro día me pidió perdón por estar ausente, vale, pero luego me suelta que por qué me lo tomo todo tan a pecho. Y yo, claro, no me quedé tranquila. ¿Sabes qué hice? Me presenté en su casa.",
       "next": "s10_11"
     },
     {
@@ -1995,7 +1995,7 @@
       "type": "thought",
       "character": null,
       "protagonistExpression": "neutral",
-      "text": "Me presenté *** *** ***. Lo mismo *** *** *** ***. Ayer me *** *** *** ***». Ahora que *** *** *** ***.",
+      "text": "Me presenté en su casa. Lo mismo que con Pablo en 2023, palabra por palabra. Ayer me lo empezó a contar delante de Isa y lo dejó en «ya os contaré». Ahora que estamos solas, me lo cuenta entero.",
       "next": "s10_12"
     },
     {
@@ -2003,17 +2003,17 @@
       "type": "dialogue",
       "character": "persona_a",
       "expression": "neutral",
-      "text": "Ay, y *** *** *** ***? Bueno, luego *** ***. Lo de *** *** *** ***…",
+      "text": "Ay, y tú qué tal, ¿eh? Bueno, luego me cuentas. Lo de Emilio es que es muy fuerte…",
       "next": "s10_13"
     },
     {
       "id": "s10_13",
       "type": "choice",
       "character": null,
-      "text": "A*** ha *** *** *** ***. ¿Qué ***?",
+      "text": "Ana ha vuelto a cambiar de tema. ¿Qué haces?",
       "choices": [
         {
-          "label": "«A***, ***. Ahora *** ***.»",
+          "label": "«Ana, espera. Ahora hablo yo.»",
           "affinityChanges": {},
           "set": {
             "sol_esp_d04": "A"
@@ -2022,7 +2022,7 @@
           "next": "s10b11_1"
         },
         {
-          "label": "(Dejar que *** *** ***.)",
+          "label": "(Dejar que hable, como siempre.)",
           "affinityChanges": {},
           "set": {
             "sol_esp_d04": "B"
@@ -2036,7 +2036,7 @@
       "id": "s10b11_1",
       "type": "dialogue",
       "character": null,
-      "text": "A***, ***. Ahora *** ***.",
+      "text": "Ana, espera. Ahora hablo yo.",
       "activeCharacter": "persona_a",
       "next": "s10_14"
     },
@@ -2045,7 +2045,7 @@
       "type": "dialogue",
       "character": "persona_a",
       "expression": "neutral",
-      "text": "…y entonces *** *** *** ***. ¿Tú *** ***?",
+      "text": "…y entonces Emilio me dice que no hacía falta presentarse así. ¿Tú te crees?",
       "next": "s10b12_2"
     },
     {
@@ -2053,14 +2053,14 @@
       "type": "thought",
       "character": null,
       "protagonistExpression": "neutral",
-      "text": "Me lo *** *** ***. Con P*** *** ***. Y no *** ***.",
+      "text": "Me lo sé de memoria. Con Pablo era igual. Y no puedo más.",
       "next": "s10_14"
     },
     {
       "id": "s10_14",
       "type": "dialogue",
       "character": null,
-      "text": "A***, no *** *** *** ***.",
+      "text": "Ana, no quiero ser tu segundo plato.",
       "activeCharacter": "persona_a",
       "next": "s10_15"
     },
@@ -2076,7 +2076,7 @@
       "id": "s10_16",
       "type": "dialogue",
       "character": null,
-      "text": "Siempre que *** *** *** ***. Y cuando *** *** *** ***. Necesito ***.",
+      "text": "Siempre que te quedas sin alguien, vienes a mí. Y cuando hablo yo, me cambias de tema. Necesito distancia.",
       "activeCharacter": "persona_a",
       "next": "s10_17"
     },
@@ -2085,14 +2085,14 @@
       "type": "dialogue",
       "character": "persona_a",
       "expression": "neutral",
-      "text": "Yo no *** *** *** ***. No eres *** *** ***. No sé *** *** *** ***.",
+      "text": "Yo no lo veo así, Sara. No eres mi segunda opción. No sé de dónde sacas eso.",
       "next": "s10_18"
     },
     {
       "id": "s10_18",
       "type": "dialogue",
       "character": null,
-      "text": "Lo saco *** *** ***.",
+      "text": "Lo saco de muchas veces.",
       "activeCharacter": "persona_a",
       "next": "s10_19"
     },
@@ -2101,7 +2101,7 @@
       "type": "dialogue",
       "character": "persona_a",
       "expression": "neutral",
-      "text": "Pero si *** *** *** ***. Venga, no *** *** ***. Vente a *** *** *** ***. ¿Vale? Como ***.",
+      "text": "Pero si tú eres de las personas que más quiero. Venga, no me hagas esto. Vente a la piscina de mi casa y lo hablamos tranquilamente, las dos solas. ¿Vale? Como siempre.",
       "next": "s10_20"
     },
     {
@@ -2109,7 +2109,7 @@
       "type": "thought",
       "character": null,
       "protagonistExpression": "neutral",
-      "text": "La ***. Como en *** *** ***. Le dije *** *** *** ***».",
+      "text": "La piscina. Como en junio de 2025. Le dije que no quería seguir, y acabé aceptando ir a su piscina a «hablarlo».",
       "next": "s10_21"
     },
     {
@@ -2117,7 +2117,7 @@
       "type": "dialogue",
       "character": "persona_a",
       "expression": "neutral",
-      "text": "Que a *** *** *** ***? Ya *** ***.",
+      "text": "Que a mí no me gustaría perder el contacto contigo, ¿eh? Ya lo sabes.",
       "next": "s10_22"
     },
     {
@@ -2125,14 +2125,14 @@
       "type": "narration",
       "character": null,
       "activeCharacter": "persona_a",
-      "text": "Sara *** ***. Esta vez *** *** *** ***.",
+      "text": "Sara respira hondo. Esta vez no dice que sí.",
       "next": "s10_23"
     },
     {
       "id": "s10_23",
       "type": "dialogue",
       "character": null,
-      "text": "No, ***. No voy *** *** *** ***. Vete, *** ***.",
+      "text": "No, Ana. No voy a ir a la piscina. Vete, por favor.",
       "activeCharacter": "persona_a",
       "next": "s10_24"
     },
@@ -2141,14 +2141,14 @@
       "type": "dialogue",
       "character": "persona_a",
       "expression": "neutral",
-      "text": "¿Me *** ***?",
+      "text": "¿Me estás echando?",
       "next": "s10_25"
     },
     {
       "id": "s10_25",
       "type": "dialogue",
       "character": null,
-      "text": "Te estoy *** *** *** ***. De ***. Que te *** *** ***.",
+      "text": "Te estoy deseando que te vaya bien. De verdad. Que te vaya muy bien.",
       "activeCharacter": "persona_a",
       "next": "s10_26"
     },
@@ -2157,7 +2157,7 @@
       "type": "narration",
       "character": null,
       "activeCharacter": "persona_a",
-      "text": "A*** la *** *** *** ***. Abre la *** *** ***. Llaman a *** ***.",
+      "text": "Ana la mira un momento largo. Abre la boca para insistir. Llaman a la puerta.",
       "next": "s10_27"
     },
     {
@@ -2173,7 +2173,7 @@
       "type": "narration",
       "character": null,
       "activeCharacter": "persona_a",
-      "text": "A*** se levanta despacio, se cuelga la mochila y va hacia la puerta. En el umbral se vuelve.",
+      "text": "Ana se levanta despacio, se cuelga la mochila y va hacia la puerta. En el umbral se vuelve.",
       "next": "s10_29"
     },
     {
@@ -2198,14 +2198,14 @@
       "type": "thought",
       "character": null,
       "protagonistExpression": "neutral",
-      "text": "Grace. Siempre ha *** ***. A Grace *** *** *** ***. A ***… a A*** *** *** *** ***.",
+      "text": "Grace. Siempre ha sido Grace. A Grace se la llevan al hospital. A Ana… a Ana la he dejado ir yo.",
       "next": "s10_32"
     },
     {
       "id": "s10_32",
       "type": "dialogue",
       "character": null,
-      "text": "Que te *** ***.",
+      "text": "Que te mejores, Grace.",
       "activeCharacter": "grace",
       "next": "s10_33"
     },
@@ -2213,7 +2213,7 @@
       "id": "s10_33",
       "type": "narration",
       "character": null,
-      "text": "La puerta *** ***. Sara se *** *** *** ***.",
+      "text": "La puerta se cierra. Sara se queda sentada en el sofá, con las manos frías.",
       "next": "s10_34"
     },
     {
@@ -2221,7 +2221,7 @@
       "type": "thought",
       "character": null,
       "protagonistExpression": "neutral",
-      "text": "Ha ***. Pero esta *** *** *** ***.",
+      "text": "Ha dolido. Pero esta vez no he dicho que sí.",
       "next": "s11_01"
     },
     {
@@ -2245,7 +2245,7 @@
       "id": "s11_03",
       "type": "dialogue",
       "character": null,
-      "text": "Sí. Se la ha llevado C***.",
+      "text": "Sí. Se la ha llevado Claudia.",
       "activeCharacter": "isa",
       "next": "s11_04"
     },
@@ -2261,7 +2261,7 @@
       "id": "s11_05",
       "type": "dialogue",
       "character": null,
-      "text": "Ha salido *** *** ***. Como *** ***. Y le *** *** *** ***.",
+      "text": "Ha salido antes de irse. Como si nada. Y le he dicho que no quiero ser su segundo plato.",
       "activeCharacter": "isa",
       "next": "s11_06"
     },
@@ -2270,14 +2270,14 @@
       "type": "dialogue",
       "character": "isa",
       "expression": "neutral",
-      "text": "¿Y qué *** *** ***?",
+      "text": "¿Y qué te ha dicho?",
       "next": "s11_07"
     },
     {
       "id": "s11_07",
       "type": "dialogue",
       "character": null,
-      "text": "Que no *** *** ***. Que soy *** *** *** ***. Que lo *** *** *** ***…",
+      "text": "Que no lo ve así. Que soy de las que más quiere. Que lo hablamos tranquilamente otro día, que me vaya a su piscina…",
       "activeCharacter": "isa",
       "next": "s11_08"
     },
@@ -2286,14 +2286,14 @@
       "type": "dialogue",
       "character": "isa",
       "expression": "neutral",
-      "text": "Lo *** ***.",
+      "text": "Lo de siempre.",
       "next": "s11_09"
     },
     {
       "id": "s11_09",
       "type": "dialogue",
       "character": null,
-      "text": "Le he *** *** ***. Que *** ***. Y que *** *** ***.",
+      "text": "Le he dicho que no. Que se fuera. Y que le fuera bien.",
       "activeCharacter": "isa",
       "next": "s11_10"
     },
@@ -2301,7 +2301,7 @@
       "id": "s11_10",
       "type": "dialogue",
       "character": null,
-      "text": "Y me *** *** ***. Como *** ***. Aquel día *** *** *** ***.",
+      "text": "Y me siento fatal, Isa. Como en 2025. Aquel día tampoco me había hecho nada en concreto.",
       "activeCharacter": "isa",
       "next": "s11_11"
     },
@@ -2310,7 +2310,7 @@
       "type": "narration",
       "character": null,
       "activeCharacter": "isa",
-      "text": "Isa se *** *** *** ***.",
+      "text": "Isa se sienta enfrente y le quita el café frío.",
       "next": "s11_12"
     },
     {
@@ -2318,7 +2318,7 @@
       "type": "dialogue",
       "character": "isa",
       "expression": "neutral",
-      "text": "Escúchame. Lo hace *** *** *** ***. Siempre *** ***. Por *** ***.",
+      "text": "Escúchame. Lo hace porque sabe que tú nunca te vas a ir. Siempre has vuelto. Por eso insiste.",
       "next": "s11_13"
     },
     {
@@ -2326,7 +2326,7 @@
       "type": "dialogue",
       "character": "isa",
       "expression": "neutral",
-      "text": "Y si *** *** *** ***. No le *** *** *** ***.",
+      "text": "Y si de verdad piensas lo que le has dicho, mantente. No le digas que no para luego acabar en su piscina hablándolo.",
       "next": "s11_14"
     },
     {
@@ -2334,7 +2334,7 @@
       "type": "dialogue",
       "character": "isa",
       "expression": "neutral",
-      "text": "A A*** *** *** *** ***. Si se *** *** *** ***.",
+      "text": "A Ana hay que decirle las cosas directamente, aunque sean feas. Si se las adornas, no se entera nunca.",
       "next": "s11_15"
     },
     {
@@ -2342,14 +2342,14 @@
       "type": "dialogue",
       "character": "isa",
       "expression": "neutral",
-      "text": "Y lo *** *** *** ***. Lo hemos *** ***.",
+      "text": "Y lo del segundo plato no te lo estás inventando. Lo hemos visto todas.",
       "next": "s11_16"
     },
     {
       "id": "s11_16",
       "type": "dialogue",
       "character": null,
-      "text": "Ya. Lo ***.",
+      "text": "Ya. Lo sé.",
       "activeCharacter": "isa",
       "next": "s11_17"
     },
@@ -2358,7 +2358,7 @@
       "type": "dialogue",
       "character": "isa",
       "expression": "neutral",
-      "text": "Y a *** *** *** ***. Si se *** *** *** ***.",
+      "text": "Y a lo mejor, si se queda sola un tiempo, aprende algo. Si se lo das siempre todo hecho, no.",
       "next": "s11_18"
     },
     {
@@ -2374,14 +2374,14 @@
       "type": "dialogue",
       "character": "isa",
       "expression": "neutral",
-      "text": "Perdona si *** *** ***. Es que *** *** *** ***.",
+      "text": "Perdona si sueno muy directa. Es que me da mucha rabia verte así, y no te lo mereces.",
       "next": "s11_20"
     },
     {
       "id": "s11_20",
       "type": "dialogue",
       "character": null,
-      "text": "No *** ***. Suenas *** ***.",
+      "text": "No suenas directa. Suenas a Isa.",
       "activeCharacter": "isa",
       "next": "s11_21"
     },
@@ -2436,7 +2436,7 @@
       "type": "thought",
       "character": null,
       "protagonistExpression": "neutral",
-      "text": "La racha entra. El mensaje a C*** se queda en «enviando…» y no llega nunca. Da para la racha, pero no para pedir ayuda. Esto lo ha diseñado C*** así. Lo SÉ.",
+      "text": "La racha entra. El mensaje a Claudia se queda en «enviando…» y no llega nunca. Da para la racha, pero no para pedir ayuda. Esto lo ha diseñado Claudia así. Lo SÉ.",
       "next": "s11_28"
     },
     {
@@ -2459,7 +2459,7 @@
       "type": "thought",
       "character": null,
       "protagonistExpression": "neutral",
-      "text": "Hace diez *** *** *** ***. Y ahora *** *** *** ***. Supongo que *** *** *** ***.",
+      "text": "Hace diez minutos estaba llorando por Ana. Y ahora estoy subida a una bañera por una racha de TikTok. Supongo que esto también es estar bien.",
       "next": "s12_01"
     },
     {
@@ -2468,7 +2468,7 @@
       "character": null,
       "background": "piso_franco_salon_dia",
       "activeCharacter": "persona_c",
-      "text": "12:00 · Salón\nC*** vuelve con una carpeta y se sienta a la mesa con ellas. Cierra la puerta detrás.",
+      "text": "12:00 · Salón\nClaudia vuelve con una carpeta y se sienta a la mesa con ellas. Cierra la puerta detrás.",
       "next": "s12_02"
     },
     {
@@ -2483,7 +2483,7 @@
       "id": "s12_03",
       "type": "dialogue",
       "character": null,
-      "text": "C***, por favor.",
+      "text": "Claudia, por favor.",
       "activeCharacter": "persona_c",
       "next": "s12_04"
     },
@@ -2516,14 +2516,14 @@
       "type": "dialogue",
       "character": "isa",
       "expression": "neutral",
-      "text": "¿A ***? Si yo *** *** *** ***.",
+      "text": "¿A clase? Si yo ya acabé la carrera.",
       "next": "s12_08"
     },
     {
       "id": "s12_08",
       "type": "dialogue",
       "character": null,
-      "text": "Y a *** *** *** ***. Estoy *** ***… y ni *** *** *** ***.",
+      "text": "Y a mi trabajo no hace falta avisarle. Estoy en ERTE… y ni sé cuándo me llamarán.",
       "activeCharacter": "isa",
       "next": "s12_09"
     },
@@ -2604,7 +2604,7 @@
       "type": "dialogue",
       "character": "isa",
       "expression": "neutral",
-      "text": "Sara, es C***.",
+      "text": "Sara, es Claudia.",
       "next": "s12_19"
     },
     {
@@ -2652,7 +2652,7 @@
       "id": "s13_05",
       "type": "dialogue",
       "character": null,
-      "text": "A de A***. Obvio.",
+      "text": "A de Ana. Obvio.",
       "activeCharacter": "isa",
       "next": "s13_06"
     },
@@ -2701,7 +2701,7 @@
       "type": "dialogue",
       "character": "isa",
       "expression": "neutral",
-      "text": "A***. Ayla. A***, tu hermano.",
+      "text": "Ana. Ayla. Alberto, tu hermano.",
       "next": "s13_12"
     },
     {
@@ -2784,7 +2784,7 @@
       "type": "thought",
       "character": null,
       "protagonistExpression": "neutral",
-      "text": "Pósit nuevo: «A». Hilo rojo de la A a A***. Y otro, más fino, de la A a Isa. No se lo digo.",
+      "text": "Pósit nuevo: «A». Hilo rojo de la A a Ana. Y otro, más fino, de la A a Isa. No se lo digo.",
       "next": "s14_01"
     },
     {
@@ -2793,7 +2793,7 @@
       "character": null,
       "background": "piso_franco_salon_dia",
       "activeCharacter": "persona_j",
-      "text": "17:00 · Salón\nLlaman a la puerta. J*** asoma la cabeza, más serio que nunca.",
+      "text": "17:00 · Salón\nLlaman a la puerta. Julio asoma la cabeza, más serio que nunca.",
       "next": "s14_02"
     },
     {
@@ -2810,7 +2810,7 @@
       "character": null,
       "activeCharacter": "jackson",
       "glitch": true,
-      "text": "La cara de J*** parpadea. Por un segundo, en la puerta, está el policía de la partida.",
+      "text": "La cara de Julio parpadea. Por un segundo, en la puerta, está el policía de la partida.",
       "next": "s14_04"
     },
     {
@@ -2926,7 +2926,7 @@
       "type": "dialogue",
       "character": "frey",
       "expression": "surprised",
-      "text": "Un corcho. Pone «C*** (máster)». (Baja la vista.) Y debajo hay unos pies.",
+      "text": "Un corcho. Pone «CLAUDIA (máster)». (Baja la vista.) Y debajo hay unos pies.",
       "next": "s14_11"
     },
     {
@@ -3037,7 +3037,7 @@
       "type": "dialogue",
       "character": "jackson",
       "hideSprite": true,
-      "text": "¿Y esto? Un corcho. Pone «J*** (¿Jackson?)». ¿Por qué salgo yo con interrogaciones?",
+      "text": "¿Y esto? Un corcho. Pone «JULIO (¿Jackson?)». ¿Por qué salgo yo con interrogaciones?",
       "next": "s14b18_8"
     },
     {
@@ -3125,7 +3125,7 @@
       "type": "thought",
       "character": null,
       "protagonistExpression": "neutral",
-      "text": "Frey sabe lo de las fisuras. Esto C*** no nos lo ha contado en ninguna partida.",
+      "text": "Frey sabe lo de las fisuras. Esto Claudia no nos lo ha contado en ninguna partida.",
       "next": "s14_18"
     },
     {
@@ -3245,7 +3245,7 @@
       "type": "narration",
       "character": null,
       "activeCharacter": "frey",
-      "text": "Silencio. Largo. De los que A*** habría llenado.",
+      "text": "Silencio. Largo. De los que Ana habría llenado.",
       "next": "s14_33"
     },
     {
@@ -3268,7 +3268,7 @@
       "id": "s14_35",
       "type": "dialogue",
       "character": null,
-      "text": "C*** nos va a matar.",
+      "text": "Claudia nos va a matar.",
       "activeCharacter": "isa",
       "next": "s14_36"
     },
@@ -3277,7 +3277,7 @@
       "type": "dialogue",
       "character": "isa",
       "expression": "neutral",
-      "text": "C*** lo va a usar en la próxima partida. Que es peor.",
+      "text": "Claudia lo va a usar en la próxima partida. Que es peor.",
       "next": "s14_37"
     },
     {
@@ -3294,7 +3294,7 @@
       "character": null,
       "background": "piso_franco_noche",
       "activeCharacter": "persona_j",
-      "text": "19:00 · Puerta del piso\nJ*** se asoma a la puerta.",
+      "text": "19:00 · Puerta del piso\nJulio se asoma a la puerta.",
       "next": "s15_02"
     },
     {
@@ -3328,7 +3328,7 @@
       "text": "Ryan espera en el rellano. ¿Qué haces?",
       "choices": [
         {
-          "label": "«Que se lo dé a J***. Desde aquí no me ve.»",
+          "label": "«Que se lo dé a Julio. Desde aquí no me ve.»",
           "affinityChanges": {},
           "set": {
             "sol_esp_d07": "A"
@@ -3351,7 +3351,7 @@
       "id": "s15b19_1",
       "type": "dialogue",
       "character": null,
-      "text": "Que se lo dé a J***. Desde aquí no me ve.",
+      "text": "Que se lo dé a Julio. Desde aquí no me ve.",
       "activeCharacter": "isa",
       "next": "s15b19_2"
     },
@@ -3512,7 +3512,7 @@
       "character": null,
       "background": "piso_franco_cocina_noche",
       "activeCharacter": "persona_j",
-      "text": "20:30 · Cocina\nJ*** trae las pizzas: una hawaiana con piña y otra barbacoa. Sara le da tres onzas de chocolate.",
+      "text": "20:30 · Cocina\nJulio trae las pizzas: una hawaiana con piña y otra barbacoa. Sara le da tres onzas de chocolate.",
       "next": "s16_02"
     },
     {
@@ -3536,14 +3536,14 @@
       "type": "dialogue",
       "character": "persona_j",
       "expression": "neutral",
-      "text": "Pone «J*** (¿Jackson?)».",
+      "text": "Pone «JULIO (¿Jackson?)».",
       "next": "s16_05"
     },
     {
       "id": "s16_05",
       "type": "dialogue",
       "character": null,
-      "text": "Es otro J***.",
+      "text": "Es otro Julio.",
       "activeCharacter": "persona_j",
       "next": "s16_06"
     },
@@ -3568,7 +3568,7 @@
       "type": "narration",
       "character": null,
       "activeCharacter": "isa",
-      "text": "J*** se va negando con la cabeza. Isa se ríe con la boca llena.",
+      "text": "Julio se va negando con la cabeza. Isa se ríe con la boca llena.",
       "next": "s16_09"
     },
     {
@@ -3632,7 +3632,7 @@
       "type": "dialogue",
       "character": "isa",
       "expression": "neutral",
-      "text": "Di la verdad, en orden. Y el resto, en manos del destino. O de C***, que viene a ser lo mismo.",
+      "text": "Di la verdad, en orden. Y el resto, en manos del destino. O de Claudia, que viene a ser lo mismo.",
       "next": "s16_17"
     },
     {
@@ -3695,7 +3695,7 @@
       "type": "thought",
       "character": null,
       "protagonistExpression": "neutral",
-      "text": "Es C***. Ha llegado.",
+      "text": "Es Claudia. Ha llegado.",
       "next": "s18_04"
     },
     {
@@ -3726,7 +3726,7 @@
       "id": "s18_07",
       "type": "narration",
       "character": null,
-      "text": "Una *** ***. Luego algo *** *** *** ***. Un «…te *** *** ***…». Un silencio *** ***.",
+      "text": "Una risa ahogada. Luego algo más bajo que Sara no llega a entender. Un «…te he guardado pizza…». Un silencio sospechosamente largo.",
       "next": "s18_08"
     },
     {
@@ -3734,7 +3734,7 @@
       "type": "thought",
       "character": null,
       "protagonistExpression": "neutral",
-      "text": "Están en *** ***. En la *** *** *** ***. Y yo *** *** ***.",
+      "text": "Están en modo pareja. En la puerta de un piso franco. Y yo no pienso abrir.",
       "next": "s18_09"
     },
     {
@@ -3742,14 +3742,14 @@
       "type": "thought",
       "character": null,
       "protagonistExpression": "neutral",
-      "text": "En la *** *** *** ***». Pero una *** *** *** ***.",
+      "text": "En la partida saqué doble diez espiando este cambio de turno y Claudia me dio «Sigilo absoluto». Pero una cosa es espiar a dos policías y otra espiar a tu mejor amiga con su novio.",
       "next": "s18_10"
     },
     {
       "id": "s18_10",
       "type": "choice",
       "character": null,
-      "text": "Oyes a C*** al otro lado de la puerta. Está con J***.",
+      "text": "Oyes a Claudia al otro lado de la puerta. Está con Julio.",
       "choices": [
         {
           "label": "Quedarte en el salón. No interrumpir.",
@@ -3784,14 +3784,14 @@
       "id": "s18b21_1",
       "type": "narration",
       "character": null,
-      "text": "Sara se *** *** ***. A medio *** *** *** ***.",
+      "text": "Sara se acerca de puntillas. A medio camino oye un «Te quiero» muy bajito y da media vuelta como si quemara el suelo.",
       "next": "s18_11"
     },
     {
       "id": "s18b22_1",
       "type": "narration",
       "character": null,
-      "text": "Sara se *** *** ***. A medio *** *** *** ***.",
+      "text": "Sara se acerca de puntillas. A medio camino oye un «Te quiero» muy bajito y da media vuelta como si quemara el suelo.",
       "next": "s18_11"
     },
     {
@@ -3829,7 +3829,7 @@
       "type": "narration",
       "character": null,
       "activeCharacter": "persona_c",
-      "text": "C*** aparece en el pasillo.",
+      "text": "Claudia aparece en el pasillo.",
       "next": "s18_16"
     },
     {
@@ -3852,7 +3852,7 @@
       "id": "s18_18",
       "type": "dialogue",
       "character": null,
-      "text": "C***. ¿Qué ha sido todo esto?",
+      "text": "Claudia. ¿Qué ha sido todo esto?",
       "activeCharacter": "persona_c",
       "next": "s18_19"
     },
@@ -3861,7 +3861,7 @@
       "type": "narration",
       "character": null,
       "activeCharacter": "persona_c",
-      "text": "C*** suspira, deja la chaqueta en el respaldo y se sienta en el brazo del sofá.",
+      "text": "Claudia suspira, deja la chaqueta en el respaldo y se sienta en el brazo del sofá.",
       "next": "s18_20"
     },
     {
@@ -3876,7 +3876,7 @@
       "id": "s18_21",
       "type": "dialogue",
       "character": null,
-      "text": "¿Y lo *** ***?",
+      "text": "¿Y lo de Ana?",
       "activeCharacter": "persona_c",
       "next": "s18_22"
     },
@@ -3885,7 +3885,7 @@
       "type": "dialogue",
       "character": "persona_c",
       "expression": "neutral",
-      "text": "Eso no *** *** ***. Eso *** ***.",
+      "text": "Eso no es una fisura. Eso eres tú.",
       "next": "s18_23"
     },
     {
@@ -3893,14 +3893,14 @@
       "type": "dialogue",
       "character": "persona_c",
       "expression": "neutral",
-      "text": "La A*** *** *** *** ***. Ayer te *** *** *** ***. Esta mañana, *** *** *** ***. Los recuerdos *** *** *** ***.",
+      "text": "La Ana que has visto es la que tú tenías guardada. Ayer te salió la de 2023, la de los planes de Portugal. Esta mañana, después de lo que os conté, te ha salido la de 2025. Los recuerdos hacen eso: cambian según lo que llevas dentro.",
       "next": "s18_24"
     },
     {
       "id": "s18_24",
       "type": "dialogue",
       "character": null,
-      "text": "Me *** ***. Hoy le *** *** *** ***. Y en *** *** *** ***.",
+      "text": "Me siento culpable. Hoy le he dicho que no quiero ser su segundo plato, que se fuera. Y en 2025 la bloqueé sin que ese día me hubiera hecho nada.",
       "activeCharacter": "persona_c",
       "next": "s18_25"
     },
@@ -3909,7 +3909,7 @@
       "type": "dialogue",
       "character": "persona_c",
       "expression": "neutral",
-      "text": "Lo ***. Lo *** ***. Me lo *** *** *** ***.",
+      "text": "Lo sé. Lo sé todo. Me lo contaste en su momento.",
       "next": "s18_26"
     },
     {
@@ -3917,7 +3917,7 @@
       "type": "dialogue",
       "character": "persona_c",
       "expression": "neutral",
-      "text": "Escúchame, ***. Tú te *** *** *** ***. No de *** *** *** ***.",
+      "text": "Escúchame, Saly. Tú te puedes hacer responsable de lo que dices. No de cómo se lo toman los demás.",
       "next": "s18_27"
     },
     {
@@ -3925,14 +3925,14 @@
       "type": "dialogue",
       "character": "persona_c",
       "expression": "neutral",
-      "text": "Y si *** *** *** ***. Duele, *** ***. Pero mantente *** *** *** ***. Lo que *** *** *** ***. Sabes que *** *** *** ***.",
+      "text": "Y si le pones fin a algo, lo haces de verdad. Duele, porque duele. Pero mantente fiel a ti misma y a lo que sientes. Lo que le dijiste salió de ti. Sabes que en el fondo era lo que sentías.",
       "next": "s18_28"
     },
     {
       "id": "s18_28",
       "type": "dialogue",
       "character": null,
-      "text": "Es que *** *** *** ***.",
+      "text": "Es que nunca encontraba el momento.",
       "activeCharacter": "persona_c",
       "next": "s18_29"
     },
@@ -3941,7 +3941,7 @@
       "type": "dialogue",
       "character": "persona_c",
       "expression": "neutral",
-      "text": "Nunca es *** *** *** ***. Por eso *** *** *** ***.",
+      "text": "Nunca es el momento para estas cosas, porque son difíciles. Por eso hay que hacerlas igual.",
       "next": "s18_30"
     },
     {
@@ -3949,7 +3949,7 @@
       "type": "narration",
       "character": null,
       "activeCharacter": "persona_c",
-      "text": "Sara se *** *** *** ***. C*** le *** *** *** ***.",
+      "text": "Sara se queda mirando el techo. Claudia le coloca bien la manta.",
       "next": "s18_31"
     },
     {
@@ -3957,14 +3957,14 @@
       "type": "dialogue",
       "character": "persona_c",
       "expression": "neutral",
-      "text": "Y que *** *** *** ***. Quiere decir *** *** ***.",
+      "text": "Y que te sientas culpable no quiere decir que hicieras mal. Quiere decir que te importaba.",
       "next": "s18_32"
     },
     {
       "id": "s18_32",
       "type": "dialogue",
       "character": null,
-      "text": "Gracias, C***.",
+      "text": "Gracias, Cadia.",
       "activeCharacter": "persona_c",
       "next": "s18_33"
     },
@@ -3973,14 +3973,14 @@
       "type": "dialogue",
       "character": "persona_c",
       "expression": "neutral",
-      "text": "Duérmete. Mañana hay interrogatorio. Y J*** me espera con el ladrón de manzanas.",
+      "text": "Duérmete. Mañana hay interrogatorio. Y Julio me espera con el ladrón de manzanas.",
       "next": "s18_34"
     },
     {
       "id": "s18_34",
       "type": "narration",
       "character": null,
-      "text": "C*** coge la chaqueta y sale sin hacer ruido. La puerta se cierra.",
+      "text": "Claudia coge la chaqueta y sale sin hacer ruido. La puerta se cierra.",
       "next": "s18_35"
     },
     {
@@ -3988,7 +3988,7 @@
       "type": "thought",
       "character": null,
       "protagonistExpression": "neutral",
-      "text": "«No de *** *** *** ***». Me lo *** *** *** ***.",
+      "text": "«No de cómo se lo toman los demás». Me lo dijo hace más de un año y hasta hoy no lo he oído de verdad.",
       "next": "s18_36"
     },
     {
@@ -4003,51 +4003,51 @@
       "type": "narration",
       "character": null,
       "background": "pantalla_negra",
-      "text": "P***, ***\nUn ***. A*** al *** *** *** ***. Nadie *** ***.",
+      "text": "Portugal, 2023\nUn coche. Ana al volante, todo el viaje. Nadie más conduce.",
       "next": "s19_02"
     },
     {
       "id": "s19_02",
       "type": "narration",
       "character": null,
-      "text": "S***. La casa *** *** *** ***. Y una *** *** *** ***.",
+      "text": "Setúbal. La casa de Felisa, la madre de Ana, con su hermana. Y una mirada de Ana a Sara, rápida y torcida, que nadie más ve.",
       "next": "s19_03"
     },
     {
       "id": "s19_03",
       "type": "narration",
       "character": null,
-      "text": "L***, *** ***. El ***. A Sara *** *** *** ***.",
+      "text": "Lisboa, de turismo. El tranvía. A Sara le encanta: es lo mejor del viaje.",
       "next": "s19_04"
     },
     {
       "id": "s19_04",
       "type": "narration",
       "character": null,
-      "text": "Pasteles de *** *** *** ***.",
+      "text": "Pasteles de Belém, lo típico de Portugal.",
       "next": "s19_05"
     },
     {
       "id": "s19_05",
       "type": "narration",
       "character": null,
-      "text": "Y en *** *** *** ***. En ese *** *** *** ***. A*** no *** *** ***.",
+      "text": "Y en el móvil, un grupo con una cereza, una sandía y una fresa: las vitaminadas. En ese viaje, Isa, Claudia y ella empiezan a escribirse a todas horas. Ana no está en él.",
       "next": "s19_06"
     },
     {
       "id": "s19_06",
       "type": "dialogue",
       "character": "persona_a",
-      "speakerName": "A*** ***)",
+      "speakerName": "Ana (recuerdo)",
       "hideSprite": true,
-      "text": "Mira, esa *** *** *** ***. En *** ***. Habéis confluido *** *** *** ***.",
+      "text": "Mira, esa chica del fondo y tú sois la misma persona. En otra dimensión. Habéis confluido en una misma realidad.",
       "next": "s19_07"
     },
     {
       "id": "s19_07",
       "type": "narration",
       "character": null,
-      "text": "Sara *** ***. Tres años *** *** *** ***.",
+      "text": "Sara se ríe. Tres años después, dormida en el sofá de un piso franco, ya no le hace tanta gracia.",
       "next": "s20_01"
     },
     {
@@ -4063,7 +4063,7 @@
       "type": "thought",
       "character": null,
       "protagonistExpression": "neutral",
-      "text": "A*** me *** *** *** ***. Lo dijo *** ***. Hoy *** ***.",
+      "text": "Ana me dijo una vez que había otra yo en otra dimensión. Lo dijo de broma. Hoy lo entiendo.",
       "next": "s20_03"
     },
     {
@@ -4146,7 +4146,7 @@
       "id": "s20_11",
       "type": "dialogue",
       "character": null,
-      "text": "En febrero *** *** *** ***. Y me *** *** *** ***.",
+      "text": "En febrero me di cuenta de una cosa: te había hecho muy parecida a mí. Y me prometí que el próximo personaje sería distinto.",
       "activeCharacter": "soledad",
       "spriteOpacity": 0.5,
       "next": "s20_12"
@@ -4165,7 +4165,7 @@
       "id": "s20_13",
       "type": "dialogue",
       "character": null,
-      "text": "No *** ***. No *** ***. Pero es *** *** *** ***. Tú haces *** *** *** ***. Tú pides *** *** *** ***. Tú desconfías *** *** *** ***… y *** ***.",
+      "text": "No tengas miedo. No te suelto. Pero es verdad: te hice con lo que tenía. Tú haces galletas cuando tienes miedo y yo hago corchos. Tú pides perdón demasiado y yo creo que todo el mundo habla de mí cuando se calla. Tú desconfías porque te hicieron daño… y yo también.",
       "activeCharacter": "soledad",
       "spriteOpacity": 0.5,
       "next": "s20_14"
@@ -4174,7 +4174,7 @@
       "id": "s20_14",
       "type": "dialogue",
       "character": null,
-      "text": "Cuando Ryan *** *** *** ***. Cuando te *** *** *** ***. Y ahora *** *** *** ***. Eso tiene *** ***. Lo que *** *** *** ***.",
+      "text": "Cuando Ryan te besó la mano en la puerta de casa, se me puso la piel de gallina a mí, en mi cuarto, con los cascos puestos. Cuando te sientes invisible, yo me acuerdo de la ofi. Y ahora del ERTE: de estar en casa esperando a que alguien me diga si siguen contando conmigo. Eso tiene nombre: bleed. Lo que siente el personaje se te queda pegado a ti.",
       "activeCharacter": "soledad",
       "spriteOpacity": 0.5,
       "next": "s20_15"
@@ -4220,7 +4220,7 @@
       "id": "s20_19",
       "type": "dialogue",
       "character": null,
-      "text": "Frey organiza *** ***. No te *** *** *** ***. Y Grace *** *** *** ***. Ayer, debajo *** *** *** ***.",
+      "text": "Frey organiza sin ruido. No te va a dar un abrazo, pero sostiene. Y Grace es la que aparece cuando hay que salir. Ayer, debajo de su cara, vi a alguien a quien tenía que dejar ir.",
       "activeCharacter": "soledad",
       "spriteOpacity": 0.5,
       "next": "s20_20"
@@ -4230,7 +4230,7 @@
       "type": "dialogue",
       "character": "soledad",
       "expression": "sad",
-      "text": "La chica *** ***.",
+      "text": "La chica del sofá.",
       "activeCharacter": "soledad",
       "spriteOpacity": 0.5,
       "next": "s20_21"
@@ -4239,7 +4239,7 @@
       "id": "s20_21",
       "type": "dialogue",
       "character": null,
-      "text": "Sí. Y lo *** ***. Por primera *** *** *** ***».",
+      "text": "Sí. Y lo he hecho. Por primera vez sin piscina y sin «ya lo hablamos».",
       "activeCharacter": "soledad",
       "spriteOpacity": 0.5,
       "next": "s20_22"
@@ -4370,7 +4370,7 @@
       "id": "s20_35",
       "type": "dialogue",
       "character": null,
-      "text": "Te lo prometo. C*** dice que en el rol nunca se hace nada mal. Que hay cosas que harías tú y yo no, y que eso es lo bonito.",
+      "text": "Te lo prometo. Claudia dice que en el rol nunca se hace nada mal. Que hay cosas que harías tú y yo no, y que eso es lo bonito.",
       "activeCharacter": "soledad",
       "spriteOpacity": 0.5,
       "next": "s20_36"

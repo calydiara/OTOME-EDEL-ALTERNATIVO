@@ -203,7 +203,7 @@ export const NPC_CHARACTERS = [
     noAffinity: true,   // no puntúa: sin lovómetro
   },
   {
-    // Policía de la puerta del piso franco .
+    // Policía de la puerta del piso franco (Julio en el episodio especial).
     // Usa el sprite del policía (carpeta policia/), como pide el guion del episodio 4.
     id: 'jackson',
     name: 'Jackson',
@@ -311,7 +311,7 @@ export const NPC_CHARACTERS = [
     hideFromList: true,
   },
   {
-    // Persona (episodio especial)
+    // Persona real del grupo Las vitaminadas (episodio especial)
     id: 'isa',
     name: 'Isa',
     role: 'Jugadora de Ayla',
@@ -321,7 +321,7 @@ export const NPC_CHARACTERS = [
     hideFromList: true,
   },
   {
-    // Persona (episodio especial)
+    // Persona real del grupo Las vitaminadas (episodio especial)
     id: 'sara',
     name: 'Sara',
     role: 'Jugadora de Soledad',
@@ -331,9 +331,9 @@ export const NPC_CHARACTERS = [
     hideFromList: true,
   },
   {
-    // Persona (episodio especial)
+    // Persona real del grupo Las vitaminadas (episodio especial)
     id: 'persona_c',
-    name: 'C***',
+    name: 'Claudia',
     role: 'La Máster',
     avatar: '/assets/sprites/persona_c/arc1.webp',
     color: 'var(--color-frey)',
@@ -341,9 +341,9 @@ export const NPC_CHARACTERS = [
     hideFromList: true,
   },
   {
-    // Persona (episodio especial)
+    // Persona real del grupo Las vitaminadas (episodio especial)
     id: 'persona_a',
-    name: 'A***',
+    name: 'Ana',
     role: 'Vitaminada',
     avatar: '/assets/sprites/persona_a/arc1.webp',
     color: 'var(--color-grace)',
@@ -351,19 +351,19 @@ export const NPC_CHARACTERS = [
     hideFromList: true,
   },
   {
-    // Persona (episodio especial)
+    // Persona real del grupo Las vitaminadas (episodio especial)
     id: 'persona_l',
-    name: 'L***',
-    role: '***',
+    name: 'Lore',
+    role: 'Prima de Sara',
     avatar: '/assets/sprites/persona_l/arc1.webp',
     color: 'var(--color-policia)',
     expressions: ['neutral'],
     hideFromList: true,
   },
   {
-    // Persona (episodio especial)
+    // Persona real del grupo Las vitaminadas (episodio especial)
     id: 'persona_j',
-    name: 'J***',
+    name: 'Julio',
     role: 'Policía de guardia',
     avatar: '/assets/sprites/persona_j/arc1.webp',
     color: 'var(--color-policia)',

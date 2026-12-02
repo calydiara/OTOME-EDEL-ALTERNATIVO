@@ -16,11 +16,11 @@ const D = (scene, node, label, image) => ({ scene, node, label, image })
 export const KEY_DECISIONS = {
   soledad: {
     4.5: [
-      D('sol_ep4_especial', 's10_13', 'A*** ha vuelto a cambiar de tema', 'sara_soledad_abrazo'),
+      D('sol_ep4_especial', 's10_13', 'Ana ha vuelto a cambiar de tema', 'sara_soledad_abrazo'),
       D('sol_ep4_especial', 's13_14', '¿Qué haces con el colgante?', 'sara_soledad_abrazo'),
       D('sol_ep4_especial', 's14_10', '¡Rápido! ¿Dónde te escondes?', 'sara_soledad_abrazo'),
       D('sol_ep4_especial', 's15_05', 'Ryan espera en el rellano', 'sara_soledad_abrazo'),
-      D('sol_ep4_especial', 's18_10', 'C*** y J***, al otro lado de la puerta', 'sara_soledad_abrazo'),
+      D('sol_ep4_especial', 's18_10', 'Claudia y Julio, al otro lado de la puerta', 'sara_soledad_abrazo'),
     ],
   },
   ayla: {
@@ -30,7 +30,7 @@ export const KEY_DECISIONS = {
       D('ayla_ep4_especial', 's13_09', 'Frey, al otro lado de la puerta', 'isa_ayla_abrazo'),
       D('ayla_ep4_especial', 's13_15', '¡Rápido! ¿Dónde te escondes?', 'isa_ayla_abrazo'),
       D('ayla_ep4_especial', 's14_05', 'Lydia espera en el rellano', 'isa_ayla_abrazo'),
-      D('ayla_ep4_especial', 's17_26', 'La teoría de C***', 'isa_ayla_abrazo'),
+      D('ayla_ep4_especial', 's17_26', 'La teoría de Claudia', 'isa_ayla_abrazo'),
     ],
   },
 }
