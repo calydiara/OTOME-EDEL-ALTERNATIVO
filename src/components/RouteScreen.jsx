@@ -2,6 +2,7 @@ import { useGameStore } from '../store/gameStore'
 import { PROTAGONISTS } from '../constants/characters'
 import { ROUTE, routeOf } from '../constants/theme'
 import { getFirstScene } from '../constants/episodes'
+import { leaveRoom } from '../multi/room'
 import { AltBar, EdelBackdrop } from './Edel/Edel'
 
 /** Ruta que se está mirando (si aún no se ha elegido ninguna, la de Soledad). */
@@ -42,7 +43,9 @@ export function RouteTabs() {
 export function usePlayEpisode() {
   const id = useRouteId()
   return (ep) => {
+    leaveRoom()   // jugar desde la lista es siempre en solitario
     const s = useGameStore.getState()
+    s.setGameMode('solo')
     s.selectProtagonist(id)
     s.setSelectedEpisode(ep)
     s.setScene(getFirstScene(ep, id))

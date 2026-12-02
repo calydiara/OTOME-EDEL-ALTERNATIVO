@@ -21,6 +21,9 @@ import { getKeyDecisionsForScene } from '../../constants/keyDecisions'
 import { isNpcPov } from '../../constants/characters'
 import NpcPovNotice from '../../components/SpecialNotice/NpcPovNotice'
 import { routeOf } from '../../constants/theme'
+import { PartnerBadge, WaitPanel } from '../../multi/Multi'
+import { pointOf } from '../../multi/sync'
+import { leaveRoom, setProgress, useRoom } from '../../multi/room'
 import styles from './GameScreen.module.css'
 
 
@@ -96,6 +99,10 @@ export default function GameScreen() {
   const lastVolume = useRef(0.5)   // volumen previo al silenciar
   const [showKeyNote, setShowKeyNote] = useState(false)   // aviso «!» sobre repetir el episodio
 
+  // Multijugador: tras decidir se espera a la otra jugadora (wait = { point, choice })
+  const multi = useRoom((s) => s.status !== 'off' && !!s.progress.run)
+  const [wait, setWait] = useState(null)
+
   const { scene, currentNode, loading, error, advanceTo, makeChoice, jumpToNode } = useScene(sceneId)
   // Lovómetro (especial 29N): medidor del personaje en pantalla y panel de grupo en la cena
   const hasLovometer = !!EPISODES[selectedEpisode]?.lovometer
@@ -105,7 +112,7 @@ export default function GameScreen() {
   const setSceneId      = useGameStore((s) => s.setScene)
   const setPendingNode  = useGameStore((s) => s.setPendingNode)
   const unlockedImages  = useGameStore((s) => s.unlockedImages)
-  const keyDecisions    = getKeyDecisionsForScene(protagonistId, sceneId)
+  const keyDecisions    = multi ? [] : getKeyDecisionsForScene(protagonistId, sceneId)
   const myImages        = unlockedImages[protagonistId] ?? []
   const isChoice = !loading && !error && currentNode?.type === 'choice'
   const isPhone  = !loading && !error && currentNode?.type === 'phone'
@@ -120,13 +127,13 @@ export default function GameScreen() {
       if (e.key === ' ' || e.key === 'ArrowRight' || e.key === 'Enter') {
         if (!noticeOk) return
         e.preventDefault()
-        if (!currentNode || isChoice || currentNode.type === 'summary') return
+        if (!currentNode || isChoice || confirmMenu || menuOpen || currentNode.type === 'summary') return
         advanceTo(currentNode.next ?? null)
       }
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
-  }, [currentNode, isChoice, advanceTo, noticeOk])
+  }, [currentNode, isChoice, advanceTo, noticeOk, confirmMenu, menuOpen])
 
   if (!noticeOk) {
     return isNpcRoute
@@ -139,6 +146,14 @@ export default function GameScreen() {
   function handleNext() {
     if (!currentNode || isChoice || confirmMenu || menuOpen) return
     advanceTo(currentNode.next ?? null)
+  }
+
+  function handleChoice(choice) {
+    const point = multi ? pointOf(protagonistId, sceneId, currentNode.id) : 0
+    if (!point) { makeChoice(choice); return }
+    const p = useRoom.getState().progress
+    setProgress({ reach: Math.max(p.reach, point), picks: { ...p.picks, [point]: currentNode.choices.indexOf(choice) } })
+    setWait({ point, choice })
   }
 
   function handleNavClick(dest) {
@@ -160,6 +175,7 @@ export default function GameScreen() {
 
   function handleConfirmNav() {
     endReplay()
+    if (multi && confirmMenu === 'lobby') leaveRoom()
     if (userId) saveProgress()
     setScreen(confirmMenu)
     setConfirmMenu(null)
@@ -218,7 +234,15 @@ export default function GameScreen() {
                 <span /><Spark size={12} color="currentColor" glow={false} /><span />
               </div>
 
-              <button
+              {multi && (
+                <button className={`edel-menu edel-hud ${styles.drawerItem}`} onClick={() => handleNavClick('multiRoom')}>
+                  <span className={styles.drawerMenuIcon}>
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8.5" cy="8.5" r="3.2" /><circle cx="16.5" cy="9.5" r="2.6" /><path d="M2.5 20c.8-3.6 3.4-5.4 6-5.4s5.2 1.8 6 5.4" /></svg>
+                  </span>
+                  Sala de espera
+                </button>
+              )}
+              {!multi && <button
                 className={`edel-menu edel-hud ${styles.drawerItem}`}
                 onClick={() => handleNavClick('protagonistSelect')}
               >
@@ -226,8 +250,8 @@ export default function GameScreen() {
                   <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5" /><path d="M5 20c1-4 4-6 7-6s6 2 7 6" /></svg>
                 </span>
                 Elegir protagonista
-              </button>
-              {!isNpcRoute && (
+              </button>}
+              {!isNpcRoute && !multi && (
                 <button
                   className={`edel-menu edel-hud ${styles.drawerItem}`}
                   onClick={() => handleNavClick('episodeList')}
@@ -352,7 +376,7 @@ export default function GameScreen() {
         )}
 
         {/* ── Panel de elecciones ───────────────────────────── */}
-        {isChoice && (
+        {isChoice && !wait && (
           <div onClick={(e) => e.stopPropagation()}>
             <ChoicePanel
               choices={currentNode.choices}
@@ -360,9 +384,16 @@ export default function GameScreen() {
               heading={currentNode.heading}
               shuffle={!!currentNode.shuffle}
               nodeId={currentNode.id}
-              onChoice={makeChoice}
+              onChoice={handleChoice}
             />
           </div>
+        )}
+
+        {/* ── Multijugador ──────────────────────────────────── */}
+        {multi && <PartnerBadge />}
+        {wait && (
+          <WaitPanel key={wait.point} point={wait.point} mine={wait.choice.label}
+            onContinue={() => { setWait(null); makeChoice(wait.choice) }} />
         )}
 
         {/* ── Medidor de afinidad ───────────────────────────── */}
@@ -381,7 +412,8 @@ export default function GameScreen() {
               {{
                 protagonistSelect: '¿Volver a elegir protagonista?',
                 episodeList: '¿Volver a la lista de episodios?',
-                lobby: '¿Volver a la portada?',
+                lobby: multi ? '¿Salir de la sala y volver a la portada?' : '¿Volver a la portada?',
+                multiRoom: '¿Volver a la sala? Al entrar otra vez empezarás el episodio desde el principio.',
               }[confirmMenu]}
             </p>
             {userId && <p className={styles.confirmSub}>Tu progreso se guardará.</p>}

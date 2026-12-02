@@ -3,6 +3,7 @@ import { useGameStore } from '../../store/gameStore'
 import { EPISODES, getEpisodeLabel } from '../../constants/episodes'
 import { isNpcPov } from '../../constants/characters'
 import { AltLogo, EdelBackdrop } from '../../components/Edel/Edel'
+import { useRoom } from '../../multi/room'
 import styles from './EpisodeEndScreen.module.css'
 
 /**
@@ -16,6 +17,7 @@ export default function EpisodeEndScreen() {
   const saveProgress      = useGameStore((s) => s.saveProgress)
   const selectedEpisode   = useGameStore((s) => s.selectedEpisode)
   const protagonistId     = useGameStore((s) => s.protagonistId)
+  const multi             = useRoom((s) => s.status !== 'off' && !!s.progress.run)
   const isNpcRoute        = isNpcPov(protagonistId)
 
   useEffect(() => {
@@ -38,7 +40,11 @@ export default function EpisodeEndScreen() {
             : EPISODES[selectedEpisode]?.endSubtitle ?? 'Universidad Somnia · Guadalajara'}
         </p>
 
-        {isNpcRoute ? (
+        {multi ? (
+          <div className={styles.buttons}>
+            <button className={`${styles.btn} ${styles.main}`} onClick={() => setScreen('multiRoom')}>Volver a la sala</button>
+          </div>
+        ) : isNpcRoute ? (
           <div className={styles.buttons}>
             <button className={`${styles.btn} ${styles.main}`} onClick={() => setScreen('protagonistSelect')}>
               Elegir protagonista

@@ -1,6 +1,6 @@
 // Episodios de EDEL alternativo: solo los especiales (los guiones de cada ruta).
 // Los ids son los del juego original. `modes` dice en qué modalidad se juega:
-// de momento todos son solo «En solitario».
+// 'multi' = cada una juega su ruta y se esperan en las decisiones (src/multi/sync.js).
 export const SPECIAL_4_ID = 4.5        // «Cuarta Pared»
 export const SPECIAL_29N_ID = 4.8      // «Domingo 29N»
 export const AVAILABLE_EPISODES = [SPECIAL_4_ID, SPECIAL_29N_ID]
@@ -18,7 +18,7 @@ export const EPISODES = {
     special: true,
     tag: 'Cuarta pared',
     published: '19/11/2026',
-    modes: ['solo'],
+    modes: ['solo', 'multi'],
     note: 'Versión paralela y no canónica del Episodio 4',
     endSubtitle: 'Continuará…',
     synopsis: {
@@ -35,7 +35,7 @@ export const EPISODES = {
     special: true,
     tag: 'Historia que no pasó',
     published: '29/11/2026',
-    modes: ['solo'],
+    modes: ['solo', 'multi'],
     note: 'Especial de las elecciones generales · no canónico',
     endSubtitle: 'Voto emitido',
     lovometer: true,

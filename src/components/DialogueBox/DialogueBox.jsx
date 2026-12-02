@@ -42,7 +42,7 @@ export default function DialogueBox({ node }) {
 
   if (isNarration || isOwnVoice) {
     return (
-      <div className={styles.ownVoiceBox} style={{ '--accent': route.border }}>
+      <div className={styles.ownVoiceBox} style={{ '--accent': route.border, '--hover': route.hover }}>
         {/* plain: tarjeta de título (acto, créditos…): sin paréntesis ni cursiva */}
         <p className={`${styles.ownVoiceText} ${isNarration && !node.plain ? styles.narrationText : ''}`}>
           {isNarration && !node.plain ? `(${node.text})` : node.text}
@@ -61,9 +61,9 @@ export default function DialogueBox({ node }) {
   const labelName = node.speakerName ?? npcChar?.name ?? (protagonistChar ? protagonistChar.name.split(' ')[0] : null)
 
   return (
-    <div ref={boxRef} className={styles.box} style={{ top, borderTopColor: route.border }}>
+    <div ref={boxRef} className={styles.box} style={{ top, borderTopColor: route.border, '--hover': route.hover, '--name': route.ink }}>
       {labelName && (
-        <p className={styles.name} style={{ color: route.ink }}>
+        <p className={styles.name}>
           {labelName}
         </p>
       )}

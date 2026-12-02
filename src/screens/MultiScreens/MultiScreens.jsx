@@ -2,18 +2,13 @@ import { useState } from 'react'
 import { useGameStore } from '../../store/gameStore'
 import { PROTAGONISTS } from '../../constants/characters'
 import { ROUTE } from '../../constants/theme'
+import { EPISODES, getEpisodeLabel } from '../../constants/episodes'
+import { changeShared, cleanCode, enterGame, joinRoom, leaveRoom, pickOf, startRun, useRoom } from '../../multi/room'
 import { AltInline, EdelBackdrop, PoweredBy } from '../../components/Edel/Edel'
 
-/*
- * Modalidad multijugador — pantallas 03 y 04 del diseño.
- * Todavía NO hay conexión entre jugadoras: la sala solo existe en este
- * navegador (store.room) y la segunda plaza se queda esperando.
- */
+/* Modalidad multijugador — pantallas 03 y 04 del diseño (conexión en src/multi/room.js). */
 const ui = (o) => ({ fontFamily: "'Nunito', sans-serif", fontWeight: 800, ...o })
 const label = ui({ display: 'block', fontWeight: 700, fontSize: 11, letterSpacing: '0.1em', color: '#c9c3e6', marginBottom: 6 })
-const CODE_CHARS = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789'
-const newCode = () => Array.from({ length: 4 }, () => CODE_CHARS[Math.floor(Math.random() * CODE_CHARS.length)]).join('')
-
 function Soon({ children }) {
   return (
     <p role="note" style={{ margin: '16px 0 0', padding: '10px 16px', border: '1.5px dashed rgba(255,95,208,.55)', background: 'rgba(255,95,208,.08)', fontSize: 14, color: '#ffd6f3', textAlign: 'center' }}>
@@ -24,10 +19,17 @@ function Soon({ children }) {
 
 export function MultiNameScreen() {
   const setScreen = useGameStore((s) => s.setScreen)
-  const setRoom = useGameStore((s) => s.setRoom)
   const [name, setName] = useState('')
   const [code, setCode] = useState('')
-  const [notice, setNotice] = useState(false)
+  const [notice, setNotice] = useState(null)
+  const [busy, setBusy] = useState(false)
+  const enter = async (isNew) => {
+    setBusy(true); setNotice(null)
+    const error = await joinRoom({ name: clean, code, create: isNew })
+    setBusy(false)
+    if (error) setNotice(error)
+    else if (useRoom.getState().status !== 'off') { if (useGameStore.getState().currentScreen === 'multiName') setScreen('multiRoom') }
+  }
   const clean = name.trim()
   return (
     <div className="alt-screen">
@@ -50,15 +52,15 @@ export function MultiNameScreen() {
           <input id="alt-code" className="edel-input" maxLength={5} autoComplete="off" placeholder="K7Q4" value={code} onChange={(e) => setCode(e.target.value.toUpperCase())}
             style={{ marginBottom: 26, fontFamily: "'Space Mono', monospace", letterSpacing: '0.3em', textTransform: 'uppercase' }} />
           <div style={{ display: 'flex', gap: 12 }}>
-            <button className="edel-ghost" disabled={!clean || code.trim().length < 4} style={{ flex: 1, padding: 14, fontSize: 15 }} onClick={() => setNotice(true)}>Unirme</button>
-            <button className="edel-btn" disabled={!clean} style={{ flex: 1.3, padding: 14, fontSize: 15 }}
-              onClick={() => { setRoom({ code: newCode(), name: clean, pick: null }); setScreen('multiRoom') }}>Crear sala</button>
+            <button className="edel-ghost" disabled={busy || !clean || cleanCode(code).length < 4} style={{ flex: 1, padding: 14, fontSize: 15 }} onClick={() => enter(false)}>Unirme</button>
+            <button className="edel-btn" disabled={busy || !clean} style={{ flex: 1.3, padding: 14, fontSize: 15 }}
+              onClick={() => enter(true)}>{busy ? 'Conectando…' : 'Crear sala'}</button>
           </div>
-          {notice && <Soon>Unirse a una sala todavía no está disponible. El multijugador está en preparación.</Soon>}
+          {notice && <Soon>{notice}</Soon>}
         </div>
         <PoweredBy style={{ marginTop: 22 }} />
       </div>
-      <div className="alt-bar"><button className="edel-ghost" onClick={() => setScreen('lobby')}>← Portada</button></div>
+      <div className="alt-bar"><button className="edel-ghost" onClick={() => { leaveRoom(); setScreen('lobby') }}>← Portada</button></div>
     </div>
   )
 }
@@ -78,53 +80,78 @@ function Seat({ name, me, text, inside }) {
 
 export function MultiRoomScreen() {
   const setScreen = useGameStore((s) => s.setScreen)
-  const room = useGameStore((s) => s.room)
-  const setRoom = useGameStore((s) => s.setRoom)
-  if (!room) return <MultiNameScreen />
-  const leave = () => { setRoom(null); setScreen('lobby') }
-  const mine = room.pick ? `Juega con ${ROUTE[room.pick].name}` : 'Sin protagonista todavía'
+  const room = useRoom()
+  if (room.status === 'off') return <MultiNameScreen />
+  const { shared, me, partner, partnerOnline } = room
+  const other = partnerOnline ? partner : null
+  const mine = pickOf(me, shared)
+  const theirs = other ? pickOf(other.id, shared) : null
+  const leave = () => { leaveRoom(); setScreen('lobby') }
+  const says = (id) => (id ? `Juega con ${ROUTE[id].name}` : 'Sin protagonista todavía')
+  const playing = other?.progress?.inGame && other.progress.run === shared.run
+  const multiEps = Object.keys(EPISODES).map(Number).filter((ep) => EPISODES[ep].modes.includes('multi'))
+  const choose = (id) => changeShared({ owner: me, pick: id })
   return (
     <div className="alt-screen">
       <EdelBackdrop />
-      <div className="edel-fill" style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', padding: '34px 60px 0' }}>
+      <div className="edel-fill" style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', padding: '16px 60px 0' }}>
         <AltInline mode="multi" />
-        <h2 className="alt-h2" style={{ fontSize: 44 }}>Sala de espera</h2>
+        <h2 className="alt-h2" style={{ fontSize: 38 }}>Sala de espera</h2>
         <div style={ui({ display: 'flex', alignItems: 'center', gap: 12, marginTop: 10, fontWeight: 700, fontSize: 13, color: '#c9c3e6' })}>
           Código de sala
           <span className="edel-hud" style={{ padding: '6px 14px', border: '1.5px solid rgba(255,95,208,.6)', fontFamily: "'Space Mono', monospace", fontSize: 16, letterSpacing: '0.3em', color: '#fff' }}>{room.code.slice(0, 2)}·{room.code.slice(2)}</span>
           <span style={{ color: '#8f8bb8' }}>· máximo 2 jugadoras</span>
         </div>
-        <div style={{ display: 'flex', gap: 20, marginTop: 24 }}>
-          <Seat name={room.name} me inside text={mine} />
-          <Seat text="Esperando a la otra jugadora…" />
+        <div style={{ display: 'flex', gap: 20, marginTop: 16 }}>
+          <Seat name={room.name} me inside text={says(mine)} />
+          <Seat name={other?.name} inside={!!other} text={other ? (playing ? 'Está jugando' : says(theirs)) : 'Esperando a la otra jugadora…'} />
         </div>
-        <div style={{ display: 'flex', alignItems: 'center', gap: 14, width: 680, marginTop: 26 }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 14, width: 680, marginTop: 16 }}>
           <span className="alt-kick">ELEGID PROTAGONISTA</span>
           <span style={{ flex: 1, height: 1, background: 'linear-gradient(90deg, rgba(255,95,208,.5), rgba(207,178,255,.25))' }} />
         </div>
-        <div style={{ display: 'flex', gap: 40, marginTop: 18 }}>
+        <div style={{ display: 'flex', gap: 40, marginTop: 12 }}>
           {PROTAGONISTS.map((p) => {
             const r = ROUTE[p.id]
-            const on = room.pick === p.id
+            const on = mine === p.id
+            const taken = other && theirs === p.id
             return (
-              <button key={p.id} aria-pressed={on} onClick={() => setRoom({ ...room, pick: on ? null : p.id })}
-                style={{ width: 300, display: 'flex', gap: 16, alignItems: 'center', padding: 14, textAlign: 'left', background: 'rgba(30,30,72,.62)', border: `1.5px solid ${on ? '#ff5fd0' : 'rgba(255,95,208,.45)'}`, boxShadow: on ? '0 0 24px rgba(255,95,208,.4)' : 'none' }}>
+              <button key={p.id} aria-pressed={on} disabled={taken || playing} onClick={() => choose(p.id)}
+                style={{ width: 300, display: 'flex', gap: 16, alignItems: 'center', padding: 10, textAlign: 'left', background: 'rgba(30,30,72,.62)', border: `1.5px solid ${on ? '#ff5fd0' : 'rgba(255,95,208,.45)'}`, boxShadow: on ? '0 0 24px rgba(255,95,208,.4)' : 'none' }}>
                 <span style={{ flexShrink: 0, width: 96, height: 96, overflow: 'hidden', background: r.light, border: `2px solid ${r.card}` }}><img src={`/assets/sprites/${p.id}/arc1.webp`} alt="" style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: '50% 0', display: 'block' }} /></span>
                 <span>
                   <span style={{ display: 'block', fontFamily: "'Cormorant Garamond', serif", fontWeight: 700, fontSize: 26, color: '#f4efff' }}>{r.name}</span>
                   <span style={ui({ display: 'block', marginTop: 2, fontSize: 11, letterSpacing: '0.1em', textTransform: 'uppercase', color: r.cardText })}>{p.age} · {p.nationality}</span>
-                  <span style={ui({ display: 'inline-flex', marginTop: 10, padding: '4px 10px', fontSize: 11, border: '1.5px solid rgba(255,95,208,.5)', color: on ? '#1d1b48' : '#ff8fdc', background: on ? '#ff5fd0' : 'transparent' })}>{on ? 'Elegida' : 'Elegir'}</span>
+                  <span style={ui({ display: 'inline-flex', marginTop: 10, padding: '4px 10px', fontSize: 11, border: '1.5px solid rgba(255,95,208,.5)', color: on ? '#1d1b48' : '#ff8fdc', background: on ? '#ff5fd0' : 'transparent' })}>{on ? 'Elegida' : taken ? `De ${other.name}` : 'Elegir'}</span>
                 </span>
               </button>
             )
           })}
         </div>
-        <p style={{ margin: '18px 0 0', fontStyle: 'italic', fontSize: 16, color: '#ffd6f3', textAlign: 'center' }}>La primera que elija se queda con su protagonista; la otra recibe la que queda.</p>
-        <button className="edel-btn edel-hud" disabled style={{ marginTop: 14, padding: '15px 56px', fontSize: 18, letterSpacing: '0.05em' }}>Empezar partida</button>
-        <Soon>El multijugador está en preparación: esta sala todavía no conecta con otra jugadora. De momento, juega en solitario.</Soon>
+        {mine && other && !playing
+          ? <button className="edel-ghost" style={{ marginTop: 12, padding: '7px 18px', fontSize: 13 }} onClick={() => choose(mine === 'soledad' ? 'ayla' : 'soledad')}>⇄ Cambiar entre nosotras</button>
+          : <p style={{ margin: '14px 0 0', fontStyle: 'italic', fontSize: 16, color: '#ffd6f3', textAlign: 'center' }}>La primera que elija se queda con su protagonista; la otra recibe la que queda.</p>}
+        <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginTop: 16 }}>
+          <span className="alt-kick">EPISODIO</span>
+          {multiEps.map((ep) => {
+            const on = shared.ep === ep
+            return (
+              <button key={ep} aria-pressed={on} disabled={!!playing} onClick={() => changeShared({ ep })}
+                style={ui({ padding: '9px 18px', fontSize: 14, border: '1.5px solid rgba(255,95,208,.5)', color: on ? '#1d1b48' : '#ff8fdc', background: on ? '#ff5fd0' : 'transparent' })}>{getEpisodeLabel(ep)} · {EPISODES[ep].title}</button>
+            )
+          })}
+        </div>
+        <button className="edel-btn edel-hud" disabled={!other || !mine || room.status !== 'on'} style={{ marginTop: 14, padding: '12px 52px', fontSize: 18, letterSpacing: '0.05em' }}
+          onClick={playing ? enterGame : startRun}>{playing ? 'Entrar en la partida' : 'Empezar partida'}</button>
+        <p style={{ margin: '10px 0 0', fontSize: 14, color: '#c9c3e6', textAlign: 'center' }}>
+          {room.status === 'lost' ? 'Se ha perdido la conexión. Reconectando…'
+            : !other ? 'Pásale el código a la otra jugadora para que entre.'
+              : !mine ? 'Elegid protagonista para poder empezar.'
+                : 'Cada una juega su ruta y os esperáis en las decisiones.'}
+        </p>
       </div>
       <div className="alt-bar"><button className="edel-ghost" onClick={leave}>← Portada</button></div>
-      <PoweredBy style={{ position: 'absolute', bottom: 18, left: 0, right: 0 }} />
+      <PoweredBy style={{ position: 'absolute', bottom: 18, left: 24 }} />
     </div>
   )
 }

@@ -116,6 +116,33 @@
   transition: color 0.2s ease;
 }
 
+/* ── Al pasar el ratón: banda del color de la protagonista y letra blanca ── */
+.box > *, .ownVoiceBox > * { z-index: 1; }
+.box > .name, .box > .text { position: relative; }
+.name, .text, .arrow { transition: color 0.2s ease; }
+.name { color: var(--name); }
+.box::before,
+.ownVoiceBox::before {
+  content: '';
+  position: absolute;
+  z-index: 0;
+  left: 0;
+  right: 0;
+  top: 10px;
+  bottom: 0;
+  background: var(--hover);
+  opacity: 0;
+  transition: opacity 0.2s ease;
+  pointer-events: none;
+}
+.box::before { bottom: 10px; border-radius: 16px; }
+@media (hover: hover) {
+  .box:hover::before,
+  .ownVoiceBox:hover::before { opacity: 0.96; }
+  .box:hover .name, .box:hover .text, .box:hover .arrow,
+  .ownVoiceBox:hover .ownVoiceText, .ownVoiceBox:hover .ownVoiceArrow { color: #fff; }
+}
+
 /* ── Móvil en horizontal: cuadros a todo el ancho (junto a la foto) y texto +30 % ── */
 :global([data-mobile]) .box {
   top: auto !important;
@@ -136,5 +163,6 @@
   padding: 20px 44px;
   border-radius: 30px;
   min-height: 0;
+  overflow: hidden;
 }
 :global([data-mobile]) .ownVoiceText { font-size: 25px; max-height: 320px; }

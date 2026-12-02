@@ -1,4 +1,5 @@
 import { useGameStore } from '../../store/gameStore'
+import { leaveRoom } from '../../multi/room'
 import { AltLogo, EdelBackdrop, PoweredBy, Spark } from '../../components/Edel/Edel'
 
 const ui = (o) => ({ fontFamily: "'Nunito', sans-serif", fontWeight: 800, ...o })
@@ -22,7 +23,7 @@ function ModeCard({ icon: path, tag, tagStyle, title, text, cta, onClick }) {
 export default function LobbyScreen() {
   const setScreen = useGameStore((s) => s.setScreen)
   const setGameMode = useGameStore((s) => s.setGameMode)
-  const go = (mode, screen) => { setGameMode(mode); setScreen(screen) }
+  const go = (mode, screen) => { leaveRoom(); setGameMode(mode); setScreen(screen) }
   const rule = { width: 46, height: 1, background: 'rgba(255,95,208,.7)' }
   return (
     <div className="alt-screen">

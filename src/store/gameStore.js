@@ -142,12 +142,9 @@ export const useGameStore = create((set, get) => ({
   },
 
   // ── Modalidad ───────────────────────────────────────────────
-  // 'solo' | 'multi'. La sala multijugador todavía es local (sin conexión):
-  // room = { code, name, pick } es el punto de partida para programarla.
+  // 'solo' | 'multi'. La sala multijugador vive en src/multi/room.js
   gameMode: 'solo',
   setGameMode: (mode) => set({ gameMode: mode }),
-  room: null,
-  setRoom: (room) => set({ room }),
 
   // ── Audio ───────────────────────────────────────────────────
   volume: 0.45,

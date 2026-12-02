@@ -29,15 +29,15 @@
   position: absolute;
   top: 14px;
   left: 16px;
-  width: 36px;
-  height: 36px;
+  width: 48px;
+  height: 48px;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 5px;
+  gap: 7px;
   background: rgba(20, 20, 52, 0.82);
-  border: 1.5px solid rgba(255, 95, 208, 0.45);
+  border: 1.5px solid rgba(255, 95, 208, 0.7);
   border-radius: 0;
   cursor: pointer;
   z-index: 20;
@@ -45,15 +45,15 @@
 }
 
 .hamburgerBtn:hover {
-  border-color: #cfb2ff;
-  box-shadow: 0 0 12px rgba(207, 178, 255, 0.3);
+  border-color: #ff5fd0;
+  box-shadow: 0 0 12px rgba(255, 95, 208, 0.3);
 }
 
 .bar {
   display: block;
-  width: 16px;
-  height: 2px;
-  background: #e9dcff;
+  width: 22px;
+  height: 3px;
+  background: #ffd6f3;
   border-radius: 2px;
 }
 
@@ -89,17 +89,17 @@
   top: 0;
   left: 0;
   height: 100%;
-  width: 300px;
+  width: 340px;
   display: flex;
   flex-direction: column;
   gap: 10px;
   padding: 22px 20px 20px;
   background: linear-gradient(180deg, rgba(20, 20, 52, 0.97), rgba(20, 20, 52, 0.99));
-  border-right: 1px solid rgba(207, 178, 255, 0.35);
-  box-shadow: 1px 0 18px rgba(207, 178, 255, 0.12);
+  border-right: 1px solid rgba(255, 95, 208, 0.35);
+  box-shadow: 1px 0 18px rgba(255, 95, 208, 0.12);
   overflow-y: auto;
   scrollbar-width: thin;
-  scrollbar-color: rgba(207, 178, 255, 0.4) transparent;
+  scrollbar-color: rgba(255, 95, 208, 0.4) transparent;
 }
 
 .drawerLogo {
@@ -114,7 +114,7 @@
   justify-content: center;
   gap: 8px;
   margin: 2px 0 8px;
-  color: #cfb2ff;
+  color: #ff5fd0;
 }
 .drawerRule span {
   width: 34px;
@@ -123,8 +123,8 @@
 }
 
 .drawerItem {
-  font-size: 14px;
-  padding: 10px 14px;
+  font-size: 16px;
+  padding: 13px 16px;
 }
 
 .drawerMenuIcon {
@@ -135,15 +135,15 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  border: 1.5px solid #cfb2ff;
-  color: #cfb2ff;
+  border: 1.5px solid #ff5fd0;
+  color: #ff5fd0;
 }
 
 /* Secciones del menú: Volumen y Decisiones clave */
 .drawerSection {
   margin-top: 8px;
   padding-top: 12px;
-  border-top: 1px solid rgba(207, 178, 255, 0.25);
+  border-top: 1px solid rgba(255, 95, 208, 0.25);
   display: flex;
   flex-direction: column;
   gap: 8px;
@@ -156,14 +156,14 @@
   font-weight: 700;
   letter-spacing: 0.32em;
   text-transform: uppercase;
-  color: #cfb2ff;
+  color: #ff8fdc;
 }
 
 .keyItem {
   flex-direction: column;
   align-items: flex-start !important;
   gap: 3px !important;
-  font-size: 13px;
+  font-size: 15px;
 }
 
 .keyLabel {
@@ -171,10 +171,10 @@
 }
 
 .keyImage {
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 700;
   letter-spacing: 0.04em;
-  color: #cfb2ff;
+  color: #ff8fdc;
   line-height: 1.2;
 }
 
@@ -196,7 +196,7 @@
   color: #f4efff;
 }
 
-.volumeHead b { color: #cfb2ff; }
+.volumeHead b { color: #ff5fd0; }
 
 .volumeRow {
   display: flex;
@@ -238,9 +238,9 @@
   -webkit-appearance: none;
   width: 16px;
   height: 16px;
-  background: #cfb2ff;
+  background: #ff5fd0;
   border: 2px solid #14142e;
-  box-shadow: 0 0 8px rgba(207, 178, 255, 0.8);
+  box-shadow: 0 0 8px rgba(255, 95, 208, 0.8);
   transform: rotate(45deg);
   cursor: inherit;
 }
@@ -248,12 +248,19 @@
 .volumeSlider::-moz-range-thumb {
   width: 12px;
   height: 12px;
-  background: #cfb2ff;
+  background: #ff5fd0;
   border: 2px solid #14142e;
   border-radius: 0;
-  box-shadow: 0 0 8px rgba(207, 178, 255, 0.8);
+  box-shadow: 0 0 8px rgba(255, 95, 208, 0.8);
   cursor: inherit;
 }
+
+/* Menú del episodio en el color de énfasis (rosa) */
+.menuDrawer :global(.edel-menu) { border-color: rgba(255, 95, 208, 0.5); }
+.menuDrawer :global(.edel-menu):hover { border-color: #ff5fd0; background: rgba(255, 95, 208, 0.16); box-shadow: 0 0 14px rgba(255, 95, 208, 0.35); }
+.menuDrawer :global(.edel-ghost):hover { border-color: #ff5fd0; box-shadow: 0 0 12px rgba(255, 95, 208, 0.35); }
+.menuDrawer :global(.edel-hud)::before,
+.menuDrawer :global(.edel-hud)::after { border-color: #ff5fd0 !important; }
 
 /* ── Medidor de afinidad ─────────────────────────────────── */
 /* ── Icono de llamada/chat persistente — misma posición y tamaño
@@ -611,16 +618,16 @@
   border-radius: 50%;
   font-size: 13px;
   line-height: 1;
-  color: #cfb2ff;
-  border-color: rgba(207, 178, 255, 0.55);
+  color: #ff5fd0;
+  border-color: rgba(255, 95, 208, 0.55);
 }
-.keyInfoOn { background: rgba(207, 178, 255, 0.16); border-color: #cfb2ff; }
+.keyInfoOn { background: rgba(255, 95, 208, 0.16); border-color: #ff5fd0; }
 
 .keyNote {
   margin: 0;
   padding: 10px 12px;
-  background: rgba(207, 178, 255, 0.08);
-  border-left: 3px solid #cfb2ff;
+  background: rgba(255, 95, 208, 0.08);
+  border-left: 3px solid #ff5fd0;
   font-family: 'Gelasio', serif;
   font-size: 12.5px;
   line-height: 1.5;
