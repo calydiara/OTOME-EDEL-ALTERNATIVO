@@ -152,7 +152,15 @@ export const useGameStore = create((set, get) => ({
 
   // ── Navegación ──────────────────────────────────────────────
   currentScreen: 'lobby',       // ver SCREENS en App.jsx
-  setScreen: (screen) => set({ currentScreen: screen }),
+  // gameBehind: la partida sigue montada debajo mientras se miran Personajes,
+  // Galería o Créditos, para volver a la misma frase
+  gameBehind: false,
+  runKey: 0,                    // cambia al empezar otra partida (remonta la pantalla de juego)
+  newRun: () => set((s) => ({ runKey: s.runKey + 1 })),
+  setScreen: (screen) => set((s) => ({
+    currentScreen: screen,
+    gameBehind: ['characters', 'gallery', 'credits'].includes(screen) && (s.gameBehind || s.currentScreen === 'game'),
+  })),
 
   // ── Episodio seleccionado ───────────────────────────────────
   selectedEpisode: 4.5,

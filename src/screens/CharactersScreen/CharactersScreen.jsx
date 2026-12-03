@@ -20,7 +20,7 @@ export default function CharactersScreen() {
         <h2 className="alt-h2" style={{ fontSize: 42 }}>Personajes</h2>
         <RouteTabs />
       </div>
-      <p style={{ margin: '6px 0 0', fontFamily: "'Nunito', sans-serif", fontSize: 13, letterSpacing: '0.06em', color: '#a9a5cc' }}>Solo se muestran los personajes que ya han aparecido. La afinidad es la de tu última partida de «Domingo 29N».</p>
+      <p style={{ margin: '6px 0 0', fontFamily: "'Nunito', sans-serif", fontSize: 13, letterSpacing: '0.06em', color: '#a9a5cc' }}>Solo se muestran los personajes que ya han aparecido. La afinidad es la de tu última partida de «29N».</p>
       {people.length === 0 && <p style={{ marginTop: 40, fontSize: 17, color: '#c9c3e6' }}>Todavía no has conocido a nadie en esta ruta.</p>}
       <div style={{ display: 'flex', flexWrap: 'wrap', gap: 26, marginTop: 26 }}>
         {people.map((c) => {

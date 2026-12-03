@@ -65,3 +65,9 @@
 :global([data-mobile]) .title { font-size: 52px; }
 :global([data-mobile]) .star { font-size: 34px; }
 :global([data-mobile]) .sub { font-size: 23px; }
+
+/* ── Móvil en vertical ── */
+:global([data-portrait]) .card { min-width: 0; width: 320px; box-sizing: border-box; padding: 24px 18px; }
+:global([data-portrait]) .title { font-size: 25px; gap: 8px; }
+:global([data-portrait]) .star { font-size: 15px; }
+:global([data-portrait]) .sub { font-size: 15px; }

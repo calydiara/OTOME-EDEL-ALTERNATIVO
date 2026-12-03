@@ -9,7 +9,7 @@ import GameScreen from './screens/GameScreen/GameScreen'
 import EpisodeEndScreen from './screens/EpisodeEndScreen/EpisodeEndScreen'
 import GalleryScreen from './screens/GalleryScreen/GalleryScreen'
 import CreditsScreen from './screens/CreditsScreen/CreditsScreen'
-import { isMobileLandscape } from './hooks/useMobileLandscape'
+import { isMobileLandscape, isMobilePortrait } from './hooks/useMobileLandscape'
 import styles from './App.module.css'
 
 const MUSIC_SRC = '/assets/music/OTOME EDEL.mp3'
@@ -39,6 +39,8 @@ export default function App() {
   const volume = useGameStore((s) => s.volume)
   const authLoading = useGameStore((s) => s.authLoading)
   const initSession = useGameStore((s) => s.initSession)
+  const gameBehind = useGameStore((s) => s.gameBehind)
+  const runKey = useGameStore((s) => s.runKey)
   const Screen = SCREENS[currentScreen] ?? LobbyScreen
   const ref = useRef(null)
   const audioRef = useRef(null)
@@ -69,7 +71,7 @@ export default function App() {
     }
 
     const audio = audioRef.current
-    const inEpisode = currentScreen === 'game'
+    const inEpisode = currentScreen === 'game' || gameBehind
 
     if (inEpisode) {
       audio.play().catch(() => {})
@@ -77,7 +79,7 @@ export default function App() {
       audio.pause()
       audio.currentTime = 0
     }
-  }, [currentScreen, sceneId])
+  }, [currentScreen, gameBehind, sceneId])
 
   useEffect(() => {
     if (audioRef.current) audioRef.current.volume = volume
@@ -86,6 +88,19 @@ export default function App() {
   useEffect(() => {
     function applyScale() {
       if (!ref.current) return
+      delete ref.current.dataset.portrait
+      ref.current.style.height = ''
+      if (currentScreen === 'game' && isMobilePortrait()) {
+        // Móvil en vertical: la partida tiene su propio diseño (360 px de ancho)
+        const scale = window.innerWidth / 360
+        ref.current.style.width = '360px'
+        ref.current.style.height = `${window.innerHeight / scale}px`
+        ref.current.style.transform = `scale(${scale})`
+        ref.current.dataset.portrait = '1'
+        delete ref.current.dataset.mobile
+        setPortraitPhone(false)
+        return
+      }
       if (isMobileLandscape() && window.innerWidth / window.innerHeight >= GAME_W / GAME_H) {
         // Móvil en horizontal: el lienzo se ajusta al alto y se estira a lo ancho,
         // así el fondo ocupa toda la pantalla (sin franjas negras a los lados)
@@ -106,12 +121,15 @@ export default function App() {
     applyScale()
     window.addEventListener('resize', applyScale)
     return () => window.removeEventListener('resize', applyScale)
-  }, [])
+  }, [currentScreen])
 
   return (
     <>
       <div ref={ref} className={styles.viewport}>
-        {!authLoading && (currentScreen === 'game' ? <Screen /> : <div className={`${styles.menuZoom}`}><Screen /></div>)}
+        {!authLoading && (currentScreen === 'game' || gameBehind) && (
+          <div className={styles.menuZoom} style={{ zoom: 1, ...(currentScreen === 'game' ? null : { display: 'none' }) }}><GameScreen key={runKey} /></div>
+        )}
+        {!authLoading && currentScreen !== 'game' && <div className={styles.menuZoom}><Screen /></div>}
       </div>
 
       {portraitPhone && !hintDismissed && (

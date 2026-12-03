@@ -60,7 +60,7 @@ export default function ThoughtBox({ node }) {
         </div>
       </div>
       {isThought && node.text && (
-        <div ref={bubbleRef} className={styles.bubble} style={{ top: bubbleTop, background: ROUTE_TINT[protagonistId] ?? '#eef0f4' }}>
+        <div data-dlg ref={bubbleRef} className={styles.bubble} style={{ top: bubbleTop, background: ROUTE_TINT[protagonistId] ?? '#eef0f4' }}>
           <p className={styles.text}>{node.text}</p>
         </div>
       )}

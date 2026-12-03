@@ -14,6 +14,14 @@ export function isMobileLandscape() {
   return window.innerWidth > window.innerHeight && window.innerHeight <= MOBILE_MAX_HEIGHT
 }
 
+/** Teléfono en vertical: la partida usa el diseño móvil. */
+export function isMobilePortrait() {
+  return typeof window !== 'undefined' && window.innerWidth < 700 && window.innerHeight > window.innerWidth
+}
+export function useMobilePortrait() {
+  return useSyncExternalStore(subscribe, isMobilePortrait, () => false)
+}
+
 function subscribe(cb) {
   window.addEventListener('resize', cb)
   return () => window.removeEventListener('resize', cb)

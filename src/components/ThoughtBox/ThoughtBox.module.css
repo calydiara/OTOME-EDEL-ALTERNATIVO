@@ -60,6 +60,10 @@
   opacity: 0.85;
 }
 
+@media (hover: hover) {
+  .bubble:hover { background: var(--acc-soft) !important; box-shadow: 0 0 0 3px var(--acc), 0 18px 44px rgba(10, 12, 22, 0.4); }
+}
+
 .text {
   margin: 0;
   font-family: var(--font-scene);
@@ -92,3 +96,10 @@
 :global([data-mobile]) .bubble::before,
 :global([data-mobile]) .bubble::after { display: none; }
 :global([data-mobile]) .text { font-size: 26px; max-height: 330px; }
+
+/* ── Móvil en vertical ── */
+:global([data-portrait]) .avatarWrap { left: 22px; bottom: max(10px, calc(var(--dlg-h, 0px) - 14px)); z-index: 11; }
+:global([data-portrait]) .avatarRing { width: 58px; height: 58px; border-width: 3px; box-sizing: border-box; box-shadow: 0 6px 14px rgba(0, 0, 0, 0.4); }
+:global([data-portrait]) .bubble { top: auto !important; left: 10px; right: 10px; bottom: 10px; width: auto; box-sizing: border-box; transform: none; padding: 38px 18px 18px; border-radius: 24px; }
+:global([data-portrait]) .bubble::before, :global([data-portrait]) .bubble::after { display: none; }
+:global([data-portrait]) .text { font-size: 16px; max-height: 230px; }

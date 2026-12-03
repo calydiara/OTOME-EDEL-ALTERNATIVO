@@ -80,6 +80,7 @@ export function enterGame() {
   g.setSelectedEpisode(shared.ep)
   g.setScene(scene)
   set({ progress: { ...PROGRESS, run: shared.run, inGame: true } })
+  g.newRun()
   g.setScreen('game')
   send()
 }
@@ -208,6 +209,6 @@ export async function joinRoom({ name, code, create: isNew }) {
 // Al salir de la pantalla de juego se avisa a la otra
 useGameStore.subscribe((s, prev) => {
   if (s.currentScreen === prev.currentScreen || get().status === 'off' || !get().progress.run) return
-  if (s.currentScreen === 'game') setProgress({ inGame: true })
+  if (s.currentScreen === 'game' || s.gameBehind) setProgress({ inGame: true })
   else if (get().progress.inGame) setProgress({ inGame: false, ended: s.currentScreen === 'episodeEnd' })
 })

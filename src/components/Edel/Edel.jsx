@@ -124,8 +124,8 @@ export function AltInline({ mode = null, style }) {
 }
 
 /** Barra superior de las pantallas de menú: volver + secciones. */
-export function AltBar({ active, back, setScreen }) {
-  const links = [['episodeList', 'Episodios'], ['characters', 'Personajes'], ['gallery', 'Galería'], ['credits', 'Créditos']]
+export function AltBar({ active, back, setScreen, inGame = false }) {
+  const links = [['episodeList', 'Episodios'], ['characters', 'Personajes'], ['gallery', 'Galería'], ['credits', 'Créditos']].filter(([id]) => !(inGame && id === 'episodeList'))
   return (
     <nav className="alt-bar" aria-label="Menú">
       <button className="edel-ghost" style={{ marginRight: 'auto' }} onClick={() => setScreen(back.to)}>← {back.label}</button>

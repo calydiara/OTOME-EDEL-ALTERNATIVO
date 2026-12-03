@@ -137,7 +137,7 @@ export function MultiRoomScreen() {
             const on = shared.ep === ep
             return (
               <button key={ep} aria-pressed={on} disabled={!!playing} onClick={() => changeShared({ ep })}
-                style={ui({ padding: '9px 18px', fontSize: 14, border: '1.5px solid rgba(255,95,208,.5)', color: on ? '#1d1b48' : '#ff8fdc', background: on ? '#ff5fd0' : 'transparent' })}>{getEpisodeLabel(ep)} · {EPISODES[ep].title}</button>
+                style={ui({ padding: '9px 18px', fontSize: 14, border: '1.5px solid rgba(255,95,208,.5)', color: on ? '#1d1b48' : '#ff8fdc', background: on ? '#ff5fd0' : 'transparent' })}>{getEpisodeLabel(ep)}</button>
             )
           })}
         </div>

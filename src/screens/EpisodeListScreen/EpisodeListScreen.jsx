@@ -1,5 +1,5 @@
 import { useGameStore } from '../../store/gameStore'
-import { AVAILABLE_EPISODES, EPISODES, EPISODE_COVERS, getEpisodeLabel, getSynopsis } from '../../constants/episodes'
+import { EPISODES, EPISODE_COVERS, episodesOf, getEpisodeLabel, getSynopsis } from '../../constants/episodes'
 import { GALLERY_IMAGES } from '../../constants/galleryImages'
 import { ROUTE, routeOf } from '../../constants/theme'
 import { Spark } from '../../components/Edel/Edel'
@@ -23,8 +23,8 @@ export default function EpisodeListScreen() {
   const completed = useGameStore((s) => s.completedEpisodes[id]) ?? []
   const counts = useGameStore((s) => s.episodePlayCounts[id]) ?? {}
   const unlocked = useGameStore((s) => s.unlockedImages[id]) ?? []
-  const pending = AVAILABLE_EPISODES.filter((ep) => !completed.includes(ep))
-  const done = AVAILABLE_EPISODES.filter((ep) => completed.includes(ep))
+  const pending = episodesOf(id).filter((ep) => !completed.includes(ep))
+  const done = episodesOf(id).filter((ep) => completed.includes(ep))
 
   const card = (ep, i) => {
     const meta = EPISODES[ep]
@@ -39,7 +39,7 @@ export default function EpisodeListScreen() {
           <img src={EPISODE_COVERS[id]?.[ep] ?? EPISODE_COVERS.default[ep]} alt="" style={{ display: 'block', width: '100%', height: 250, objectFit: 'cover', borderRadius: 3 }} />
         </div>
         <div className="edel-panel edel-hud" style={{ flex: 1, padding: '24px 30px', boxShadow: '0 14px 34px rgba(0,0,0,.3)', display: 'flex', flexDirection: 'column' }}>
-          <div style={{ fontFamily: "'Cormorant Garamond', serif", fontWeight: 700, fontSize: 26 }}><span style={{ color: 'var(--acc-t)' }}>{getEpisodeLabel(ep)}</span> · {meta.title}</div>
+          <div style={{ fontFamily: "'Cormorant Garamond', serif", fontWeight: 700, fontSize: 26 }}><span style={{ color: 'var(--acc-t)' }}>{getEpisodeLabel(ep)}</span></div>
           <div style={{ marginTop: 4, fontFamily: "'Space Mono', monospace", fontSize: 12, letterSpacing: '0.08em', color: '#c9c3e6' }}>Publicado el {meta.published}</div>
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, marginTop: 10 }}>
             <span className="mode-tag" style={{ border: '1.5px dashed #fff', color: '#fff' }}>{meta.tag}</span>
@@ -49,9 +49,9 @@ export default function EpisodeListScreen() {
           <p style={{ margin: '14px 0 16px', fontSize: 17, lineHeight: 1.5, color: '#c9c3e6', textWrap: 'pretty' }}>{getSynopsis(ep, id)}</p>
           <div style={{ display: 'flex', alignItems: 'center', gap: 14, marginTop: 'auto' }}>
             {meta.tag === 'Cuarta pared' && <Swap id={id} />}
-            <span style={ui({ display: 'flex', alignItems: 'center', gap: 8, fontSize: 14, color: '#cfb2ff' })}><Spark size={15} color="#cfb2ff" glow={false} /> Imágenes {got}/{images.length}</span>
+            {images.length > 0 && <span style={ui({ display: 'flex', alignItems: 'center', gap: 8, fontSize: 14, color: '#cfb2ff' })}><Spark size={15} color="#cfb2ff" glow={false} /> Imágenes {got}/{images.length}</span>}
             <button className={`${isDone ? 'edel-ghost' : 'edel-btn'} edel-hud`} style={{ marginLeft: 'auto', padding: isDone ? '13px 28px' : '14px 36px', fontSize: 17 }} onClick={() => play(ep)}>
-              {isDone ? 'Volver a jugar' : 'Jugar especial'}
+              {isDone ? 'Volver a jugar' : 'Jugar episodio'}
             </button>
           </div>
           {isDone && <div style={{ marginTop: 8, textAlign: 'right', fontSize: 14, color: '#c9c3e6' }}>Jugado <b style={{ color: '#cfb2ff' }}>{n} {n === 1 ? 'vez' : 'veces'}</b></div>}
@@ -69,7 +69,7 @@ export default function EpisodeListScreen() {
       {pending.length > 0 ? (
         <>
           <div style={{ display: 'flex', alignItems: 'center', gap: 14, marginTop: 10 }}>
-            <span className="alt-pill dashed">Especiales · Al otro lado de la cuarta pared</span>
+            <span className="alt-pill dashed">Al otro lado de la cuarta pared</span>
             <span style={{ fontStyle: 'italic', fontSize: 14, color: '#c9c3e6' }}>Aquí las jugadoras relevan a las protagonistas</span>
           </div>
           {pending.map(card)}

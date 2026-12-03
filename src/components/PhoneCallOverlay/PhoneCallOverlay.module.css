@@ -11,7 +11,7 @@
   overflow: hidden;
 }
 
-.iconCol { position: absolute; top: 66px; left: 22px; display: flex; flex-direction: column; gap: 14px; }
+.iconCol { position: absolute; top: 22px; left: 22px; display: flex; flex-direction: column; gap: 14px; }
 .iconOn, .iconOff { display: block; width: 60px; height: 60px; filter: drop-shadow(0 6px 16px rgba(0, 0, 0, 0.45)); }
 .iconOn { animation: blink 1.4s ease-in-out infinite; }
 .iconOff { opacity: 0.4; filter: grayscale(1); }
@@ -92,3 +92,14 @@
 :global([data-mobile]) .remoteLabel { font-size: 14px; }
 :global([data-mobile]) .text { font-size: 29px; }
 :global([data-mobile]) .iconInline { width: 31px; height: 31px; }
+
+:global([data-mobile]) .iconCol { top: 92px; }
+
+/* ── Móvil en vertical ── */
+:global([data-portrait]) .iconCol { top: 48px; left: 12px; gap: 8px; }
+:global([data-portrait]) .iconOn, :global([data-portrait]) .iconOff { width: 40px; height: 40px; }
+:global([data-portrait]) .protagSprite { right: 50%; transform: translateX(50%); bottom: 90px; height: 440px; }
+:global([data-portrait]) .card { left: 10px; right: 10px; top: auto; bottom: 10px; transform: none; width: auto; box-sizing: border-box; max-height: 320px; padding: 18px; border-radius: 18px; }
+:global([data-portrait]) .text { font-size: 16px; }
+:global([data-portrait]) .speaker { font-size: 12px; }
+:global([data-portrait]) .remoteLabel { font-size: 9px; }

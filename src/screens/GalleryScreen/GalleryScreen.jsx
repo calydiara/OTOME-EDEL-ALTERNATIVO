@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { useGameStore } from '../../store/gameStore'
-import { AVAILABLE_EPISODES, EPISODES, getEpisodeLabel } from '../../constants/episodes'
+import { episodesOf, getEpisodeLabel } from '../../constants/episodes'
 import { GALLERY_IMAGES } from '../../constants/galleryImages'
 import { routeOf } from '../../constants/theme'
 import { LockIcon, Spark } from '../../components/Edel/Edel'
@@ -24,14 +24,14 @@ export default function GalleryScreen() {
           <h2 className="alt-h2" style={{ fontSize: 42, textShadow: '0 0 22px rgba(var(--acc-rgb),.45)' }}>Mis imágenes <span style={{ fontFamily: "'Caveat', cursive", fontSize: 30, color: 'var(--acc-t)', textShadow: 'none' }}>· Ruta de {routeOf(id).player}</span></h2>
           <RouteTabs />
         </div>
-        {AVAILABLE_EPISODES.map((ep) => {
+        {episodesOf(id).filter((ep) => GALLERY_IMAGES.some((g) => g.episode === ep && g.routes.includes(id))).map((ep) => {
           const items = GALLERY_IMAGES.filter((g) => g.episode === ep && g.routes.includes(id))
           const got = items.filter((g) => unlocked.includes(g.id)).length
           const n = counts[ep] ?? 0
           return (
             <section key={ep} style={{ marginTop: 28 }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
-                <span className="alt-pill" style={{ fontSize: 24, padding: '10px 22px' }}>{getEpisodeLabel(ep)} · {EPISODES[ep].title}</span>
+                <span className="alt-pill" style={{ fontSize: 24, padding: '10px 22px' }}>{getEpisodeLabel(ep)}</span>
                 <span style={ui({ padding: '8px 14px', border: `1.5px solid ${got ? '#cfb2ff' : 'rgba(var(--acc-rgb),.45)'}`, color: got ? '#cfb2ff' : '#8f8bb8', fontSize: 14 })}>{got} / {items.length}</span>
               </div>
               <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', marginTop: 26 }}>
@@ -54,7 +54,7 @@ export default function GalleryScreen() {
                     )
                   })}
                 </div>
-                <button className={n ? 'edel-btn' : 'edel-ghost'} style={{ marginTop: 24, padding: '14px 36px', fontSize: 16 }} onClick={() => play(ep)}>{n ? 'Volver a jugar el episodio' : 'Jugar especial'}</button>
+                <button className={n ? 'edel-btn' : 'edel-ghost'} style={{ marginTop: 24, padding: '14px 36px', fontSize: 16 }} onClick={() => play(ep)}>{n ? 'Volver a jugar el episodio' : 'Jugar episodio'}</button>
                 <div style={{ marginTop: 10, fontSize: 15, color: '#c9c3e6' }}>Episodio jugado <b style={{ color: '#cfb2ff' }}>{n} {n === 1 ? 'vez' : 'veces'}</b></div>
               </div>
             </section>

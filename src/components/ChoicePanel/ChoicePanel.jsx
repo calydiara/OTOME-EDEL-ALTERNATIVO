@@ -1,4 +1,4 @@
-import { useMemo } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { useGameStore } from '../../store/gameStore'
 import { routeOf } from '../../constants/theme'
 import { canAskVote } from '../../utils/routeResolvers'
@@ -18,9 +18,20 @@ function visible(c, flags) {
   return true
 }
 
-export default function ChoicePanel({ choices: allChoices = [], text = null, heading = null, shuffle = false, nodeId = null, onChoice }) {
+export default function ChoicePanel({ choices: allChoices = [], text = null, heading = null, shuffle = false, nodeId = null, timer = 0, timeout = 0, paused = false, onChoice }) {
   const protagonistId = useGameStore((s) => s.protagonistId)
   const runFlags = useGameStore((s) => s.runFlags)
+  // Decisión con tiempo: al agotarse cuenta como la opción `timeout` (un fallo)
+  const [left, setLeft] = useState(timer)
+  const expire = useRef(null)
+  expire.current = () => onChoice(allChoices[timeout])
+  useEffect(() => { setLeft(timer) }, [nodeId, timer])
+  useEffect(() => {
+    if (!timer || paused) return undefined
+    const t = setInterval(() => setLeft((s) => Math.max(0, s - 1)), 1000)
+    return () => clearInterval(t)
+  }, [nodeId, timer, paused])
+  useEffect(() => { if (timer && left === 0) expire.current() }, [left, timer])
   // Orden barajado (estable mientras se ve la misma decisión): la posición no delata el partido
   const order = useMemo(() => {
     const idx = allChoices.map((_, i) => i)
@@ -39,7 +50,7 @@ export default function ChoicePanel({ choices: allChoices = [], text = null, hea
 
   return (
     <div className={`${styles.panel} ${choices.length > 5 ? styles.compact : ''}`}>
-      <p className={styles.decideLabel} style={{ color: route.onDark }}>{heading ?? '¿QUÉ DECIDES?'}</p>
+      <p className={styles.decideLabel} style={{ color: route.onDark }}>{heading ?? '¿QUÉ DECIDES?'}{timer > 0 && <b role="timer" style={{ marginLeft: 14, letterSpacing: '0.06em', fontSize: 18, color: left <= 10 ? '#ff8fa3' : '#fff' }}>{Math.floor(left / 60)}:{String(left % 60).padStart(2, '0')}</b>}</p>
       {text && <p className={styles.question}>{text}</p>}
       {choices.map((choice, i) => (
         <button

@@ -1,0 +1,75 @@
+.icon { width: 16px; height: 16px; flex-shrink: 0; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.full { position: absolute; inset: 0; }
+
+/* ── Escritorio (1280 × 800) ─────────────────────────────── */
+.desk { position: absolute; inset: 0; overflow: hidden; font-family: 'Gelasio', Georgia, serif; background: radial-gradient(60% 50% at 50% 55%, #23234f 0%, #1a1a3d 60%, #131330 100%); }
+.logo { position: absolute; left: 154px; top: 46px; }
+.player { position: absolute !important; right: 154px; top: 20px; width: 480px; padding: 14px 16px 12px; background: rgba(30, 30, 72, 0.82); white-space: nowrap; box-sizing: border-box; }
+.playerRow { display: flex; align-items: center; gap: 12px; }
+.playerRow img { width: 40px; height: 40px; box-sizing: border-box; object-fit: cover; border: 2px solid var(--acc); }
+.playerRow b, .playerRow small { display: block; }
+.playerName { flex: 1; min-width: 0; font-family: 'Nunito', sans-serif; }
+.playerName b { font-weight: 800; font-size: 16px; color: #f4efff; }
+.playerName small { font-weight: 700; font-size: 11px; letter-spacing: 0.08em; color: var(--acc-t); }
+.playerEp { text-align: right; }
+.playerEp b { font-family: 'Cormorant Garamond', serif; font-weight: 700; font-size: 18px; color: #f4efff; }
+.playerEp small { font-family: 'Nunito', sans-serif; font-weight: 700; font-size: 11px; letter-spacing: 0.08em; color: #c9c3e6; }
+.chips { display: flex; align-items: center; gap: 8px; margin-top: 10px; }
+.chips > span, .chips > button { display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px; font-family: 'Nunito', sans-serif; font-weight: 800; font-size: 12px; color: #f4efff; }
+.chips > span { border: 1.5px solid rgba(var(--acc-rgb), 0.5); }
+.chips i { font-style: normal; }
+.chips > button { margin-left: auto; }
+.chips .icon { width: 14px; height: 14px; }
+
+.side { position: absolute; left: 177px; top: 182px; display: flex; flex-direction: column; gap: 10px; }
+.side button { width: 52px; height: 52px; display: flex; align-items: center; justify-content: center; padding: 0; border: 1.5px solid rgba(var(--acc-rgb), 0.5); background: rgba(30, 30, 72, 0.82); color: var(--acc-t); transition: border-color 0.2s, box-shadow 0.2s; }
+.side button:hover { border-color: var(--acc); box-shadow: 0 0 14px rgba(var(--acc-rgb), 0.35); }
+.side button[aria-expanded='true'] { border-color: var(--acc); background: var(--acc); color: var(--acc-ink); }
+.side .icon { width: 24px; height: 24px; stroke-width: 1.8; }
+
+.tabs { position: absolute; left: 243px; top: 142px; display: flex; gap: 6px; }
+.tabs button { display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 16px; border: 1.5px solid rgba(var(--acc-rgb), 0.45); border-bottom: none; background: rgba(30, 30, 72, 0.78); font-family: 'Nunito', sans-serif; font-weight: 800; font-size: 14px; color: #e9e4ff; transition: background 0.2s, border-color 0.2s; }
+.tabs button:hover { border-color: var(--acc); background: rgba(52, 51, 109, 0.9); }
+.tabs .tabOn, .tabs .tabOn:hover { background: var(--acc); border-color: var(--acc); color: var(--acc-ink); }
+.tabOn .icon { fill: currentColor; }
+
+.stage { position: absolute; left: 243px; top: 182px; width: 860px; height: 539px; box-sizing: border-box; overflow: hidden; border: 2px solid var(--acc); background: #14142e; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55), 0 0 24px rgba(var(--acc-rgb), 0.18); }
+.scaled { position: absolute; left: 0; top: 0; width: 1280px; height: 800px; transform: scale(0.66875); transform-origin: 0 0; }
+
+.foot { position: absolute; left: 0; right: 0; bottom: 0; height: 44px; box-sizing: border-box; display: flex; align-items: center; gap: 22px; padding: 0 154px; background: linear-gradient(180deg, #5c1049, #470b38); border-top: 1.5px solid rgba(255, 95, 208, 0.45); box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.3); }
+.foot nav { margin-left: auto; display: flex; align-items: center; gap: 6px; color: rgba(255, 214, 243, 0.4); }
+.foot button { padding: 6px 10px; border: none; background: transparent; font-family: 'Nunito', sans-serif; font-weight: 800; font-size: 13px; letter-spacing: 0.04em; color: #ffd6f3; }
+.foot button:hover { color: #fff; text-decoration: underline; text-underline-offset: 4px; }
+.foot a { margin-left: 8px; width: 30px; height: 30px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; border: 1.5px solid rgba(255, 214, 243, 0.5); color: #ffd6f3; }
+.foot a:hover { border-color: #fff; color: #fff; }
+
+/* ── Paneles «Saltar a…» y «Ajustes» ─────────────────────── */
+.panel { position: absolute !important; z-index: 30; left: 14px; top: 14px; width: 340px; max-height: calc(100% - 28px); box-sizing: border-box; display: flex; flex-direction: column; padding: 16px 18px 14px; background: rgba(24, 24, 58, 0.97); box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55); }
+.panelHead { display: flex; align-items: center; justify-content: space-between; margin-bottom: 4px; font-family: 'Cormorant Garamond', serif; font-weight: 700; font-size: 24px; color: #f4efff; }
+.close { width: 30px; height: 30px; padding: 0; font-size: 16px; }
+.panelKicker { margin-bottom: 12px; font-family: 'Nunito', sans-serif; font-weight: 700; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--acc-t); }
+.panelBody { min-height: 0; overflow-y: auto; scrollbar-width: thin; scrollbar-color: rgba(var(--acc-rgb), 0.5) transparent; display: flex; flex-direction: column; gap: 6px; }
+.part { flex-shrink: 0; display: flex; align-items: center; gap: 12px; padding: 9px 10px; text-align: left; background: transparent; border: 1.5px solid rgba(var(--acc-rgb), 0.35); font-family: 'Gelasio', serif; font-size: 14px; color: #f4efff; }
+.part:not(:disabled):hover { border-color: var(--acc); }
+.part:disabled { border-color: rgba(255, 255, 255, 0.12); opacity: 0.5; }
+.partHere { border-color: var(--acc) !important; background: rgba(var(--acc-rgb), 0.14); opacity: 1 !important; }
+.partNum { flex-shrink: 0; width: 26px; height: 26px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; border: 1.5px solid rgba(var(--acc-rgb), 0.5); font: 800 12px 'Nunito', sans-serif; color: var(--acc-t); }
+.partHere .partNum { background: var(--acc); color: var(--acc-ink); }
+.partTitle { flex: 1; min-width: 0; }
+.partStatus { font: 800 10px 'Nunito', sans-serif; letter-spacing: 0.08em; color: var(--acc-t); }
+
+/* ── Móvil en vertical (360 de ancho) ────────────────────── */
+.phone { position: absolute; inset: 0; background: #14142e; }
+.phoneTop { position: absolute; z-index: 3; left: 0; right: 0; top: 0; height: 52px; box-sizing: border-box; display: flex; align-items: center; justify-content: space-between; padding: 0 12px 0 16px; background: rgba(20, 20, 46, 0.96); border-bottom: 1.5px solid rgba(var(--acc-rgb), 0.5); }
+.phoneLogo { font-family: 'Cormorant Garamond', serif; font-weight: 700; font-size: 20px; letter-spacing: 0.12em; }
+.phonePlayer { display: flex; align-items: center; gap: 8px; padding: 4px 8px 4px 4px; background: transparent; border: 1.5px solid rgba(var(--acc-rgb), 0.5); color: #f4efff; font: 800 13px 'Nunito', sans-serif; }
+.phonePlayer img { width: 26px; height: 26px; box-sizing: border-box; object-fit: cover; border: 1.5px solid var(--acc); }
+.phoneStage { position: absolute; left: 0; right: 0; top: 52px; bottom: 66px; overflow: hidden; }
+.phoneChip { position: absolute; z-index: 12; left: 12px; top: 12px; max-width: 250px; padding: 4px 10px; background: rgba(20, 20, 46, 0.8); border: 1.5px solid rgba(var(--acc-rgb), 0.6); font: 800 11px 'Nunito', sans-serif; letter-spacing: 0.04em; color: #f4efff; pointer-events: none; }
+.phoneMenu { position: absolute; z-index: 31; right: 10px; top: 8px; width: 220px; box-sizing: border-box; padding: 8px; display: flex; flex-direction: column; gap: 6px; background: rgba(24, 24, 58, 0.97); box-shadow: 0 16px 40px rgba(0, 0, 0, 0.55); }
+.phoneMenu button { padding: 10px; font-size: 13px; text-align: left; }
+.phoneStage .panel { left: 0; right: 0; top: auto; bottom: 0; width: auto; max-height: 80%; padding: 16px 14px 10px; border-width: 1.5px 0 0; }
+.phoneNav { position: absolute; z-index: 3; left: 0; right: 0; bottom: 0; height: 66px; box-sizing: border-box; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); background: linear-gradient(180deg, #5c1049, #470b38); border-top: 1.5px solid rgba(255, 95, 208, 0.45); }
+.phoneNav > * { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; padding: 0; border: none; background: transparent; color: #e9e4ff; font: 800 11px 'Nunito', sans-serif; letter-spacing: 0.02em; text-decoration: none; }
+.phoneNav > [aria-expanded='true'] { color: var(--acc-t); }
+.phoneNav .icon { width: 24px; height: 24px; stroke-width: 1.8; }

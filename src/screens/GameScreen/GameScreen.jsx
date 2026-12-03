@@ -1,17 +1,17 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { useGameStore } from '../../store/gameStore'
 import { useScene } from '../../hooks/useScene'
 import Background from '../../components/Background/Background'
 import CharacterSprite from '../../components/CharacterSprite/CharacterSprite'
 import DialogueBox from '../../components/DialogueBox/DialogueBox'
 import ThoughtBox from '../../components/ThoughtBox/ThoughtBox'
-import { useMobileLandscape } from '../../hooks/useMobileLandscape'
+import { useMobileLandscape, useMobilePortrait } from '../../hooks/useMobileLandscape'
 import ChoicePanel from '../../components/ChoicePanel/ChoicePanel'
 import AffinityMeter from '../../components/AffinityMeter/AffinityMeter'
 import SpecialNotice from '../../components/SpecialNotice/SpecialNotice'
 import PhoneCallOverlay, { PhoneIcon } from '../../components/PhoneCallOverlay/PhoneCallOverlay'
 import ChatMessageOverlay, { ChatIcon } from '../../components/ChatMessageOverlay/ChatMessageOverlay'
-import { getGalleryImage } from '../../constants/galleryImages'
+import { GALLERY_IMAGES, getGalleryImage } from '../../constants/galleryImages'
 import { EPISODES, getEpisodeLabel, getFirstScene } from '../../constants/episodes'
 import CartelCard from '../../components/CartelCard/CartelCard'
 import LoveMeter from '../../components/LoveMeter/LoveMeter'
@@ -24,6 +24,9 @@ import { routeOf } from '../../constants/theme'
 import { PartnerBadge, WaitPanel } from '../../multi/Multi'
 import { pointOf } from '../../multi/sync'
 import { leaveRoom, setProgress, useRoom } from '../../multi/room'
+import GameShell, { BookList } from '../../components/GameShell/GameShell'
+import { loadParts } from '../../utils/parts'
+import { shownAffinity } from '../../utils/routeResolvers'
 import styles from './GameScreen.module.css'
 
 
@@ -34,6 +37,9 @@ export default function GameScreen() {
   // Orientación del recuerdo que se muestra (vertical u horizontal), para elegir el diseño de la tarjeta
   const [revealPortrait, setRevealPortrait] = useState(false)
   const mobile = useMobileLandscape()
+  const portraitPhone = useMobilePortrait()
+  const layout = mobile ? 'landscape' : portraitPhone ? 'portrait' : 'desktop'
+  const currentScreen = useGameStore((s) => s.currentScreen)
   useEffect(() => {
     const meta = imageReveal && imageReveal !== 'cg_bloqueado' ? getGalleryImage(imageReveal) : null
     if (!meta) { setRevealPortrait(false); return undefined }
@@ -95,7 +101,8 @@ export default function GameScreen() {
 
   const keepSpecialAffinity = useGameStore((s) => s.keepSpecialAffinity)
   const [confirmMenu, setConfirmMenu] = useState(null)   // 'protagonistSelect' | 'episodeList'
-  const [menuOpen,    setMenuOpen]    = useState(false)
+  const [menuOpen,    setMenuOpen]    = useState(false)   // ☰ (móvil en horizontal)
+  const [panel,       setPanel]       = useState(null)    // 'book' | 'settings'
   const lastVolume = useRef(0.5)   // volumen previo al silenciar
   const [showKeyNote, setShowKeyNote] = useState(false)   // aviso «!» sobre repetir el episodio
 
@@ -114,26 +121,66 @@ export default function GameScreen() {
   const unlockedImages  = useGameStore((s) => s.unlockedImages)
   const keyDecisions    = multi ? [] : getKeyDecisionsForScene(protagonistId, sceneId)
   const myImages        = unlockedImages[protagonistId] ?? []
+  const completed       = useGameStore((s) => s.completedEpisodes[protagonistId]) ?? []
+  const affinities      = useGameStore((s) => s.affinities[protagonistId]) ?? {}
+  const runFlags        = useGameStore((s) => s.runFlags)
+
+  // Partes del episodio («Saltar a…»). Al llegar a una se guarda cómo iba la
+  // partida (flags y lovómetro), para que volver a ella no descuadre nada.
+  const [parts, setParts] = useState([])
+  const [here, setHere] = useState(-1)
+  const reached = useRef(new Map())
+  const stageRef = useRef(null)
+  useEffect(() => {
+    let off = false
+    loadParts(selectedEpisode, protagonistId).then((l) => { if (!off) setParts(l) })
+    return () => { off = true }
+  }, [selectedEpisode, protagonistId])
+  useEffect(() => {
+    if (loading || !currentNode) return
+    const i = parts.findIndex((p) => p.scene === sceneId && p.node === currentNode.id)
+    if (i < 0) return
+    setHere(i)
+    reached.current.set(i, { ...useGameStore.getState().runFlags })
+  }, [parts, sceneId, currentNode, loading])
+
+  // Móvil en vertical: la foto se coloca según lo alto que sea el cuadro de texto
+  useLayoutEffect(() => {
+    const stage = stageRef.current
+    if (layout !== 'portrait' || !stage) return undefined
+    const el = stage.querySelector('[data-dlg]')
+    const fit = () => stage.style.setProperty('--dlg-h', `${el?.offsetHeight ?? 0}px`)
+    fit()
+    if (!el) return undefined
+    const ro = new ResizeObserver(fit)
+    ro.observe(el)
+    return () => ro.disconnect()
+  }, [layout, currentNode, noticeOk, loading])
+
   const isChoice = !loading && !error && currentNode?.type === 'choice'
   const isPhone  = !loading && !error && currentNode?.type === 'phone'
   const isChat   = !loading && !error && currentNode?.type === 'chat'
 
   useEffect(() => {
     function onKey(e) {
+      if (useGameStore.getState().currentScreen !== 'game') return
       if (e.key === 'Escape') {
         setMenuOpen(false)
+        setPanel(null)
         return
       }
       if (e.key === ' ' || e.key === 'ArrowRight' || e.key === 'Enter') {
         if (!noticeOk) return
+        // Enter o espacio sobre un botón enfocado: lo pulsa, no avanza
+        if (e.target instanceof Element && e.target.closest('button, a, input')) return
         e.preventDefault()
-        if (!currentNode || isChoice || confirmMenu || menuOpen || currentNode.type === 'summary') return
+        if (!currentNode || isChoice || wait || imageReveal || confirmMenu || menuOpen || panel || currentNode.type === 'summary') return
         advanceTo(currentNode.next ?? null)
       }
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
-  }, [currentNode, isChoice, advanceTo, noticeOk, confirmMenu, menuOpen])
+  }, [currentNode, isChoice, advanceTo, noticeOk, confirmMenu, menuOpen, panel, wait, imageReveal])
 
   if (!noticeOk) {
     return isNpcRoute
@@ -144,7 +191,8 @@ export default function GameScreen() {
   if (error)   return <div className={styles.error}>Error al cargar la escena.</div>
 
   function handleNext() {
-    if (!currentNode || isChoice || confirmMenu || menuOpen) return
+    if (panel) { setPanel(null); return }
+    if (!currentNode || isChoice || wait || confirmMenu || menuOpen) return
     advanceTo(currentNode.next ?? null)
   }
 
@@ -158,11 +206,16 @@ export default function GameScreen() {
 
   function handleNavClick(dest) {
     setMenuOpen(false)
+    setPanel(null)
+    // Estas pantallas se abren encima: la partida sigue donde estaba
+    if (['characters', 'gallery', 'credits'].includes(dest)) { setScreen(dest); return }
     setConfirmMenu(dest)
   }
 
-  function handleJump(decision) {
+  function handleJump(decision, snapshot = null) {
     setMenuOpen(false)
+    setPanel(null)
+    if (snapshot) useGameStore.setState({ runFlags: { ...snapshot }, lovePulse: null })
     clearImageReveal()
     freezeAffinity()   // en una repetición, saltar no toca la afinidad
     if (decision.scene === sceneId) {
@@ -174,6 +227,17 @@ export default function GameScreen() {
   }
 
   function handleConfirmNav() {
+    if (confirmMenu === 'switch') {
+      const other = protagonistId === 'ayla' ? 'soledad' : 'ayla'
+      const first = getFirstScene(selectedEpisode, other)
+      endReplay()
+      clearImageReveal()
+      const s = useGameStore.getState()
+      s.selectProtagonist(other)
+      setConfirmMenu(null)
+      if (first) { s.setScene(first); s.newRun() } else setScreen('episodeList')
+      return
+    }
     endReplay()
     if (multi && confirmMenu === 'lobby') leaveRoom()
     if (userId) saveProgress()
@@ -181,8 +245,117 @@ export default function GameScreen() {
     setConfirmMenu(null)
   }
 
-  return (
-    <div className={`${styles.screen} ${glitching ? styles.glitch : ''}`} onClick={handleNext}>
+  const bookParts = parts.map((p, i) => {
+    const seen = reached.current.has(i)
+    const isHere = i === here
+    // Las partes sin jugar se abren al haber terminado el episodio (salvo si lleva
+    // lovómetro, que depende de todo lo decidido antes)
+    const open = !multi && (isHere || seen || (completed.includes(selectedEpisode) && !hasLovometer))
+    return { ...p, index: i, here: isHere, locked: !open, status: isHere ? 'AQUÍ ESTÁS' : seen ? 'JUGADA' : open ? 'DISPONIBLE' : 'BLOQUEADA' }
+  })
+  const keyBox = keyDecisions.length > 0 && (
+                <div className={styles.drawerSection}>
+                  <div className={styles.keyHead}>
+                    <p className={styles.drawerSectionTitle}>Decisiones clave</p>
+                    <button
+                      className={`edel-ghost ${styles.keyInfoBtn} ${showKeyNote ? styles.keyInfoOn : ''}`}
+                      onClick={() => setShowKeyNote((v) => !v)}
+                      aria-label="Aviso sobre repetir el episodio"
+                      aria-expanded={showKeyNote}
+                      title="Si repites el episodio"
+                    >
+                      !
+                    </button>
+                  </div>
+                  {showKeyNote && (
+                    <p className={styles.keyNote}>
+                      Si repites el episodio y saltas con estos atajos, no vuelves a tomar las decisiones
+                      anteriores. Para conseguir la imagen tendrás que elegir la opción correcta en
+                      <b> todas</b> las decisiones clave, también en las que te saltes.
+                    </p>
+                  )}
+                  {keyDecisions.map((d, i) => {
+                    const img = getGalleryImage(d.image)
+                    const done = myImages.includes(d.image)
+                    return (
+                      <button
+                        key={`${d.scene}:${d.node}`}
+                        className={`edel-menu edel-hud ${styles.drawerItem} ${styles.keyItem}`}
+                        onClick={() => handleJump(d)}
+                      >
+                        <span className={styles.keyLabel}>{i + 1}. {d.label}</span>
+                        {img && (
+                          <span className={styles.keyImage}>
+                            {done ? '✓ ' : ''}Imagen: {img.title}
+                          </span>
+                        )}
+                      </button>
+                    )
+                  })}
+                </div>
+              )
+
+  const bookList = (
+    <BookList parts={bookParts} onJump={(p) => handleJump(p, reached.current.get(p.index))}>{keyBox}</BookList>
+  )
+  const volumeBox = (
+              <div className={styles.drawerSection}>
+                <p className={styles.drawerSectionTitle}>Volumen</p>
+                <div className={`edel-panel edel-hud ${styles.volume}`}>
+                  <div className={styles.volumeHead}>
+                    <span>Música</span>
+                    <b>{Math.round(volume * 100)}%</b>
+                  </div>
+                  <div className={styles.volumeRow}>
+                    <button
+                      className={`edel-ghost ${styles.volumeMute}`}
+                      title={volume > 0 ? 'Silenciar' : 'Activar sonido'}
+                      aria-label={volume > 0 ? 'Silenciar' : 'Activar sonido'}
+                      onClick={() => {
+                        if (volume > 0) { lastVolume.current = volume; setVolume(0) }
+                        else setVolume(lastVolume.current || 0.5)
+                      }}
+                    >
+                      <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M4 9v6h4l5 4V5L8 9z" />
+                        {volume > 0
+                          ? <path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" />
+                          : <path d="M17 9l5 6M22 9l-5 6" />}
+                      </svg>
+                    </button>
+                    <input
+                      type="range"
+                      min="0"
+                      max="1"
+                      step="0.01"
+                      value={volume}
+                      onChange={(e) => setVolume(parseFloat(e.target.value))}
+                      className={styles.volumeSlider}
+                      aria-label="Volumen de la música"
+                    />
+                  </div>
+                </div>
+              </div>
+  )
+  const settings = (
+    <>
+      {volumeBox}
+      {multi
+        ? <button className={`edel-menu ${styles.drawerItem}`} onClick={() => handleNavClick('multiRoom')}>Sala de espera</button>
+        : <button className={`edel-menu ${styles.drawerItem}`} onClick={() => handleNavClick('protagonistSelect')}>Elegir protagonista</button>}
+      <button className={`edel-menu ${styles.drawerItem}`} onClick={() => handleNavClick('lobby')}>Menú principal</button>
+    </>
+  )
+
+  // Lazos con quien está en pantalla e imágenes de este episodio
+  const lazos = !activeCharacterId || isNpcRoute ? null
+    : hasLovometer ? shownAffinity(runFlags[`af_${activeCharacterId}`])
+      : noAffinity ? null : affinities[activeCharacterId] ?? 0
+  const epImages = GALLERY_IMAGES.filter((g) => g.episode === selectedEpisode && g.routes.includes(protagonistId))
+  const images = epImages.length ? `${epImages.filter((g) => myImages.includes(g.id)).length}/${epImages.length}` : null
+
+  const stage = (
+    <div ref={stageRef} className={`${styles.screen} ${glitching ? styles.glitch : ''}`} onClick={handleNext}>
       {glitching && <div className={styles.glitchBar} />}
       {/* Fondo */}
       <Background />
@@ -196,7 +369,7 @@ export default function GameScreen() {
       <div className={styles.ui}>
 
         {/* ── Hamburger (top-left) ──────────────────────────── */}
-        <button
+        {layout === 'landscape' && <button
           className={styles.hamburgerBtn}
           title="Menú"
           aria-label="Menú"
@@ -205,10 +378,10 @@ export default function GameScreen() {
           <span className={styles.bar} />
           <span className={styles.bar} />
           <span className={styles.bar} />
-        </button>
+        </button>}
 
         {/* ── Título centrado (top-center) ──────────────────── */}
-        <p className={styles.gameTitle}>EDEL</p>
+        {layout === 'landscape' && <p className={styles.gameTitle}>EDEL</p>}
 
         {/* ── Icono de llamada/chat persistente (líneas propias intermedias) ─ */}
         {phoneCallActive && !isPhone && (
@@ -269,85 +442,8 @@ export default function GameScreen() {
                 Portada
               </button>
 
-              <div className={styles.drawerSection}>
-                <p className={styles.drawerSectionTitle}>Volumen</p>
-                <div className={`edel-panel edel-hud ${styles.volume}`}>
-                  <div className={styles.volumeHead}>
-                    <span>Música</span>
-                    <b>{Math.round(volume * 100)}%</b>
-                  </div>
-                  <div className={styles.volumeRow}>
-                    <button
-                      className={`edel-ghost ${styles.volumeMute}`}
-                      title={volume > 0 ? 'Silenciar' : 'Activar sonido'}
-                      aria-label={volume > 0 ? 'Silenciar' : 'Activar sonido'}
-                      onClick={() => {
-                        if (volume > 0) { lastVolume.current = volume; setVolume(0) }
-                        else setVolume(lastVolume.current || 0.5)
-                      }}
-                    >
-                      <svg viewBox="0 0 24 24" aria-hidden="true">
-                        <path d="M4 9v6h4l5 4V5L8 9z" />
-                        {volume > 0
-                          ? <path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" />
-                          : <path d="M17 9l5 6M22 9l-5 6" />}
-                      </svg>
-                    </button>
-                    <input
-                      type="range"
-                      min="0"
-                      max="1"
-                      step="0.01"
-                      value={volume}
-                      onChange={(e) => setVolume(parseFloat(e.target.value))}
-                      className={styles.volumeSlider}
-                      aria-label="Volumen de la música"
-                    />
-                  </div>
-                </div>
-              </div>
-
-              {keyDecisions.length > 0 && (
-                <div className={styles.drawerSection}>
-                  <div className={styles.keyHead}>
-                    <p className={styles.drawerSectionTitle}>Decisiones clave</p>
-                    <button
-                      className={`edel-ghost ${styles.keyInfoBtn} ${showKeyNote ? styles.keyInfoOn : ''}`}
-                      onClick={() => setShowKeyNote((v) => !v)}
-                      aria-label="Aviso sobre repetir el episodio"
-                      aria-expanded={showKeyNote}
-                      title="Si repites el episodio"
-                    >
-                      !
-                    </button>
-                  </div>
-                  {showKeyNote && (
-                    <p className={styles.keyNote}>
-                      Si repites el episodio y saltas con estos atajos, no vuelves a tomar las decisiones
-                      anteriores. Para conseguir la imagen tendrás que elegir la opción correcta en
-                      <b> todas</b> las decisiones clave, también en las que te saltes.
-                    </p>
-                  )}
-                  {keyDecisions.map((d, i) => {
-                    const img = getGalleryImage(d.image)
-                    const done = myImages.includes(d.image)
-                    return (
-                      <button
-                        key={`${d.scene}:${d.node}`}
-                        className={`edel-menu edel-hud ${styles.drawerItem} ${styles.keyItem}`}
-                        onClick={() => handleJump(d)}
-                      >
-                        <span className={styles.keyLabel}>{i + 1}. {d.label}</span>
-                        {img && (
-                          <span className={styles.keyImage}>
-                            {done ? '✓ ' : ''}Imagen: {img.title}
-                          </span>
-                        )}
-                      </button>
-                    )
-                  })}
-                </div>
-              )}
+              {volumeBox}
+              {bookList}
             </nav>
           </div>
         )}
@@ -379,6 +475,10 @@ export default function GameScreen() {
         {isChoice && !wait && (
           <div onClick={(e) => e.stopPropagation()}>
             <ChoicePanel
+              key={currentNode.id}
+              timer={currentNode.timer ?? 0}
+              timeout={currentNode.timeout ?? 0}
+              paused={currentScreen !== 'game' || !!panel || menuOpen || !!confirmMenu || !!imageReveal}
               choices={currentNode.choices}
               text={currentNode.text}
               heading={currentNode.heading}
@@ -390,7 +490,7 @@ export default function GameScreen() {
         )}
 
         {/* ── Multijugador ──────────────────────────────────── */}
-        {multi && <PartnerBadge />}
+        {multi && <PartnerBadge style={layout === 'landscape' ? null : layout === 'portrait' ? { left: 12, top: 46 } : { left: 22 }} />}
         {wait && (
           <WaitPanel key={wait.point} point={wait.point} mine={wait.choice.label}
             onContinue={() => { setWait(null); makeChoice(wait.choice) }} />
@@ -404,6 +504,19 @@ export default function GameScreen() {
 
       </div>
 
+      {/* ── Llamada telefónica ───────────────────────────── */}
+      {isPhone && (
+        <PhoneCallOverlay
+          node={currentNode}
+          onAdvance={() => advanceTo(currentNode.next ?? null)}
+        />
+      )}
+
+    </div>
+  )
+
+  const overlays = (
+    <>
       {/* ── Diálogo de confirmación de salida ─────────────── */}
       {confirmMenu && (
         <div className={`edel-cursor ${styles.confirmOverlay}`} onClick={(e) => e.stopPropagation()}>
@@ -411,6 +524,7 @@ export default function GameScreen() {
             <p className={styles.confirmText}>
               {{
                 protagonistSelect: '¿Volver a elegir protagonista?',
+                switch: `¿Cambiar a ${protagonistId === 'ayla' ? 'Sara' : 'Isa'}? Dejarás el episodio a medias.`,
                 episodeList: '¿Volver a la lista de episodios?',
                 lobby: multi ? '¿Salir de la sala y volver a la portada?' : '¿Volver a la portada?',
                 multiRoom: '¿Volver a la sala? Al entrar otra vez empezarás el episodio desde el principio.',
@@ -423,14 +537,6 @@ export default function GameScreen() {
             </div>
           </div>
         </div>
-      )}
-
-      {/* ── Llamada telefónica ───────────────────────────── */}
-      {isPhone && (
-        <PhoneCallOverlay
-          node={currentNode}
-          onAdvance={() => advanceTo(currentNode.next ?? null)}
-        />
       )}
 
       {/* ── Imagen desbloqueada (estilo plantilla EDEL) ───── */}
@@ -510,6 +616,17 @@ export default function GameScreen() {
           </div>
         )
       })()}
-    </div>
+    </>
+  )
+
+  return (
+    <GameShell
+      layout={layout} protagonistId={protagonistId} title={EPISODES[selectedEpisode]?.title ?? ''}
+      partNow={here + 1} partTotal={parts.length} lazos={lazos} images={images} multi={multi}
+      panel={panel} setPanel={setPanel} onNav={handleNavClick} onSwitch={() => { setPanel(null); setConfirmMenu('switch') }}
+      settings={settings} book={bookList} overlays={overlays}
+    >
+      {stage}
+    </GameShell>
   )
 }

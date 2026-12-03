@@ -116,31 +116,14 @@
   transition: color 0.2s ease;
 }
 
-/* ── Al pasar el ratón: banda del color de la protagonista y letra blanca ── */
+/* ── Al pasar el ratón: fondo claro y borde del color de la ruta ── */
 .box > *, .ownVoiceBox > * { z-index: 1; }
 .box > .name, .box > .text { position: relative; }
 .name, .text, .arrow { transition: color 0.2s ease; }
 .name { color: var(--name); }
-.box::before,
-.ownVoiceBox::before {
-  content: '';
-  position: absolute;
-  z-index: 0;
-  left: 0;
-  right: 0;
-  top: 10px;
-  bottom: 0;
-  background: var(--hover);
-  opacity: 0;
-  transition: opacity 0.2s ease;
-  pointer-events: none;
-}
-.box::before { bottom: 10px; border-radius: 16px; }
 @media (hover: hover) {
-  .box:hover::before,
-  .ownVoiceBox:hover::before { opacity: 0.96; }
-  .box:hover .name, .box:hover .text, .box:hover .arrow,
-  .ownVoiceBox:hover .ownVoiceText, .ownVoiceBox:hover .ownVoiceArrow { color: #fff; }
+  .box:hover, .ownVoiceBox:hover { background: var(--acc-soft); box-shadow: 0 0 0 3px var(--acc), 0 18px 44px rgba(10, 12, 22, 0.4); }
+  .box:hover::after { background: var(--acc-soft); }
 }
 
 /* ── Móvil en horizontal: cuadros a todo el ancho (junto a la foto) y texto +30 % ── */
@@ -166,3 +149,15 @@
   overflow: hidden;
 }
 :global([data-mobile]) .ownVoiceText { font-size: 25px; max-height: 320px; }
+
+/* ── Móvil en vertical ── */
+:global([data-portrait]) .box,
+:global([data-portrait]) .ownVoiceBox {
+  top: auto !important; left: 10px; right: 10px; bottom: 10px; width: auto; min-height: 0;
+  box-sizing: border-box; padding: 14px 16px 18px; border-radius: 18px; border-top-width: 4px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+}
+:global([data-portrait]) .ownVoiceBox { padding-top: 38px; border-top-color: var(--accent); }
+:global([data-portrait]) .box::after { display: none; }
+:global([data-portrait]) .name { margin: 0 0 12px 66px; font-size: 12px; min-height: 16px; }
+:global([data-portrait]) .text, :global([data-portrait]) .ownVoiceText { font-size: 16px; line-height: 1.5; max-height: 230px; }

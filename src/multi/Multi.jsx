@@ -7,7 +7,7 @@ import { partnerLabel } from './sync'
 const ui = (o) => ({ fontFamily: "'Nunito', sans-serif", fontWeight: 800, ...o })
 
 /** Estado de la otra jugadora, junto al botón de menú. */
-export function PartnerBadge() {
+export function PartnerBadge({ style }) {
   const { status, partner, partnerOnline } = useRoom()
   if (status === 'off') return null
   const p = partner?.progress
@@ -16,7 +16,7 @@ export function PartnerBadge() {
       : p?.ended ? `${partner.name} ha terminado` : p?.inGame ? `${partner.name} está jugando` : `${partner.name} está en la sala`
   const ok = status === 'on' && partnerOnline
   return (
-    <div role="status" style={ui({ position: 'absolute', top: 22, left: 92, zIndex: 12, display: 'flex', alignItems: 'center', gap: 8, padding: '6px 12px', background: 'rgba(20,20,52,.82)', border: '1.5px solid rgba(255,95,208,.5)', fontSize: 13, color: '#f4efff', pointerEvents: 'none' })}>
+    <div role="status" style={ui({ position: 'absolute', top: 22, left: 92, zIndex: 12, display: 'flex', alignItems: 'center', gap: 8, padding: '6px 12px', background: 'rgba(20,20,52,.82)', border: '1.5px solid rgba(255,95,208,.5)', fontSize: 13, color: '#f4efff', pointerEvents: 'none', ...style })}>
       <span style={{ width: 8, height: 8, borderRadius: '50%', background: ok ? '#8fe3a8' : '#f2c14e' }} />{text}
     </div>
   )
@@ -57,7 +57,7 @@ export function WaitPanel({ point, mine, onContinue }) {
   return (
     <div className="edel-cursor" role="dialog" aria-label="Decisión de las dos" onClick={(e) => e.stopPropagation()}
       style={{ position: 'absolute', inset: 0, zIndex: 18, display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'rgba(8,10,18,.6)' }}>
-      <div className="edel-hud" style={{ width: 640, fontFamily: 'var(--font-scene)', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 14, padding: '28px 32px', background: 'rgba(20,20,52,.96)', border: '1.5px solid rgba(255,95,208,.5)' }}>
+      <div className="edel-hud" style={{ width: 'min(640px, 94%)', boxSizing: 'border-box', fontFamily: 'var(--font-scene)', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 14, padding: '28px 32px', background: 'rgba(20,20,52,.96)', border: '1.5px solid rgba(255,95,208,.5)' }}>
         <div style={ui({ fontSize: 13, letterSpacing: '0.2em', color: '#ff8fdc' })}>{ready ? 'YA HABÉIS DECIDIDO LAS DOS' : `ESPERANDO A ${name.toUpperCase()}…`}</div>
         {block('TÚ HAS ELEGIDO', route(pickOf(useRoom.getState().me, shared)), mine)}
         {ready && block(`${name.toUpperCase()} HA ELEGIDO`, route(pid), theirs?.label ?? (p?.ended || index === undefined ? 'Su historia ha ido por otro camino.' : '…'), theirs?.question)}

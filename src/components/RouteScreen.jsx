@@ -15,11 +15,12 @@ export function useRouteId() {
 export function RouteScreen({ active, children }) {
   const id = useRouteId()
   const setScreen = useGameStore((s) => s.setScreen)
+  const behind = useGameStore((s) => s.gameBehind)
   return (
     <div className="alt-screen route-themed" style={routeOf(id).vars}>
       <EdelBackdrop circuits={false} />
       <div className="alt-scroll">{children}</div>
-      <AltBar active={active} back={{ to: 'protagonistSelect', label: 'Elegir protagonista' }} setScreen={setScreen} />
+      <AltBar active={active} inGame={behind} back={behind ? { to: 'game', label: 'Volver al episodio' } : { to: 'protagonistSelect', label: 'Elegir protagonista' }} setScreen={setScreen} />
     </div>
   )
 }
@@ -28,6 +29,8 @@ export function RouteScreen({ active, children }) {
 export function RouteTabs() {
   const id = useRouteId()
   const selectProtagonist = useGameStore((s) => s.selectProtagonist)
+  // Con una partida debajo no se cambia de ruta
+  if (useGameStore((s) => s.gameBehind)) return null
   return (
     <div className="alt-routes">
       {PROTAGONISTS.map((p) => (
@@ -49,6 +52,7 @@ export function usePlayEpisode() {
     s.selectProtagonist(id)
     s.setSelectedEpisode(ep)
     s.setScene(getFirstScene(ep, id))
+    s.newRun()
     s.setScreen('game')
   }
 }

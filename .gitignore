@@ -9,17 +9,7 @@ dist/
 
 # Guiones y material privado (no subir)
 _privado/
-_sin-procesar/
 
 # Plantilla de diseño de referencia (no forma parte del juego)
 _diseno/
-/01_portadas/
-/04_imagenes-conseguidas/
-/06_ui/
-/assets/
-/capturas/
-/pantallas/
-/support.js
-/image-slot.js
-/LEEME.md
 _publico/

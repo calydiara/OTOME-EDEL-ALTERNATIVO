@@ -319,6 +319,7 @@ export function useScene(sceneId) {
       if (!scene) return
       const node = findNode(scene, nodeId)
       if (!node) return
+      appliedRef.current.clear()
       applyJumpState(scene, nodeId)
       setCurrentNode(node)
     },

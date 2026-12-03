@@ -3,18 +3,22 @@
 // 'multi' = cada una juega su ruta y se esperan en las decisiones (src/multi/sync.js).
 export const SPECIAL_4_ID = 4.5        // «Cuarta Pared»
 export const SPECIAL_29N_ID = 4.8      // «Domingo 29N»
-export const AVAILABLE_EPISODES = [SPECIAL_4_ID, SPECIAL_29N_ID]
-export const LATEST_EPISODE = SPECIAL_29N_ID
+export const RUTA_APROBADO_ID = 4.9    // «Ruta al Aprobado» (solo ruta de Sara)
+export const AVAILABLE_EPISODES = [SPECIAL_4_ID, SPECIAL_29N_ID, RUTA_APROBADO_ID]
+export const LATEST_EPISODE = RUTA_APROBADO_ID
 
-/** Etiqueta corta del episodio: «Especial 1». */
+/** Episodios que tiene una ruta (no todos están en las dos). */
+export const episodesOf = (protagonistId) => AVAILABLE_EPISODES.filter((ep) => EPISODES[ep].firstScene[protagonistId])
+
+/** Nombre del episodio: directamente su título. */
 export function getEpisodeLabel(epNum) {
-  return `Especial ${AVAILABLE_EPISODES.indexOf(Number(epNum)) + 1}`
+  return EPISODES[epNum]?.title ?? ''
 }
 
 /** Metadata y escena de inicio por episodio, por protagonista. */
 export const EPISODES = {
   [SPECIAL_4_ID]: {
-    title: 'Cuarta Pared',
+    title: 'Vida en el piso franco',
     special: true,
     tag: 'Cuarta pared',
     published: '19/11/2026',
@@ -31,7 +35,7 @@ export const EPISODES = {
     },
   },
   [SPECIAL_29N_ID]: {
-    title: 'Domingo 29N',
+    title: '29N',
     special: true,
     tag: 'Historia que no pasó',
     published: '29/11/2026',
@@ -60,6 +64,22 @@ export const EPISODES = {
       button: 'Entendido',
     },
   },
+  [RUTA_APROBADO_ID]: {
+    title: 'Ruta al Aprobado',
+    special: true,
+    tag: 'Cuarta pared',
+    published: '03/12/2026',
+    modes: ['solo'],
+    note: 'Simulacro del examen teórico de la DGT',
+    endSubtitle: 'Simulacro terminado',
+    lovometer: true,
+    synopsis: {
+      soledad: 'Soledad ya tiene el carné; Sara, todavía no. Así que hoy se sienta Sara en la silla de protagonista: treinta preguntas, un minuto para cada una y un examinador distinto en cada parada. Solo con cero fallos hay visto bueno.',
+    },
+    firstScene: {
+      soledad: 'sol_teorico',
+    },
+  },
 }
 
 export function getFirstScene(epNum, protagonistId) {
@@ -75,10 +95,12 @@ export const EPISODE_COVERS = {
   default: {
     [SPECIAL_4_ID]: '/assets/backgrounds/piso_franco_dia.webp',
     [SPECIAL_29N_ID]: '/assets/backgrounds/comedor_soledad_dia.webp',
+    [RUTA_APROBADO_ID]: '/assets/backgrounds/coche_interior_noche.webp',
   },
   soledad: {
     [SPECIAL_4_ID]: '/assets/backgrounds/piso_franco_dia.webp',
     [SPECIAL_29N_ID]: '/assets/backgrounds/comedor_soledad_dia.webp',
+    [RUTA_APROBADO_ID]: '/assets/backgrounds/coche_interior_noche.webp',
   },
   ayla: {
     [SPECIAL_4_ID]: '/assets/backgrounds/piso_franco_noche.webp',

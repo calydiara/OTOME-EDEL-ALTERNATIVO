@@ -29,7 +29,7 @@ export default function CreditsScreen() {
           </div>
         </div>
         <div style={{ display: 'flex', alignItems: 'center', gap: 18, marginTop: 16 }}>
-          <button className="edel-ghost edel-hud" style={{ padding: '12px 30px', fontSize: 15 }} onClick={() => setScreen('protagonistSelect')}>Volver</button>
+          <button className="edel-ghost edel-hud" style={{ padding: '12px 30px', fontSize: 15 }} onClick={() => setScreen(useGameStore.getState().gameBehind ? 'game' : 'protagonistSelect')}>{useGameStore.getState().gameBehind ? 'Volver al episodio' : 'Volver'}</button>
           <PoweredBy />
         </div>
       </div>

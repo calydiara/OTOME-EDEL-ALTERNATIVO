@@ -83,3 +83,7 @@
 :global([data-mobile]) .confirmSub { font-size: 18px; }
 :global([data-mobile]) .confirmYes,
 :global([data-mobile]) .confirmNo { font-size: 18px; padding: 14px 38px; }
+
+/* ── Móvil en vertical ── */
+:global([data-portrait]) .card { width: auto; max-width: none; max-height: 100%; overflow-y: auto; box-sizing: border-box; padding: 24px 20px; font-size: 14px; }
+:global([data-portrait]) .title { font-size: 27px; }

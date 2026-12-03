@@ -94,3 +94,11 @@
 :global([data-mobile]) .partyName, :global([data-mobile]) .partyPct { font-size: 16px; }
 :global([data-mobile]) .person { font-size: 15px; }
 :global([data-mobile]) .personName { width: 110px; }
+
+/* ── Móvil en vertical ── */
+:global([data-portrait]) .card { max-width: calc(100% - 16px); max-height: calc(100% - 16px); padding: 16px; box-sizing: border-box; }
+:global([data-portrait]) .title { font-size: 25px; }
+:global([data-portrait]) .cols { grid-template-columns: 1fr; gap: 8px; }
+:global([data-portrait]) .people { grid-template-columns: 1fr; }
+:global([data-portrait]) .partyName { width: 84px; }
+:global([data-portrait]) .partyThemes, :global([data-portrait]) .votedHere { margin-left: 0; }
