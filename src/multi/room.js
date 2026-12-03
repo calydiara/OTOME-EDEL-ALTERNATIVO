@@ -1,32 +1,30 @@
 /**
- * Sala multijugador (Supabase Realtime: presencia + mensajes, sin base de datos).
+ * Sala multijugador (Firebase Realtime Database, sin guardar nada al salir).
+ * Cada sala tiene dos plazas (a y b); cada jugadora escribe solo en la suya y
+ * se borra sola al desconectarse. Reglas: database.rules.json.
  * Por la red solo viajan: código de sala, nombre, protagonista, episodio y el
  * número de la opción elegida. Nunca los textos del guion.
- * La clave es la pública («publishable»), pensada para ir en el navegador.
+ * La clave es la pública de la web, pensada para ir en el navegador.
  */
-import { RealtimeClient } from '@supabase/realtime-js'
+import { initializeApp } from 'firebase/app'
+import { browserSessionPersistence, initializeAuth, signInAnonymously } from 'firebase/auth'
+import { get as read, getDatabase, goOffline, goOnline, onDisconnect, onValue, ref, remove, runTransaction, set as write } from 'firebase/database'
 import { create } from 'zustand'
 import { useGameStore } from '../store/gameStore'
 import { getFirstScene } from '../constants/episodes'
 
-const URL = 'wss://xlpqmpwmyvmjrdtjnkba.supabase.co/realtime/v1'
-const KEY = 'sb_publishable_X6RlgDi9giwLOXeOaNp2VA_DJs-ExdU'
-const ID_KEY = 'edelalt:multi-id'
+const CONFIG = {
+  apiKey: 'AIzaSyCWSKdHRhlfbZ6yHWv7BJkWwTbiS4igrgQ',
+  authDomain: 'otomeedel-alternativo.firebaseapp.com',
+  databaseURL: 'https://otomeedel-alternativo-default-rtdb.europe-west1.firebasedatabase.app',
+  projectId: 'otomeedel-alternativo',
+  appId: '1:386185394803:web:d67181f5a5696edcd04806',
+}
 const CODE_CHARS = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789'
 
 const randomCode = () => Array.from(crypto.getRandomValues(new Uint32Array(4)), (n) => CODE_CHARS[n % CODE_CHARS.length]).join('')
 export const cleanCode = (s) => s.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 4)
 export const otherRoute = (id) => (id === 'soledad' ? 'ayla' : 'soledad')
-
-// Una por pestaña: si recargas, sigues siendo la misma jugadora
-function myId() {
-  let id = sessionStorage.getItem(ID_KEY)
-  if (!id) {
-    id = crypto.randomUUID()
-    sessionStorage.setItem(ID_KEY, id)
-  }
-  return id
-}
 
 // Lo común a las dos: gana siempre la versión más alta (v); si empatan, el id menor
 const SHARED = { v: 0, by: '', owner: null, pick: null, ep: 4.5, run: null }
@@ -37,9 +35,8 @@ export const useRoom = create(() => EMPTY)
 const get = useRoom.getState
 const set = useRoom.setState
 
-let client = null
-let channel = null
-let timer = null
+let fb = null        // { auth, db }: solo se conecta al entrar en el multijugador
+let session = null   // { slot, stops } de la sala actual
 
 /** Protagonista de cada una: la primera que elige se queda con la suya; la otra recibe la que queda. */
 export function pickOf(id, shared) {
@@ -47,10 +44,14 @@ export function pickOf(id, shared) {
   return shared.owner === id ? shared.pick : otherRoute(shared.pick)
 }
 
-function send() {
-  if (!channel || get().status !== 'on') return
+const payload = () => {
   const { me, name, shared, progress } = get()
-  channel.send({ type: 'broadcast', event: 'state', payload: { id: me, name, shared, progress } })
+  return { uid: me, name, data: JSON.stringify({ shared, progress }) }
+}
+
+function send() {
+  if (!session || get().status !== 'on') return
+  write(session.slot, payload()).catch((e) => console.error('[sala]', e))
 }
 
 function newer(a, b) {
@@ -89,8 +90,8 @@ export function startRun() {
 }
 
 function onState(msg) {
-  const { me, shared, partner } = get()
-  if (!msg?.id || msg.id === me || (partner && partner.id !== msg.id && get().partnerOnline)) return
+  const { me, shared } = get()
+  if (!msg.id || msg.id === me) return
   set({ partner: { id: msg.id, name: String(msg.name).slice(0, 16), progress: msg.progress }, partnerOnline: true })
   if (msg.shared && newer(msg.shared, shared)) set({ shared: msg.shared })
   // Si quien eligió ya no está en la sala, me quedo yo como dueña de mi elección
@@ -103,68 +104,104 @@ function onState(msg) {
   }
 }
 
-export function leaveRoom() {
-  clearInterval(timer)
-  channel?.unsubscribe()
-  client?.disconnect()
-  client = channel = timer = null
-  set(EMPTY)
+function closeSession(old) {
+  if (!old) return
+  old.stops.forEach((stop) => stop())
+  if (!old.slot) return
+  onDisconnect(old.slot).cancel().catch(() => {})
+  remove(old.slot).catch(() => {}).finally(() => { if (!session) goOffline(fb.db) })
 }
+
+export function leaveRoom() {
+  const old = session
+  session = null
+  set(EMPTY)
+  closeSession(old)
+}
+
+async function connect() {
+  if (!fb) {
+    const app = initializeApp(CONFIG)
+    // Una identidad por pestaña: si recargas, sigues siendo la misma jugadora
+    fb = { auth: initializeAuth(app, { persistence: browserSessionPersistence }), db: getDatabase(app) }
+  }
+  await fb.auth.authStateReady()
+  const user = fb.auth.currentUser ?? (await signInAnonymously(fb.auth)).user
+  goOnline(fb.db)
+  return user.uid
+}
+
+/** Ocupa una plaza libre; devuelve la referencia o un texto de error. */
+async function takeSeat(room, me, isNew) {
+  const roomRef = ref(fb.db, `rooms/${room}`)
+  const seats = (await read(roomRef)).val() ?? {}
+  const others = Object.values(seats).filter((x) => x.uid !== me)
+  if (isNew && Object.keys(seats).length) return 'retry'
+  if (!isNew && !others.length) return 'No hay ninguna sala abierta con ese código.'
+  if (others.length > 1) return 'Esa sala ya está llena: solo caben dos jugadoras.'
+  const order = seats.b?.uid === me ? ['b', 'a'] : ['a', 'b']
+  for (const id of order) {
+    if (seats[id] && seats[id].uid !== me) continue
+    const slot = ref(fb.db, `rooms/${room}/${id}`)
+    const r = await runTransaction(slot, (cur) => (cur && cur.uid !== me ? undefined : payload()), { applyLocally: false }).catch(() => null)
+    if (r?.committed) return slot
+  }
+  return 'Esa sala ya está llena: solo caben dos jugadoras.'
+}
+
+const FAIL = 'No se ha podido conectar. Comprueba tu internet y vuelve a intentarlo.'
 
 /** create=true crea una sala; si no, se une a `code`. Devuelve un texto de error o null. */
 export async function joinRoom({ name, code, create: isNew }) {
   leaveRoom()
-  const me = myId()
+  const mine = { slot: null, stops: [] }
+  session = mine
   const room = isNew ? randomCode() : cleanCode(code)
-  set({ ...EMPTY, status: 'connecting', code: room, me, name })
-  client = new RealtimeClient(URL, { params: { apikey: KEY }, worker: true })
-  const ch = client.channel(`edelalt:${room}`, { config: { broadcast: { self: false }, presence: { key: me } } })
-  channel = ch
-  const others = () => Object.entries(ch.presenceState()).filter(([id]) => id !== me).map(([id, m]) => ({ id, ...m[0] }))
-
-  const error = await new Promise((resolve) => {
-    const fail = setTimeout(() => resolve('No se ha podido conectar. Comprueba tu internet y vuelve a intentarlo.'), 12000)
-    const done = (r) => { clearTimeout(fail); resolve(r) }
-    ch.on('broadcast', { event: 'state' }, ({ payload }) => { if (get().status === 'on') onState(payload) })
-    ch.on('presence', { event: 'sync' }, () => {
-      if (channel !== ch) return
-      const list = others()
-      if (get().status === 'connecting') {
-        if (isNew) return done(list.length ? 'retry' : null)
-        if (list.length > 1) return done('Esa sala ya está llena: solo caben dos jugadoras.')
-        if (list.length === 1) return done(null)
-        // Sin nadie todavía: se espera un poco por si la lista llega tarde
-        setTimeout(() => done('No hay ninguna sala abierta con ese código.'), 2500)
-        return undefined
-      }
-      const { partner } = get()
-      const still = partner && list.some((o) => o.id === partner.id)
-      set({ partnerOnline: !!still })
-      if (!still && list.length) set({ partner: { id: list[0].id, name: list[0].name, progress: PROGRESS }, partnerOnline: true })
-      send()
-      return undefined
-    })
-    ch.subscribe((status) => {
-      if (channel !== ch) return
-      if (status === 'SUBSCRIBED') {
-        if (get().status === 'off') return
-        if (get().status === 'connecting' && !isNew) return   // primero se mira si la sala existe
-        ch.track({ name })
-        if (get().status === 'lost') { set({ status: 'on' }); send() }
-      } else if (get().status === 'on') set({ status: 'lost', partnerOnline: false })
-    })
-  })
-  if (channel !== ch) return null   // se ha cancelado mientras conectaba
-  if (error === 'retry') return joinRoom({ name, create: true })
-  if (error) { leaveRoom(); return error }
-  set({ status: 'on' })
-  if (!isNew) {
-    await ch.track({ name })
-    const first = others()[0]
-    if (first) set({ partner: { id: first.id, name: first.name, progress: PROGRESS }, partnerOnline: true })
+  set({ ...EMPTY, status: 'connecting', code: room, name })
+  const enter = async () => {
+    const me = await connect()
+    if (session !== mine) return null
+    set({ me })
+    return takeSeat(room, me, isNew)
   }
-  send()
-  timer = setInterval(send, 4000)
+  let late = false
+  const attempt = enter().catch((e) => { console.error('[sala]', e); return FAIL })
+  const seat = await Promise.race([attempt, new Promise((r) => { setTimeout(() => { late = true; r(FAIL) }, 12000) })])
+  // Si se canceló o tardó demasiado y luego consiguió plaza, se suelta
+  if (late || session !== mine) {
+    attempt.then((x) => { if (x && typeof x !== 'string') remove(x).catch(() => {}) })
+  }
+  if (session !== mine) return null   // se ha cancelado mientras conectaba
+  if (seat === 'retry') return joinRoom({ name, create: true })
+  if (typeof seat === 'string') { leaveRoom(); return seat }
+  mine.slot = seat
+  await onDisconnect(seat).remove().catch(() => {})
+  if (session !== mine) { closeSession(mine); return null }
+  set({ status: 'on' })
+
+  mine.stops.push(onValue(ref(fb.db, `rooms/${room}`), (snap) => {
+    if (session !== mine) return
+    const { me, partner } = get()
+    const other = Object.values(snap.val() ?? {}).find((x) => x.uid !== me)
+    if (!other) { if (partner) set({ partnerOnline: false }); return }
+    let data
+    try { data = JSON.parse(other.data) } catch { return }
+    onState({ id: other.uid, name: other.name, ...data })
+  }))
+  mine.stops.push(onValue(ref(fb.db, '.info/connected'), async (snap) => {
+    if (session !== mine) return
+    if (!snap.val()) { set({ status: 'lost', partnerOnline: false }); return }
+    if (get().status !== 'lost') return
+    // Vuelve la conexión: se recupera la plaza, que se había borrado sola
+    try {
+      await onDisconnect(seat).remove()
+      await write(seat, payload())
+      if (session !== mine) return
+      const now = (await read(ref(fb.db, `rooms/${room}`))).val() ?? {}
+      set({ status: 'on', partnerOnline: Object.values(now).some((x) => x.uid !== get().me) })
+      send()
+    } catch (e) { console.error('[sala]', e) }
+  }))
   return null
 }
 

@@ -1,0 +1,17 @@
+{
+  "rules": {
+    "rooms": {
+      "$code": {
+        ".read": "auth != null && $code.matches(/^[A-Z0-9]{4}$/)",
+        "$slot": {
+          ".write": "auth != null && $code.matches(/^[A-Z0-9]{4}$/) && ($slot === 'a' || $slot === 'b') && (!data.exists() || data.child('uid').val() === auth.uid) && (!newData.exists() || newData.child('uid').val() === auth.uid)",
+          ".validate": "newData.hasChildren(['uid', 'name', 'data'])",
+          "uid": { ".validate": "newData.isString()" },
+          "name": { ".validate": "newData.isString() && newData.val().length <= 16" },
+          "data": { ".validate": "newData.isString() && newData.val().length <= 4000" },
+          "$other": { ".validate": false }
+        }
+      }
+    }
+  }
+}
