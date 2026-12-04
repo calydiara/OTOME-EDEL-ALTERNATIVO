@@ -3,6 +3,7 @@
 
 /* ── Escritorio (1280 × 800) ─────────────────────────────── */
 .desk { position: absolute; inset: 0; overflow: hidden; font-family: 'Gelasio', Georgia, serif; background: radial-gradient(60% 50% at 50% 55%, #23234f 0%, #1a1a3d 60%, #131330 100%); }
+.deskInner { position: absolute; left: 50%; top: 50%; width: 1280px; height: 800px; margin: -400px 0 0 -640px; }
 .logo { position: absolute; left: 154px; top: 46px; }
 .player { position: absolute !important; right: 154px; top: 20px; width: 480px; padding: 14px 16px 12px; background: rgba(30, 30, 72, 0.82); white-space: nowrap; box-sizing: border-box; }
 .playerRow { display: flex; align-items: center; gap: 12px; }
@@ -36,12 +37,16 @@
 .stage { position: absolute; left: 243px; top: 182px; width: 860px; height: 539px; box-sizing: border-box; overflow: hidden; border: 2px solid var(--acc); background: #14142e; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55), 0 0 24px rgba(var(--acc-rgb), 0.18); }
 .scaled { position: absolute; left: 0; top: 0; width: 1280px; height: 800px; transform: scale(0.66875); transform-origin: 0 0; }
 
-.foot { position: absolute; left: 0; right: 0; bottom: 0; height: 44px; box-sizing: border-box; display: flex; align-items: center; gap: 22px; padding: 0 154px; background: linear-gradient(180deg, #5c1049, #470b38); border-top: 1.5px solid rgba(255, 95, 208, 0.45); box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.3); }
+.foot { position: absolute; left: 0; right: 0; bottom: 0; height: 44px; box-sizing: border-box; display: flex; align-items: center; gap: 22px; padding: 0 max(154px, calc(50% - 486px)); background: linear-gradient(180deg, #5c1049, #470b38); border-top: 1.5px solid rgba(255, 95, 208, 0.45); box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.3); }
 .foot nav { margin-left: auto; display: flex; align-items: center; gap: 6px; color: rgba(255, 214, 243, 0.4); }
 .foot button { padding: 6px 10px; border: none; background: transparent; font-family: 'Nunito', sans-serif; font-weight: 800; font-size: 13px; letter-spacing: 0.04em; color: #ffd6f3; }
 .foot button:hover { color: #fff; text-decoration: underline; text-underline-offset: 4px; }
 .foot a { margin-left: 8px; width: 30px; height: 30px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; border: 1.5px solid rgba(255, 214, 243, 0.5); color: #ffd6f3; }
 .foot a:hover { border-color: #fff; color: #fff; }
+
+/* Botón «Agrandar» (esquina superior derecha de la escena) */
+.expandBtn { position: absolute; z-index: 25; right: 10px; top: 10px; display: inline-flex; align-items: center; gap: 7px; padding: 7px 12px; border: 1.5px solid rgba(var(--acc-rgb), 0.6); background: rgba(20, 20, 46, 0.78); color: #f4efff; font: 800 12px 'Nunito', sans-serif; letter-spacing: 0.04em; opacity: 0.75; transition: opacity 0.2s, border-color 0.2s; }
+.expandBtn:hover { opacity: 1; border-color: var(--acc); }
 
 /* ── Paneles «Saltar a…» y «Ajustes» ─────────────────────── */
 .panel { position: absolute !important; z-index: 30; left: 14px; top: 14px; width: 340px; max-height: calc(100% - 28px); box-sizing: border-box; display: flex; flex-direction: column; padding: 16px 18px 14px; background: rgba(24, 24, 58, 0.97); box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55); }
@@ -73,3 +78,39 @@
 .phoneNav > * { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; padding: 0; border: none; background: transparent; color: #e9e4ff; font: 800 11px 'Nunito', sans-serif; letter-spacing: 0.02em; text-decoration: none; }
 .phoneNav > [aria-expanded='true'] { color: var(--acc-t); }
 .phoneNav .icon { width: 24px; height: 24px; stroke-width: 1.8; }
+
+/* ── Inmersivo: móvil en horizontal y escritorio agrandado ─ */
+/* Arriba, una barra fina con el episodio; a la izquierda, los botones; el resto es la escena */
+.imm { position: absolute; inset: 0; overflow: hidden; background: #0d0d24; }
+.immTop { position: absolute; z-index: 3; left: 0; right: 0; top: 0; height: 58px; box-sizing: border-box; display: flex; align-items: center; gap: 18px; padding: 0 22px 0 0; background: linear-gradient(180deg, rgba(24, 24, 58, 0.98), rgba(18, 18, 44, 0.98)); border-bottom: 1.5px solid rgba(var(--acc-rgb), 0.5); }
+.immLogo { width: 84px; flex-shrink: 0; box-sizing: border-box; padding-left: 12px; font-family: 'Cormorant Garamond', serif; font-weight: 700; font-size: 18px; letter-spacing: 0.06em; }
+.immLogo :global(.alt-mini) { font-size: 13px; }
+.immTitle { flex: 1; min-width: 0; display: flex; align-items: baseline; gap: 14px; white-space: nowrap; overflow: hidden; }
+.immTitle b { font-family: 'Cormorant Garamond', serif; font-weight: 700; font-size: 24px; color: #f4efff; overflow: hidden; text-overflow: ellipsis; }
+.immTitle small { font: 800 13px 'Nunito', sans-serif; letter-spacing: 0.08em; color: var(--acc-t); }
+.immChips { display: flex; align-items: center; gap: 10px; font: 800 14px 'Nunito', sans-serif; color: #f4efff; }
+.immChips > span { display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px; border: 1.5px solid rgba(var(--acc-rgb), 0.45); }
+.immChips i { font-style: normal; }
+.immPlayer { padding: 3px 10px 3px 3px !important; }
+.immPlayer img { width: 30px; height: 30px; box-sizing: border-box; object-fit: cover; border: 1.5px solid var(--acc); }
+.immRail { position: absolute; z-index: 3; left: 0; top: 58px; bottom: 0; width: 84px; box-sizing: border-box; display: flex; flex-direction: column; align-items: stretch; gap: 4px; padding: 10px 8px; background: linear-gradient(180deg, rgba(18, 18, 44, 0.98), rgba(30, 12, 44, 0.98)); border-right: 1.5px solid rgba(var(--acc-rgb), 0.5); }
+.immRail button { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 9px 0 8px; border: 1.5px solid transparent; background: transparent; color: #e9e4ff; font: 800 11px 'Nunito', sans-serif; letter-spacing: 0.02em; transition: border-color 0.2s, color 0.2s; }
+.immRail button:hover { border-color: rgba(var(--acc-rgb), 0.6); color: #fff; }
+.immRail button[aria-expanded='true'] { border-color: var(--acc); background: var(--acc); color: var(--acc-ink); }
+.immRail .icon { width: 26px; height: 26px; stroke-width: 1.8; }
+.immGap { flex: 1; }
+.immStage { position: absolute; left: 84px; top: 58px; right: 0; bottom: 0; overflow: hidden; background: #14142e; }
+
+/* Móvil en horizontal (sin agrandar): botones grandes, solo icono, para el dedo */
+:global([data-mobile]:not([data-expanded])) .immTop { height: 72px; }
+:global([data-mobile]:not([data-expanded])) .immLogo { width: 104px; font-size: 24px; }
+:global([data-mobile]:not([data-expanded])) .immTitle b { font-size: 32px; }
+:global([data-mobile]:not([data-expanded])) .immTitle small { font-size: 18px; }
+:global([data-mobile]:not([data-expanded])) .immChips { font-size: 20px; }
+:global([data-mobile]:not([data-expanded])) .immPlayer img { width: 44px; height: 44px; }
+:global([data-mobile]:not([data-expanded])) .immRail { top: 72px; width: 104px; gap: 6px; padding: 10px 10px; }
+:global([data-mobile]:not([data-expanded])) .immRail button { padding: 14px 0; }
+:global([data-mobile]:not([data-expanded])) .immRail button span { display: none; }
+:global([data-mobile]:not([data-expanded])) .immRail .icon { width: 44px; height: 44px; stroke-width: 1.7; }
+:global([data-mobile]:not([data-expanded])) .immStage { left: 104px; top: 72px; }
+:global([data-mobile]:not([data-expanded])) .panel { zoom: 1.4; max-height: calc((100% - 28px) / 1.4); }

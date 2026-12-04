@@ -83,3 +83,17 @@
 .alt-sel.off { opacity: .5; }
 .alt-h2 { margin: 0; font-family: 'Cormorant Garamond', serif; font-weight: 700; color: #f4efff; text-shadow: 0 0 22px rgba(255,95,208,.45); }
 .alt-kick { font-family: 'Nunito', sans-serif; font-weight: 800; font-size: 12px; letter-spacing: .3em; color: #ff8fdc; }
+
+/* ── Móvil en vertical: menús en columna (lienzo de 430 de ancho) ───────── */
+[data-pmenu] .alt-scroll { inset: 112px 0 0; padding: 6px 16px 40px; }
+[data-pmenu] .alt-bar { top: 12px; left: 12px; right: 12px; flex-wrap: wrap; gap: 6px; }
+[data-pmenu] .alt-bar button { padding: 8px 10px; font-size: 12px; }
+[data-pmenu] .alt-bar > button:first-child { flex: 0 0 100%; margin-right: 0 !important; text-align: left; }
+[data-pmenu] .alt-bar > button:not(:first-child) { flex: 1 1 0; min-width: 0; }
+[data-pmenu] .alt-routes { gap: 6px; width: 100%; }
+[data-pmenu] .alt-routes button { flex: 1 1 0; padding: 8px 6px; font-size: 12px; }
+[data-pmenu] .alt-photo { width: auto; padding: 10px 10px 14px; }
+[data-pmenu] .alt-pill { font-size: 20px; padding: 8px 16px; }
+[data-pmenu] .mode-card { width: 100%; box-sizing: border-box; padding: 18px 20px; }
+[data-pmenu] .alt-sel { width: 100%; height: 210px; }
+[data-pmenu] .alt-h2 { text-align: center; }

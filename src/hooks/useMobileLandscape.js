@@ -1,4 +1,5 @@
 import { useSyncExternalStore } from 'react'
+import { useGameStore } from '../store/gameStore'
 
 /**
  * «Móvil en horizontal»: teléfono con la pantalla girada (poco alto, más ancho
@@ -29,4 +30,20 @@ function subscribe(cb) {
 
 export function useMobileLandscape() {
   return useSyncExternalStore(subscribe, isMobileLandscape, () => false)
+}
+
+/**
+ * Disposición inmersiva (escena a toda pantalla, botones en los márgenes izquierdo y superior):
+ * móvil en horizontal, o escritorio con la pantalla de juego agrandada.
+ */
+export function useImmersive() {
+  const mobile = useMobileLandscape()
+  const portrait = useMobilePortrait()
+  const expanded = useGameStore((s) => s.expanded)
+  return mobile || (expanded && !portrait)
+}
+
+/** Móvil en vertical fuera de la partida: menús con diseño vertical. */
+export function usePortraitMenu() {
+  return useMobilePortrait()
 }

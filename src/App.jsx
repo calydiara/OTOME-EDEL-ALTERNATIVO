@@ -9,7 +9,7 @@ import GameScreen from './screens/GameScreen/GameScreen'
 import EpisodeEndScreen from './screens/EpisodeEndScreen/EpisodeEndScreen'
 import GalleryScreen from './screens/GalleryScreen/GalleryScreen'
 import CreditsScreen from './screens/CreditsScreen/CreditsScreen'
-import { isMobileLandscape, isMobilePortrait } from './hooks/useMobileLandscape'
+import { isMobileLandscape, isMobilePortrait, MOBILE_UI_SCALE } from './hooks/useMobileLandscape'
 import styles from './App.module.css'
 
 const MUSIC_SRC = '/assets/music/OTOME EDEL.mp3'
@@ -60,7 +60,7 @@ export default function App() {
 
   useEffect(() => {
     // El especial del episodio 4 tiene su propia música; el resto, la general
-    const finalSrc = finalMusic ? `/assets/audio/final_edel-alt_${finalMusic}.mp3` : null
+    const finalSrc = finalMusic ? `/assets/music/final_edel-alt_${finalMusic}.mp3` : null
     const src = finalSrc && !missingRef.current.has(finalSrc) ? finalSrc
       : SPECIAL_SCENE_RE.test(sceneId ?? '') ? SPECIAL_MUSIC_SRC : MUSIC_SRC
 
@@ -95,43 +95,82 @@ export default function App() {
     if (audioRef.current) audioRef.current.volume = volume
   }, [volume])
 
+  const expanded = useGameStore((s) => s.expanded)
+
+  // Si se sale de pantalla completa (Esc), la partida vuelve a su marco
+  useEffect(() => {
+    const onFs = () => { if (!document.fullscreenElement && useGameStore.getState().expanded) useGameStore.setState({ expanded: false }) }
+    document.addEventListener('fullscreenchange', onFs)
+    return () => document.removeEventListener('fullscreenchange', onFs)
+  }, [])
+
+  // Al empezar (o volver a) la partida en vertical, se vuelve a sugerir girar el móvil
+  useEffect(() => { if (currentScreen === 'game') setHintDismissed(false) }, [currentScreen, runKey])
+
   useEffect(() => {
     function applyScale() {
-      if (!ref.current) return
-      delete ref.current.dataset.portrait
-      ref.current.style.height = ''
-      if (currentScreen === 'game' && isMobilePortrait()) {
-        // Móvil en vertical: la partida tiene su propio diseño (360 px de ancho)
-        const scale = window.innerWidth / 360
-        ref.current.style.width = '360px'
-        ref.current.style.height = `${window.innerHeight / scale}px`
-        ref.current.style.transform = `scale(${scale})`
-        ref.current.dataset.portrait = '1'
-        delete ref.current.dataset.mobile
-        setPortraitPhone(false)
+      const el = ref.current
+      if (!el) return
+      for (const k of ['portrait', 'mobile', 'expanded', 'pmenu']) delete el.dataset[k]
+      el.style.width = ''
+      el.style.height = ''
+      const W = window.innerWidth
+      const H = window.innerHeight
+      const game = currentScreen === 'game'
+      const fit = (w, h, scale, dx = 0, dy = 0) => {
+        el.style.width = `${w}px`
+        el.style.height = `${h}px`
+        el.style.transform = `translate(${dx}px, ${dy}px) scale(${scale})`
+      }
+
+      if (isMobilePortrait()) {
+        if (game) {
+          // Partida en vertical: diseño propio de 360 de ancho (debajo del aviso de girar)
+          const scale = W / 360
+          fit(360, H / scale, scale)
+          el.dataset.portrait = '1'
+        } else {
+          // Menús en vertical: lienzo estrecho (430 de ancho) con diseño en columna
+          const scale = W / 430
+          fit(430, H / scale, scale)
+          el.dataset.pmenu = '1'
+        }
+        setPortraitPhone(game)
         return
       }
-      if (isMobileLandscape() && window.innerWidth / window.innerHeight >= GAME_W / GAME_H) {
-        // Móvil en horizontal: el lienzo se ajusta al alto y se estira a lo ancho,
-        // así el fondo ocupa toda la pantalla (sin franjas negras a los lados)
-        const scale = window.innerHeight / GAME_H
-        ref.current.style.width = `${window.innerWidth / scale}px`
-        ref.current.style.transform = `scale(${scale})`
-        ref.current.dataset.mobile = '1'
-      } else {
-        const scale = Math.min(window.innerWidth / GAME_W, window.innerHeight / GAME_H)
-        const offsetX = (window.innerWidth - GAME_W * scale) / 2
-        const offsetY = (window.innerHeight - GAME_H * scale) / 2
-        ref.current.style.width = ''
-        ref.current.style.transform = `translate(${offsetX}px, ${offsetY}px) scale(${scale})`
-        delete ref.current.dataset.mobile
+      setPortraitPhone(false)
+
+      if (isMobileLandscape()) {
+        // Móvil en horizontal: la escena a pantalla completa, con los textos un 30 % más grandes
+        const scale = H / GAME_H
+        fit(Math.max(GAME_W, W / scale), GAME_H, scale)
+        el.dataset.mobile = '1'
+        return
       }
-      setPortraitPhone(window.innerWidth < 700 && window.innerHeight > window.innerWidth)
+
+      if (game && expanded) {
+        // Escritorio agrandado: misma disposición que el móvil en horizontal, con el lienzo
+        // más alto (los textos quedan a su tamaño normal). Los fondos miden 1600 × 900: en
+        // pantallas muy grandes la escena no pasa de 2000 × 1250 para que no se pixelen.
+        const LH = Math.round(GAME_H * MOBILE_UI_SCALE)
+        const LW = Math.round(LH * GAME_W / GAME_H)
+        const dw = Math.min(W, 2000)
+        const dh = Math.min(H, 1250)
+        const scale = Math.min(dw / LW, dh / LH)
+        fit(dw / scale, dh / scale, scale, (W - dw) / 2, (H - dh) / 2)
+        el.dataset.mobile = '1'
+        el.dataset.expanded = '1'
+        return
+      }
+
+      // Escritorio: el lienzo se estira hasta los bordes (sin franjas); el contenido va centrado
+      const scale = Math.min(W / GAME_W, H / GAME_H)
+      fit(W / scale, H / scale, scale)
     }
     applyScale()
     window.addEventListener('resize', applyScale)
     return () => window.removeEventListener('resize', applyScale)
-  }, [currentScreen])
+  }, [currentScreen, expanded])
 
   return (
     <>
@@ -153,7 +192,7 @@ export default function App() {
               <path d="M10 50v5h5M54 50v5h-5" className={styles.rotateArrow} />
             </svg>
             <p className={styles.rotateTitle}>Gira el móvil</p>
-            <p className={styles.rotateText}>EDEL alternativo se juega mejor en horizontal.</p>
+            <p className={styles.rotateText}>El episodio se ve a pantalla completa en horizontal.</p>
             <button className={`edel-ghost ${styles.rotateBtn}`} onClick={() => setHintDismissed(true)}>
               Seguir en vertical
             </button>

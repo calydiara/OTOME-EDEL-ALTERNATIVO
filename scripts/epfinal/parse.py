@@ -138,13 +138,14 @@ class Parser:
         return {'meta': {'kind': 'scene', 'num': m.group(1), 'track': track, 'title': m.group(3).strip(), 'line': self.i}, 'items': []}
 
     # ── cuerpo ────────────────────────────────────────────────────────
-    def body(self, top=False):
-        """Lee elementos hasta encabezado de escena, convergencia o etiqueta de rama de otro nivel."""
+    def body(self, top=False, case=False):
+        """Lee elementos hasta encabezado de escena, convergencia o etiqueta de rama de otro nivel.
+        Dentro de una rama (case), un encabezado también la cierra: lo que viene después es de todas."""
         items = []
         while self.i < len(self.lines):
             ln = self.lines[self.i]
             s = ln.strip()
-            if re.match(r'^#{1,2} ', ln):
+            if re.match(r'^#{1,2} ', ln) or (case and re.match(r'^#{3,4} ', ln)):
                 return items
             if s.startswith('**⇄'):
                 return items
@@ -152,6 +153,7 @@ class Parser:
                 if top:
                     g = item('group', anchor=None, cases=[], line=self.i)
                     items.append(self.read_group(g))
+                    items.extend(g.pop('after', []))
                     continue
                 return items
             if not s or s == '---' or s.startswith('|') or s.startswith('```'):
@@ -420,7 +422,8 @@ class Parser:
         # lo que haya entre la tabla y la primera rama (notas) se lee como cuerpo normal
         pre = self.body()
         group = item('group', anchor=anchor.get('id') if anchor else None, cases=[], line=self.i)
-        return pre + [self.read_group(group)]
+        self.read_group(group)
+        return pre + [group] + group.pop('after', [])
 
     def label_of(self, s):
         m = re.match(r'^\*\*→\s*(.+?)\*\*\s*(.*)$', s)
@@ -436,14 +439,17 @@ class Parser:
                 self.i += 1
                 return group
             if re.match(r'^#{1,4} ', self.lines[self.i]):
-                return group
+                return self.split_tail(group)
             if not s.startswith('**→'):
                 # contenido tras el último caso sin convergencia: se acaba el grupo
-                return group
+                return self.split_tail(group)
             label, rest = self.label_of(s)
             kind = label_kind(label)
             if kind in parent_kinds:
-                return group
+                return self.split_tail(group)
+            if any(c['label'] == label for c in group['cases']):
+                # la misma etiqueta otra vez: es otro grupo, más adelante en la escena
+                return self.split_tail(group)
             if first_kind is None:
                 first_kind = kind
             elif kind != first_kind and group['cases']:
@@ -451,15 +457,41 @@ class Parser:
                 sub = item('group', anchor=group.get('anchor'), cases=[], line=self.i)
                 self.read_group(sub, parent_kinds + (first_kind,))
                 group['cases'][-1]['items'].append(sub)
+                group['cases'][-1]['items'].extend(sub.pop('after', []))
                 continue
             line = self.i
             self.i += 1
             items = []
             rest = re.sub(r'^\(`mp_grietas \+1`\)\s*', '', rest).strip()
+            n_inline = 0
             if rest.startswith('·'):
                 items.extend(self.inline_content(rest[1:].strip(), line))
-            items.extend(self.body())
-            group['cases'].append({'label': label, 'items': items, 'line': line})
+                n_inline = len(items)
+            items.extend(self.body(case=True))
+            group['cases'].append({'label': label, 'items': items, 'line': line, 'inline': n_inline})
+        return self.split_tail(group)
+
+    @staticmethod
+    def split_tail(group):
+        """Ramas de una línea («**→ Versión X** · …») sin convergencia: si todas las hermanas
+        son solo esa línea, lo que va detrás de la última es común, no de esa versión."""
+        cases = group['cases']
+        if group.get('converge') or not cases:
+            return group
+        last = cases[-1]
+        if not last.get('inline') or len(last['items']) <= last['inline']:
+            return group
+        if len(cases) == 1:
+            # una sola rama («Solo si…»): lo de detrás es suyo, salvo el CG (tiene su propia condición)
+            cut = next((i for i, it in enumerate(last['items']) if it['kind'] == 'cg'), None)
+            if cut is not None:
+                group['after'] = last['items'][cut:]
+                last['items'] = last['items'][:cut]
+            return group
+        if any(not c.get('inline') or len(c['items']) > c['inline'] for c in cases[:-1]):
+            return group
+        group['after'] = last['items'][last['inline']:]
+        last['items'] = last['items'][:last['inline']]
         return group
 
     def inline_content(self, rest, line):

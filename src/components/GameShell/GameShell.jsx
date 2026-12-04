@@ -15,6 +15,9 @@ const PATHS = {
   insta: <><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><path d="M17.5 6.5h.01" /></>,
   home: <><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /><path d="M9 22V12h6v10" /></>,
   down: <path d="M6 9l6 6 6-6" />,
+  expand: <><path d="M15 3h6v6" /><path d="M9 21H3v-6" /><path d="M21 3l-7 7" /><path d="M3 21l7-7" /></>,
+  shrink: <><path d="M4 14h6v6" /><path d="M20 10h-6V4" /><path d="M14 10l7-7" /><path d="M3 21l7-7" /></>,
+  users: <><circle cx="8.5" cy="8.5" r="3.2" /><circle cx="16.5" cy="9.5" r="2.6" /><path d="M2.5 20c.8-3.6 3.4-5.4 6-5.4s5.2 1.8 6 5.4" /></>,
 }
 function Icon({ name }) {
   return <svg viewBox="0 0 24 24" aria-hidden="true" className={styles.icon}>{PATHS[name]}</svg>
@@ -61,7 +64,7 @@ function Panel({ title, kicker, onClose, children }) {
  */
 export default function GameShell({
   layout, protagonistId, title, partNow, partTotal, lazos, images, multi, panel, setPanel,
-  onNav, onSwitch, settings, book, children, overlays,
+  onNav, onSwitch, settings, book, children, overlays, onExpand, onShrink,
 }) {
   const r = routeOf(protagonistId)
   const photo = `/assets/avatars/${r === ROUTE.ayla ? 'isa' : 'sara'}.webp`
@@ -76,7 +79,42 @@ export default function GameShell({
   )
   const part = partTotal > 1 && partNow > 0
 
-  if (layout === 'landscape') return <div className={`route-themed ${styles.full}`} style={r.vars}>{children}{overlays}</div>
+  if (layout === 'landscape') {
+    // Escena a pantalla completa; los botones esenciales, en el margen izquierdo y en el superior
+    const rail = (label, icon, onClick, on) => (
+      <button aria-label={label} title={label} aria-expanded={on} onClick={(e) => { e.stopPropagation(); onClick() }}>
+        <Icon name={icon} /><span>{label}</span>
+      </button>
+    )
+    return (
+      <div className={`route-themed edel-cursor ${styles.imm}`} style={r.vars}>
+        <header className={styles.immTop}>
+          <span className={`alt-inline ${styles.immLogo}`}><span className="edel-neon">EDEL</span><span className="alt-mini">alt.</span></span>
+          <span className={styles.immTitle}><b>{title}</b>{part && <small>Parte {partNow} de {partTotal}</small>}</span>
+          <span className={styles.immChips}>
+            {lazos !== null && <span><i style={{ color: '#ff6fae' }}>♥</i> {lazos}%</span>}
+            {images && <span><i style={{ color: 'var(--acc-t)' }}>✦</i> {images}</span>}
+            <span className={styles.immPlayer}><img src={photo} alt="" />{r.player}</span>
+          </span>
+        </header>
+        <nav className={styles.immRail} aria-label="Acciones">
+          {multi ? rail('Sala', 'users', () => go('multiRoom')) : rail('Episodios', 'list', () => go('episodeList'))}
+          {rail('Saltar', 'book', () => toggle('book'), panel === 'book')}
+          {rail('Ajustes', 'gear', () => toggle('settings'), panel === 'settings')}
+          {rail('Galería', 'image', () => go('gallery'))}
+          {rail('Personajes', 'person', () => go('characters'))}
+          <span className={styles.immGap} />
+          {onShrink && rail('Reducir', 'shrink', onShrink)}
+          {rail('Menú', 'home', () => go('lobby'))}
+        </nav>
+        <main className={styles.immStage}>
+          {children}
+          {panels}
+        </main>
+        {overlays}
+      </div>
+    )
+  }
 
   if (layout === 'portrait') {
     return (
@@ -117,6 +155,7 @@ export default function GameShell({
   return (
     <div className={`route-themed edel-cursor ${styles.desk}`} style={r.vars}>
       <div className="edel-stars" style={{ opacity: 0.35 }} />
+      <div className={styles.deskInner}>
       <div className={styles.logo}><AltLogo size={68} as="div" /></div>
       <div className={`edel-panel edel-hud ${styles.player}`}>
         <div className={styles.playerRow}>
@@ -145,7 +184,14 @@ export default function GameShell({
       <main className={styles.stage}>
         <div className={styles.scaled}>{children}</div>
         {panels}
+        {onExpand && (
+          <button className={styles.expandBtn} title="Agrandar la pantalla de juego" aria-label="Agrandar la pantalla de juego"
+            onClick={(e) => { e.stopPropagation(); onExpand() }}>
+            <Icon name="expand" />Agrandar
+          </button>
+        )}
       </main>
+      </div>
       <footer className={styles.foot}>
         <PoweredBy style={{ margin: 0 }} />
         <nav aria-label="Pie">

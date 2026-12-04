@@ -27,6 +27,32 @@ ANCHORS = {'sol': ['luna', 'ethan', 'frey'], 'ayl': ['xavier', 'lydia', 'ethan']
 ANCHOR_NAMES = ['luna', 'ethan', 'frey', 'xavier', 'lydia']
 
 # Fondos que el guion nombra distinto a los del repo
+# CG de los finales: quién lo consigue y con qué ancla
+def _anc(p, a):
+    return f"anc('{p}') === {('null' if a is None else repr(a))}"
+CG_COND = {
+    'final_neutro_soledad_1': ('sol', 'true'),
+    'final_neutro_ayla_1': ('ayl', 'true'),
+    'final_bueno_soledad_1': ('sol', _anc('sol', 'luna')),
+    'final_bueno_soledad_2': ('sol', _anc('sol', 'ethan')),
+    'final_bueno_soledad_3': ('sol', _anc('sol', 'frey')),
+    'final_bueno_soledad_bonus': ('sol', 'true'),
+    'final_bueno_ayla_bonus': ('ayl', 'true'),
+    'final_bueno_ayla_1': ('ayl', _anc('ayl', 'xavier')),
+    'final_bueno_ayla_2': ('ayl', _anc('ayl', 'lydia')),
+    'final_bueno_ayla_3': ('ayl', _anc('ayl', 'ethan')),
+    'final_bueno_soledad_boda': ('sol', 'true'),
+    'final_bueno_ayla_boda': ('ayl', 'true'),
+    'final_malo_soledad_1': ('sol', _anc('sol', 'luna')),
+    'final_malo_soledad_2': ('sol', _anc('sol', 'ethan')),
+    'final_malo_soledad_3': ('sol', _anc('sol', 'frey')),
+    'final_malo_soledad_4': ('sol', _anc('sol', None)),
+    'final_malo_ayla_1': ('ayl', _anc('ayl', 'xavier')),
+    'final_malo_ayla_2': ('ayl', _anc('ayl', 'lydia')),
+    'final_malo_ayla_3': ('ayl', _anc('ayl', 'ethan')),
+    'final_malo_ayla_4': ('ayl', _anc('ayl', None)),
+}
+
 BG_ALIAS = {
     'lotus_cafeteria': 'cafeteria_Lotus',
     'habitacion_soledad_noche': 'habitacion_Soledad_noche',
@@ -360,10 +386,32 @@ class Builder:
             if b:
                 nd['background'] = b
             return self.seq([nd], cont)
-        if k in ('note', 'sub', 'cg'):
+        if k == 'cg':
+            return self.cg(it, cont)
+        if k in ('note', 'sub'):
             return cont
         warn(f'{self.file_key}:{line + 1}: elemento sin tratar: {k}')
         return cont
+
+    def cg(self, it, cont):
+        """★ Desbloquea CG: cada jugadora consigue la suya (y la de su ancla, si depende de ella)."""
+        cases = []
+        for cid in [x['id'] for x in it['ids']]:
+            if cid not in CG_COND:
+                warn(f'{self.file_key}: CG sin condición: {cid}')
+                continue
+            who, cond = CG_COND[cid]
+            if who != self.me:
+                continue
+            nd = self.add({'type': 'narration', 'character': None, 'plain': True,
+                           'text': '✦ Has desbloqueado una imagen para la galería ✦',
+                           'unlockImage': cid, 'next': cont})
+            cases.append({'if': cond, 'next': nd})
+        if not cases:
+            return cont
+        if len(cases) == 1 and cases[0]['if'] == 'true':
+            return cases[0]['next']
+        return self.add({'type': 'cond', 'cases': cases, 'else': cont})
 
     def dialogue(self, it):
         name = it['name']

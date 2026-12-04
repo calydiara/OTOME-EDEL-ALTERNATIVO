@@ -5,7 +5,7 @@ import Background from '../../components/Background/Background'
 import CharacterSprite from '../../components/CharacterSprite/CharacterSprite'
 import DialogueBox from '../../components/DialogueBox/DialogueBox'
 import ThoughtBox from '../../components/ThoughtBox/ThoughtBox'
-import { useMobileLandscape, useMobilePortrait } from '../../hooks/useMobileLandscape'
+import { useImmersive, useMobileLandscape, useMobilePortrait } from '../../hooks/useMobileLandscape'
 import ChoicePanel from '../../components/ChoicePanel/ChoicePanel'
 import AffinityMeter from '../../components/AffinityMeter/AffinityMeter'
 import SpecialNotice from '../../components/SpecialNotice/SpecialNotice'
@@ -38,9 +38,13 @@ export default function GameScreen() {
   const imageReveal        = useGameStore((s) => s.imageReveal)
   // Orientación del recuerdo que se muestra (vertical u horizontal), para elegir el diseño de la tarjeta
   const [revealPortrait, setRevealPortrait] = useState(false)
-  const mobile = useMobileLandscape()
+  // «mobile»: disposición inmersiva (móvil en horizontal o escritorio agrandado)
+  const mobile = useImmersive()
+  const phoneLandscape = useMobileLandscape()
   const portraitPhone = useMobilePortrait()
   const layout = mobile ? 'landscape' : portraitPhone ? 'portrait' : 'desktop'
+  const expanded = useGameStore((s) => s.expanded)
+  const setExpanded = useGameStore((s) => s.setExpanded)
   const currentScreen = useGameStore((s) => s.currentScreen)
   useEffect(() => {
     const meta = imageReveal && imageReveal !== 'cg_bloqueado' ? getGalleryImage(imageReveal) : null
@@ -387,7 +391,7 @@ export default function GameScreen() {
       <div className={styles.ui}>
 
         {/* ── Hamburger (top-left) ──────────────────────────── */}
-        {layout === 'landscape' && <button
+        {false && <button
           className={styles.hamburgerBtn}
           title="Menú"
           aria-label="Menú"
@@ -399,7 +403,7 @@ export default function GameScreen() {
         </button>}
 
         {/* ── Título centrado (top-center) ──────────────────── */}
-        {layout === 'landscape' && <p className={styles.gameTitle}>EDEL</p>}
+        
 
         {/* ── Icono de llamada/chat persistente (líneas propias intermedias) ─ */}
         {phoneCallActive && !isPhone && (
@@ -654,6 +658,8 @@ export default function GameScreen() {
       partNow={here + 1} partTotal={parts.length} lazos={lazos} images={images} multi={multi}
       panel={panel} setPanel={setPanel} onNav={handleNavClick} onSwitch={() => { setPanel(null); setConfirmMenu('switch') }}
       settings={settings} book={bookList} overlays={overlays}
+      onExpand={layout === 'desktop' ? () => setExpanded(true) : null}
+      onShrink={layout === 'landscape' && expanded && !phoneLandscape ? () => setExpanded(false) : null}
     >
       {stage}
     </GameShell>

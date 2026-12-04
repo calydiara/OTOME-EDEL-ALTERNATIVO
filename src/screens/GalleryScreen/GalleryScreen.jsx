@@ -1,10 +1,11 @@
 import { useState } from 'react'
 import { useGameStore } from '../../store/gameStore'
-import { episodesOf, getEpisodeLabel } from '../../constants/episodes'
+import { galleryEpisodesOf, getEpisodeLabel, isMultiOnly } from '../../constants/episodes'
 import { GALLERY_IMAGES } from '../../constants/galleryImages'
 import { routeOf } from '../../constants/theme'
 import { LockIcon, Spark } from '../../components/Edel/Edel'
 import { RouteScreen, RouteTabs, usePlayEpisode, useRouteId } from '../../components/RouteScreen'
+import { usePortraitMenu } from '../../hooks/useMobileLandscape'
 
 const ui = (o) => ({ fontFamily: "'Nunito', sans-serif", fontWeight: 800, ...o })
 const overlay = { position: 'absolute', inset: 0, zIndex: 30, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', background: 'radial-gradient(90% 80% at 50% 50%, rgba(37,38,90,.75), rgba(14,14,40,.95))', color: '#f4efff' }
@@ -12,6 +13,7 @@ const overlay = { position: 'absolute', inset: 0, zIndex: 30, display: 'flex', f
 export default function GalleryScreen() {
   const id = useRouteId()
   const play = usePlayEpisode()
+  const P = usePortraitMenu()
   const unlocked = useGameStore((s) => s.unlockedImages[id]) ?? []
   const counts = useGameStore((s) => s.episodePlayCounts[id]) ?? {}
   const [viewing, setViewing] = useState(null)
@@ -20,11 +22,11 @@ export default function GalleryScreen() {
   return (
     <>
       <RouteScreen active="gallery">
-        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-          <h2 className="alt-h2" style={{ fontSize: 42, textShadow: '0 0 22px rgba(var(--acc-rgb),.45)' }}>Mis imágenes <span style={{ fontFamily: "'Caveat', cursive", fontSize: 30, color: 'var(--acc-t)', textShadow: 'none' }}>· Ruta de {routeOf(id).player}</span></h2>
+        <div style={{ display: 'flex', flexDirection: P ? 'column' : 'row', alignItems: P ? 'stretch' : 'center', gap: P ? 8 : 0, justifyContent: 'space-between' }}>
+          <h2 className="alt-h2" style={{ fontSize: P ? 30 : 42, textShadow: '0 0 22px rgba(var(--acc-rgb),.45)' }}>Mis imágenes <span style={{ fontFamily: "'Caveat', cursive", fontSize: 30, color: 'var(--acc-t)', textShadow: 'none' }}>· Ruta de {routeOf(id).player}</span></h2>
           <RouteTabs />
         </div>
-        {episodesOf(id).filter((ep) => GALLERY_IMAGES.some((g) => g.episode === ep && g.routes.includes(id))).map((ep) => {
+        {galleryEpisodesOf(id).filter((ep) => GALLERY_IMAGES.some((g) => g.episode === ep && g.routes.includes(id))).map((ep) => {
           const items = GALLERY_IMAGES.filter((g) => g.episode === ep && g.routes.includes(id))
           const got = items.filter((g) => unlocked.includes(g.id)).length
           const n = counts[ep] ?? 0
@@ -35,18 +37,18 @@ export default function GalleryScreen() {
                 <span style={ui({ padding: '8px 14px', border: `1.5px solid ${got ? '#cfb2ff' : 'rgba(var(--acc-rgb),.45)'}`, color: got ? '#cfb2ff' : '#8f8bb8', fontSize: 14 })}>{got} / {items.length}</span>
               </div>
               <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', marginTop: 26 }}>
-                <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: 34 }}>
+                <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: P ? 18 : 34 }}>
                   {items.map((g, i) => {
                     const rot = { transform: `rotate(${i % 2 ? 3 : -3}deg)` }
                     return unlocked.includes(g.id) ? (
                       <button key={g.id} onClick={() => setViewing(g)} aria-label={g.title}
                         style={{ ...rot, background: '#fff', padding: '12px 12px 10px', borderRadius: 4, boxShadow: '0 14px 34px rgba(120,30,90,.3)' }}>
-                        <img src={`/assets/gallery/${g.file}`} alt="" style={{ display: 'block', width: 220, height: 260, objectFit: 'cover', objectPosition: '50% 20%' }} />
+                        <img src={`/assets/gallery/${g.file}`} alt="" style={{ display: 'block', width: P ? 150 : 220, height: P ? 180 : 260, objectFit: 'cover', objectPosition: '50% 20%' }} />
                         <span style={{ display: 'block', marginTop: 6, fontFamily: "'Caveat', cursive", fontWeight: 700, fontSize: 22, color: '#2b2a62' }}>{g.title}</span>
                       </button>
                     ) : (
                       <button key={g.id} onClick={() => setLocked(true)} aria-label="Imagen no conseguida"
-                        style={{ ...rot, position: 'relative', width: 176, height: 224, background: 'linear-gradient(160deg, rgba(52,51,109,.9), rgba(30,30,72,.95))', border: '1.5px solid rgba(var(--acc-rgb),.45)', boxShadow: '0 12px 28px rgba(0,0,0,.35)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                        style={{ ...rot, position: 'relative', width: P ? 150 : 176, height: P ? 190 : 224, background: 'linear-gradient(160deg, rgba(52,51,109,.9), rgba(30,30,72,.95))', border: '1.5px solid rgba(var(--acc-rgb),.45)', boxShadow: '0 12px 28px rgba(0,0,0,.35)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                         <Spark size={18} color="var(--acc)" glow={false} style={{ position: 'absolute', top: 16, left: 18, opacity: 0.6 }} />
                         <Spark size={22} color="#cfb2ff" glow={false} style={{ position: 'absolute', bottom: 18, right: 20, opacity: 0.5 }} />
                         <LockIcon size={40} stroke="var(--acc)" width={1.6} />
@@ -54,7 +56,9 @@ export default function GalleryScreen() {
                     )
                   })}
                 </div>
-                <button className={n ? 'edel-btn' : 'edel-ghost'} style={{ marginTop: 24, padding: '14px 36px', fontSize: 16 }} onClick={() => play(ep)}>{n ? 'Volver a jugar el episodio' : 'Jugar episodio'}</button>
+                {isMultiOnly(ep)
+                  ? <div style={ui({ marginTop: 24, fontSize: 15, color: '#cfb2ff' })}>Se juega en multijugador, desde una sala</div>
+                  : <button className={n ? 'edel-btn' : 'edel-ghost'} style={{ marginTop: 24, padding: '14px 36px', fontSize: 16 }} onClick={() => play(ep)}>{n ? 'Volver a jugar el episodio' : 'Jugar episodio'}</button>}
                 <div style={{ marginTop: 10, fontSize: 15, color: '#c9c3e6' }}>Episodio jugado <b style={{ color: '#cfb2ff' }}>{n} {n === 1 ? 'vez' : 'veces'}</b></div>
               </div>
             </section>
@@ -63,13 +67,13 @@ export default function GalleryScreen() {
       </RouteScreen>
       {viewing && (
         <div style={overlay} onClick={() => setViewing(null)} role="dialog" aria-label={viewing.title}>
-          <img src={`/assets/gallery/${viewing.file}`} alt={viewing.title} style={{ maxWidth: 1100, maxHeight: 680, border: '10px solid #fff', boxShadow: '0 30px 80px rgba(0,0,0,.6)' }} />
+          <img src={`/assets/gallery/${viewing.file}`} alt={viewing.title} style={{ maxWidth: P ? '92%' : 1100, maxHeight: P ? '78%' : 680, border: P ? '6px solid #fff' : '10px solid #fff', boxShadow: '0 30px 80px rgba(0,0,0,.6)' }} />
           <p style={ui({ marginTop: 14, fontSize: 13, color: '#c9c3e6' })}>{viewing.title} · {viewing.subtitle} — toca para cerrar</p>
         </div>
       )}
       {locked && (
         <div style={overlay} role="dialog" aria-label="Imagen no conseguida">
-          <div className="edel-panel edel-hud" style={{ width: 560, height: 338, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 14, textAlign: 'center' }}>
+          <div className="edel-panel edel-hud" style={{ width: P ? 360 : 560, height: P ? 300 : 338, padding: P ? 18 : 0, boxSizing: 'border-box', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 14, textAlign: 'center' }}>
             <div style={{ width: 78, height: 78, display: 'flex', alignItems: 'center', justifyContent: 'center', border: '1.5px solid rgba(255,95,208,.45)', background: 'rgba(255,95,208,.08)' }}><LockIcon stroke="#ff5fd0" /></div>
             <div style={{ fontFamily: "'Cormorant Garamond', serif", fontWeight: 700, fontSize: 30 }}>Imagen no conseguida</div>
             <div style={{ fontFamily: "'Nunito', sans-serif", fontSize: 14, color: '#c9c3e6', maxWidth: 380 }}>Esta vez la historia fue por otro lado y la imagen se quedó sin hacer.</div>

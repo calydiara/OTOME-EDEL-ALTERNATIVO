@@ -80,3 +80,8 @@
   transition: color 0.2s;
 }
 .change:hover { color: #f4efff; }
+
+/* Móvil en vertical */
+:global([data-pmenu]) .content { padding: 70px 20px 0; }
+:global([data-pmenu]) .title { font-size: 76px; }
+:global([data-pmenu]) .buttons { flex-direction: column; align-items: stretch; width: 100%; }

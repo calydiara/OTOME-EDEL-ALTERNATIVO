@@ -146,6 +146,17 @@ export const useGameStore = create((set, get) => ({
   gameMode: 'solo',
   setGameMode: (mode) => set({ gameMode: mode }),
 
+  // ── Pantalla de juego agrandada (solo escritorio) ───────────
+  // La escena ocupa toda la ventana (y, si el navegador deja, pantalla completa)
+  expanded: false,
+  setExpanded: (on) => {
+    set({ expanded: on })
+    const d = typeof document !== 'undefined' ? document : null
+    if (!d) return
+    if (on && !d.fullscreenElement) d.documentElement.requestFullscreen?.().catch(() => {})
+    if (!on && d.fullscreenElement) d.exitFullscreen?.().catch(() => {})
+  },
+
   // ── Audio ───────────────────────────────────────────────────
   volume: 0.45,
   setVolume: (v) => set({ volume: Math.max(0, Math.min(1, v)) }),

@@ -10,6 +10,10 @@ export const FINAL_3_ID = 5.3          // capítulo 3 «El regreso» (bueno, neu
 export const AVAILABLE_EPISODES = [SPECIAL_4_ID, SPECIAL_29N_ID, RUTA_APROBADO_ID, FINAL_1_ID, FINAL_2_ID, FINAL_3_ID]
 export const LATEST_EPISODE = RUTA_APROBADO_ID
 
+/** Episodios con galería de una ruta, también los que solo se juegan en multijugador. */
+export const galleryEpisodesOf = (protagonistId) => AVAILABLE_EPISODES.filter((ep) => EPISODES[ep].firstScene[protagonistId])
+export const isMultiOnly = (ep) => !EPISODES[ep]?.modes.includes('solo')
+
 /** Episodios que tiene una ruta (no todos están en las dos). */
 export const episodesOf = (protagonistId) => AVAILABLE_EPISODES.filter((ep) => EPISODES[ep].firstScene[protagonistId] && EPISODES[ep].modes.includes('solo'))
 
