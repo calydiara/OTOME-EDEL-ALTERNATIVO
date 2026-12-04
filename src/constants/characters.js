@@ -292,6 +292,19 @@ export const NPC_CHARACTERS = [
     expressions: ['neutral'],
     hideFromList: true,
   },
+  // Episodio final
+  {
+    id: 'henrik',
+    name: 'Henrik',
+    role: 'Padre de Ayla',
+    avatar: '/assets/sprites/henrik/arc1.webp',
+    color: 'var(--color-ayla)',
+    expressions: ['neutral', 'happy', 'sad'],
+    hideFromList: true,
+  },
+  { id: 'clara', name: 'Clara', role: 'Desaparecida', avatar: '/assets/sprites/silueta_mujer/arc1.webp', spriteDir: 'silueta_mujer', color: 'var(--color-ayla)', expressions: ['neutral'], hideFromList: true },
+  { id: 'atenea', name: 'Atenea', role: 'IA de Astraea', avatar: '/assets/sprites/silueta_mujer/arc1.webp', spriteDir: 'silueta_mujer', color: 'var(--color-grace)', expressions: ['neutral'], hideFromList: true },
+  { id: 'nyx', name: 'Nyx', role: '???', avatar: '/assets/sprites/silueta_mujer/arc1.webp', spriteDir: 'silueta_mujer', color: 'var(--color-grace)', expressions: ['neutral'], hideFromList: true },
   // Cameos de Corazón de Melón (sprites en CDM/<nombre>/, solo arc1)
   { id: 'cdm_castiel', name: 'Castiel', role: 'Cameo', avatar: '/assets/sprites/CDM/castiel/arc1.webp', spriteDir: 'CDM/castiel', color: 'var(--color-policia)', expressions: ['neutral'], hideFromList: true },
   { id: 'cdm_priya', name: 'Priya', role: 'Cameo', avatar: '/assets/sprites/CDM/priya/arc1.webp', spriteDir: 'CDM/priya', color: 'var(--color-policia)', expressions: ['neutral'], hideFromList: true },

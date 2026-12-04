@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { useGameStore } from '../../store/gameStore'
 import { routeOf } from '../../constants/theme'
 import { canAskVote } from '../../utils/routeResolvers'
+import { evalExpr } from '../../multi/final'
 import styles from './ChoicePanel.module.css'
 
 const LETTERS = ['A', 'B', 'C', 'D', 'E']
@@ -52,18 +53,26 @@ export default function ChoicePanel({ choices: allChoices = [], text = null, hea
     <div className={`${styles.panel} ${choices.length > 5 ? styles.compact : ''}`}>
       <p className={styles.decideLabel} style={{ color: route.onDark }}>{heading ?? '¿QUÉ DECIDES?'}{timer > 0 && <b role="timer" style={{ marginLeft: 14, letterSpacing: '0.06em', fontSize: 18, color: left <= 10 ? '#ff8fa3' : '#fff' }}>{Math.floor(left / 60)}:{String(left % 60).padStart(2, '0')}</b>}</p>
       {text && <p className={styles.question}>{text}</p>}
-      {choices.map((choice, i) => (
+      {choices.map((choice, i) => {
+        // Episodio final: opción en gris (p. ej. «Ethan ya se lo ha prometido a Ayla»)
+        const off = !!choice.disabledIf && !!evalExpr(choice.disabledIf, runFlags)
+        return (
         <button
           key={i}
           className={styles.choice}
-          onClick={() => onChoice(choice)}
+          disabled={off}
+          title={off ? choice.disabledLabel : undefined}
+          style={off ? { opacity: 0.45, cursor: 'not-allowed' } : undefined}
+          onClick={() => { if (!off) onChoice(choice) }}
         >
           <span className={styles.letterBadge} style={{ background: route.ink }}>
             {LETTERS[i] ?? String.fromCharCode(65 + i)}
           </span>
           {choice.label}
+          {off && choice.disabledLabel && <em style={{ display: 'block', fontSize: '0.8em', marginTop: 4 }}>{choice.disabledLabel}</em>}
         </button>
-      ))}
+        )
+      })}
     </div>
   )
 }

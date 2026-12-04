@@ -28,7 +28,7 @@ export const otherRoute = (id) => (id === 'soledad' ? 'ayla' : 'soledad')
 
 // Lo común a las dos: gana siempre la versión más alta (v); si empatan, el id menor
 const SHARED = { v: 0, by: '', owner: null, pick: null, ep: 4.5, run: null }
-const PROGRESS = { run: null, inGame: false, ended: false, reach: 0, picks: {} }
+const PROGRESS = { run: null, inGame: false, ended: false, reach: 0, picks: {}, pos: 0, file: null, flags: null }
 const EMPTY = { status: 'off', code: null, me: null, name: '', partner: null, partnerOnline: false, shared: SHARED, progress: PROGRESS }
 
 export const useRoom = create(() => EMPTY)

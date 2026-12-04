@@ -23,8 +23,20 @@ function usePulse(id) {
  * Al cambiar, el corazón enseña el cambio (+3, −1,5…); si no, la afinidad.
  */
 export default function LoveMeter({ characterId }) {
+  // Episodio final: afinidad de 0 a 100 por protagonista (sol_af_<id> / ayl_af_<id>)
+  const finalKey = useGameStore((s) => (s.sceneId?.startsWith('epf_') && characterId
+    ? `${s.protagonistId === 'ayla' ? 'ayl' : 'sol'}_af_${characterId === 'noa' ? 'noah' : characterId}` : null))
+  const finalValue = useGameStore((s) => (finalKey ? s.runFlags[finalKey] : undefined))
   const value = useGameStore((s) => shownAffinity(s.runFlags[`af_${characterId}`]))
-  const pulse = usePulse(characterId)
+  const pulse = usePulse(characterId === 'noa' ? 'noah' : characterId)
+  if (finalKey) {
+    if (finalValue === undefined) return null
+    const v = Math.max(0, Math.min(100, Math.round(finalValue ?? 0)))
+    return (
+      <LoveTube level={v} label={pulse ? (pulse.d > 0 ? `+${pulse.d}` : `−${Math.abs(pulse.d)}`) : String(v)}
+        bumpKey={pulse?.tick ?? null} ariaLabel={`Afinidad con ${characterName(characterId)}`} />
+    )
+  }
   if (!characterId || !INCLINATION[characterId]) return null
   return (
     <LoveTube

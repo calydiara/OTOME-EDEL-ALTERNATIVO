@@ -4,6 +4,7 @@ import { loadScene, findNode } from '../utils/sceneLoader'
 import { resolveJumpState } from '../utils/sceneJump'
 import { resolveRoute, resolveVariant, runSetup, scoringEffects, tokenValues } from '../utils/routeResolvers'
 import { NPC_CHARACTERS, PROTAGONISTS } from '../constants/characters'
+import { evalExpr, loadState, mergePartner, resolveKey, saveState } from '../multi/final'
 
 /** Nombre corto de un personaje para los textos con marcadores ({llamante}…). */
 const SHORT_NAME = { xavier: 'Xavier' }
@@ -23,6 +24,8 @@ export function characterName(id) {
 function fillFlags(node) {
   if (!node) return node
   const flags = useGameStore.getState().runFlags
+  // Episodio final: el personaje que habla sale de un flag (el lazo de la escena)
+  if (node.characterFlag) node = { ...node, character: flags[node.characterFlag] ?? null }
   if (node.variants) node = { ...node, text: resolveVariant(node, flags) }
   if (node.characterRole || node.activeRole) {
     node = { ...node }
@@ -45,11 +48,81 @@ function fillFlags(node) {
   }
 }
 
-/** Cambios de afinidad (af_<id>) que hay en un objeto de flags sumados. */
+/** Cambios de afinidad (af_<id>, o sol_af_<id> / ayl_af_<id> en el final) que hay en un objeto de flags sumados. */
 function affinityDeltas(increment = {}) {
   const d = {}
-  for (const [k, v] of Object.entries(increment)) if (k.startsWith('af_')) d[k.slice(3)] = v
+  const mine = { soledad: 'sol_af_', ayla: 'ayl_af_' }[useGameStore.getState().protagonistId]
+  for (const [k, v] of Object.entries(increment)) {
+    if (k.startsWith('af_')) d[k.slice(3)] = v
+    else if (mine && k.startsWith(mine)) d[k.slice(mine.length)] = v
+  }
   return d
+}
+
+/** Sumas de un `increment` (claves con plantilla {@anc} incluidas) sobre los flags actuales. */
+function sumIncrement(increment) {
+  const flags = useGameStore.getState().runFlags
+  const sums = {}
+  const applied = {}
+  for (const [raw, d] of Object.entries(increment)) {
+    const k = resolveKey(raw, flags)
+    if (!k) continue
+    sums[k] = (flags[k] ?? 0) + d
+    applied[k] = d
+  }
+  return { sums, applied }
+}
+
+/** Valores calculados de un nodo/opción `expr` ({ clave: expresión }) con los flags actuales. */
+function exprValues(expr) {
+  const flags = useGameStore.getState().runFlags
+  const out = {}
+  for (const [k, e] of Object.entries(expr)) {
+    const v = evalExpr(e, flags)
+    out[k] = v === undefined ? null : v
+  }
+  return out
+}
+
+/** Nodos sin pantalla del episodio final (cond, set, state). Devuelve el siguiente id o undefined. */
+function runFinalNode(node, protagonistId) {
+  const g = useGameStore.getState()
+  if (node.type === 'cond') {
+    const hit = (node.cases ?? []).find((c) => evalExpr(c.if, g.runFlags))
+    return hit ? hit.next : node.else
+  }
+  if (node.type === 'set') {
+    if (node.set) g.setRunFlags(node.set)
+    if (node.increment) g.setRunFlags(sumIncrement(node.increment).sums)
+    if (node.expr) g.setRunFlags(exprValues(node.expr))
+    return node.next
+  }
+  if (node.type === 'state') {
+    if (node.op === 'save') saveState(protagonistId, g.runFlags)
+    else {
+      const saved = node.op === 'load' ? loadState(protagonistId) : null
+      useGameStore.setState({ runFlags: saved ? { ...saved, _nosave: false } : { ...(node.defaults ?? {}), _nosave: node.op === 'load' } })
+      mergePartner()
+    }
+    return node.next
+  }
+  return undefined
+}
+const FINAL_TYPES = new Set(['cond', 'set', 'state', 'goto'])
+
+/** Desde un nodo, pasa los nodos sin pantalla del final. Devuelve el nodo a mostrar, o null si cambia de escena. */
+function settleFinal(scene, node, protagonistId) {
+  let guard = 0
+  while (node && FINAL_TYPES.has(node.type) && guard++ < 200) {
+    if (node.type === 'goto') {
+      const g = useGameStore.getState()
+      if (node.node) g.setPendingNode(node.node)
+      g.setScene(node.scene)
+      return null
+    }
+    node = findNode(scene, runFinalNode(node, protagonistId))
+  }
+  return node
 }
 
 export function useScene(sceneId) {
@@ -82,6 +155,7 @@ export function useScene(sceneId) {
   const setSpriteOpacity         = useGameStore((s) => s.setSpriteOpacity)
   const clearImageReveal         = useGameStore((s) => s.clearImageReveal)
   const clearPendingNode         = useGameStore((s) => s.clearPendingNode)
+  const setPendingNode           = useGameStore((s) => s.setPendingNode)
   const setLovePulse             = useGameStore((s) => s.setLovePulse)
   // Nodos con efecto fijo al mostrarse (increment) ya aplicados en esta escena
   const appliedRef = useRef(new Set())
@@ -125,10 +199,12 @@ export function useScene(sceneId) {
         if (pendingId) clearPendingNode()
         if (startNode) {
           applyJumpState(data, pendingId)
-          setCurrentNode(startNode)
+          setCurrentNode(fillFlags(settleFinal(data, startNode, useGameStore.getState().protagonistId)))
         } else {
-          setCurrentNode(data.nodes[0] ?? null)
           setBackground(data.background ?? null)
+          const first = settleFinal(data, data.nodes[0] ?? null, useGameStore.getState().protagonistId)
+          if (first === null && data.nodes[0]) return   // cambia de escena
+          setCurrentNode(fillFlags(first))
         }
         setLoading(false)
       })
@@ -178,11 +254,9 @@ export function useScene(sceneId) {
     // Efecto fijo al mostrarse el nodo (p. ej. la afinidad del «calladita»), una sola vez
     if (currentNode?.increment && currentNode.type !== 'choice' && !appliedRef.current.has(currentNode.id)) {
       appliedRef.current.add(currentNode.id)
-      const flags = useGameStore.getState().runFlags
-      const sums = {}
-      for (const [k, d] of Object.entries(currentNode.increment)) sums[k] = (flags[k] ?? 0) + d
+      const { sums, applied } = sumIncrement(currentNode.increment)
       setRunFlags(sums)
-      setLovePulse(affinityDeltas(currentNode.increment))
+      setLovePulse(affinityDeltas(applied))
     }
     // Cameos que han salido (el resumen final solo enseña los que has visto)
     for (const id of [currentNode?.character, currentNode?.activeCharacter]) {
@@ -243,8 +317,18 @@ export function useScene(sceneId) {
       // { type: 'route', by: 'leader' | 'tier' | 'caller' | 'other', branches: { clave: nodo } }
       // Nodo "setup": calcula quién ocupa un papel (llamante, mesa electoral…) y sigue
       let guard = 0
-      while (next && (next.type === 'check' || next.type === 'route' || next.type === 'setup') && guard++ < 30) {
+      while (next && (next.type === 'check' || next.type === 'route' || next.type === 'setup' || FINAL_TYPES.has(next.type)) && guard++ < 200) {
         const flags = useGameStore.getState().runFlags
+        if (next.type === 'goto') {
+          // Cambio de escena (capítulo 3: el final que toca, o el salto del bueno al neutro)
+          if (next.node) setPendingNode(next.node)
+          setSceneId(next.scene)
+          return
+        }
+        if (FINAL_TYPES.has(next.type)) {
+          next = findNode(scene, runFinalNode(next, protagonistId))
+          continue
+        }
         if (next.type === 'setup') {
           const present = (next.present ?? []).map((p) => (p.startsWith('role:') ? flags[`role_${p.slice(5)}`] : p))
           setRunFlags(runSetup(next.setup, flags, scene.engine, { present, deltas: useGameStore.getState().lovePulse?.deltas }))
@@ -276,7 +360,7 @@ export function useScene(sceneId) {
 
       setCurrentNode(fillFlags(next))
     },
-    [scene, currentNode, setSceneId, protagonistId, setRunFlags],
+    [scene, currentNode, setSceneId, protagonistId, setRunFlags, setPendingNode],
   )
 
   const makeChoice = useCallback(
@@ -284,13 +368,13 @@ export function useScene(sceneId) {
       if (choice.set) setRunFlags(choice.set)
       // increment: suma a contadores de la partida (p. ej. aciertos de un test)
       if (choice.increment) {
-        const flags = useGameStore.getState().runFlags
-        const sums = {}
-        for (const [k, d] of Object.entries(choice.increment)) sums[k] = (flags[k] ?? 0) + d
+        const { sums, applied } = sumIncrement(choice.increment)
         setRunFlags(sums)
-        const d = affinityDeltas(choice.increment)
+        const d = affinityDeltas(applied)
         if (Object.keys(d).length) setLovePulse(d)
       }
+      // expr: valores calculados (episodio final: el ancla aguanta o no)
+      if (choice.expr) setRunFlags(exprValues(choice.expr))
       // party: respuesta que puntúa (especial 29N): +2 al partido y afinidad con todos
       if (choice.party && currentNode?.scoring) {
         const flags = useGameStore.getState().runFlags

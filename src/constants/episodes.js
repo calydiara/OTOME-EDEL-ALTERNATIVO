@@ -4,11 +4,14 @@
 export const SPECIAL_4_ID = 4.5        // «Cuarta Pared»
 export const SPECIAL_29N_ID = 4.8      // «Domingo 29N»
 export const RUTA_APROBADO_ID = 4.9    // «Ruta al Aprobado» (solo ruta de Sara)
-export const AVAILABLE_EPISODES = [SPECIAL_4_ID, SPECIAL_29N_ID, RUTA_APROBADO_ID]
+export const FINAL_1_ID = 5.1          // Episodio final multijugador · capítulo 1 «La llamada»
+export const FINAL_2_ID = 5.2          // capítulo 2 «La cueva»
+export const FINAL_3_ID = 5.3          // capítulo 3 «El regreso» (bueno, neutro o malo)
+export const AVAILABLE_EPISODES = [SPECIAL_4_ID, SPECIAL_29N_ID, RUTA_APROBADO_ID, FINAL_1_ID, FINAL_2_ID, FINAL_3_ID]
 export const LATEST_EPISODE = RUTA_APROBADO_ID
 
 /** Episodios que tiene una ruta (no todos están en las dos). */
-export const episodesOf = (protagonistId) => AVAILABLE_EPISODES.filter((ep) => EPISODES[ep].firstScene[protagonistId])
+export const episodesOf = (protagonistId) => AVAILABLE_EPISODES.filter((ep) => EPISODES[ep].firstScene[protagonistId] && EPISODES[ep].modes.includes('solo'))
 
 /** Nombre del episodio: directamente su título. */
 export function getEpisodeLabel(epNum) {
@@ -80,6 +83,51 @@ export const EPISODES = {
       soledad: 'sol_teorico',
     },
   },
+  [FINAL_1_ID]: {
+    title: 'Final · 1. La llamada',
+    special: true,
+    tag: 'Episodio final',
+    published: '04/12/2026',
+    modes: ['multi'],
+    note: 'Episodio final multijugador · capítulo 1 de 3',
+    endSubtitle: 'Continúa en el capítulo 2',
+    finalAffinity: true,
+    synopsis: {
+      soledad: 'Cinco años después, las palabras se me escriben solas en la piel y una desaparecida tiene mi letra en la pared. Esta noche tengo que pedirle a alguien que sea mi ancla.',
+      ayla: 'Cinco años después, cada vez que paro el tiempo me cuesta un mechón, y mi padre sigue atrapado en una hora que no existe. Esta noche tengo que pedirle a alguien que sea mi ancla.',
+    },
+    firstScene: { soledad: 'epf_c1_sol', ayla: 'epf_c1_ayla' },
+  },
+  [FINAL_2_ID]: {
+    title: 'Final · 2. La cueva',
+    special: true,
+    tag: 'Episodio final',
+    published: '04/12/2026',
+    modes: ['multi'],
+    note: 'Episodio final multijugador · capítulo 2 de 3',
+    endSubtitle: 'Continúa en el capítulo 3',
+    finalAffinity: true,
+    synopsis: {
+      soledad: 'Halloween. Bajamos al Infantado y a medianoche tendré que tender la mano. Si mi ancla no me quiere lo bastante, la puerta se lo lleva a él.',
+      ayla: 'Halloween. A medianoche la hora se rompe y alguien tiene que tirar de mí desde fuera del tiempo. Si no me quiere lo bastante, la hora se lo cobra.',
+    },
+    firstScene: { soledad: 'epf_c2_sol', ayla: 'epf_c2_ayla' },
+  },
+  [FINAL_3_ID]: {
+    title: 'Final · 3. El regreso',
+    special: true,
+    tag: 'Episodio final',
+    published: '04/12/2026',
+    modes: ['multi'],
+    note: 'Episodio final multijugador · capítulo 3 de 3 (final bueno, neutro o malo)',
+    endSubtitle: 'Fin',
+    finalAffinity: true,
+    synopsis: {
+      soledad: 'Lo que pasó a medianoche ya no se puede cambiar. Ahora toca volver, o no volver, y ver qué queda de cada uno.',
+      ayla: 'Lo que pasó a medianoche ya no se puede cambiar. Ahora toca volver, o no volver, y ver qué queda de cada uno.',
+    },
+    firstScene: { soledad: 'epf_c3_sol', ayla: 'epf_c3_ayla' },
+  },
 }
 
 export function getFirstScene(epNum, protagonistId) {
@@ -96,6 +144,9 @@ export const EPISODE_COVERS = {
     [SPECIAL_4_ID]: '/assets/backgrounds/piso_franco_dia.webp',
     [SPECIAL_29N_ID]: '/assets/backgrounds/comedor_soledad_dia.webp',
     [RUTA_APROBADO_ID]: '/assets/backgrounds/coche_interior_noche.webp',
+    [FINAL_1_ID]: '/assets/backgrounds/callejones_guadalajara_noche.webp',
+    [FINAL_2_ID]: '/assets/backgrounds/palacio_infantado_patio_noche.webp',
+    [FINAL_3_ID]: '/assets/backgrounds/mirador_guadalajara_noche.webp',
   },
   soledad: {
     [SPECIAL_4_ID]: '/assets/backgrounds/piso_franco_dia.webp',

@@ -24,6 +24,8 @@ import { routeOf } from '../../constants/theme'
 import { PartnerBadge, WaitPanel } from '../../multi/Multi'
 import { pointOf } from '../../multi/sync'
 import { leaveRoom, setProgress, useRoom } from '../../multi/room'
+import { JointReveal, PartnerWait, SyncWait } from '../../multi/FinalPanels'
+import { isFinalScene, mergePartner, publish } from '../../multi/final'
 import GameShell, { BookList } from '../../components/GameShell/GameShell'
 import { loadParts } from '../../utils/parts'
 import { shownAffinity } from '../../utils/routeResolvers'
@@ -109,10 +111,11 @@ export default function GameScreen() {
   // Multijugador: tras decidir se espera a la otra jugadora (wait = { point, choice })
   const multi = useRoom((s) => s.status !== 'off' && !!s.progress.run)
   const [wait, setWait] = useState(null)
+  const [joint, setJoint] = useState(null)   // episodio final: { node, choice } tras una conjunta
 
   const { scene, currentNode, loading, error, advanceTo, makeChoice, jumpToNode } = useScene(sceneId)
   // Lovómetro (especial 29N): medidor del personaje en pantalla y panel de grupo en la cena
-  const hasLovometer = !!EPISODES[selectedEpisode]?.lovometer
+  const hasLovometer = !!(EPISODES[selectedEpisode]?.lovometer || EPISODES[selectedEpisode]?.finalAffinity)
   const isSummary = !loading && currentNode?.type === 'summary'
 
   // Decisiones clave del episodio en curso (saltar a ellas desde el menú ☰)
@@ -158,6 +161,15 @@ export default function GameScreen() {
   }, [layout, currentNode, noticeOk, loading])
 
   const isChoice = !loading && !error && currentNode?.type === 'choice'
+  const isWaitNode = !loading && !error && (currentNode?.type === 'sync' || currentNode?.type === 'partner')
+  const finalEp = isFinalScene(sceneId)
+
+  // Episodio final: se publica dónde estoy y se recogen los flags de la otra
+  const partnerProgress = useRoom((s) => s.partner?.progress)
+  useEffect(() => { if (finalEp) mergePartner() }, [finalEp, partnerProgress])
+  useEffect(() => {
+    if (finalEp && currentNode?.type === 'choice' && currentNode.pos != null) publish(currentNode.pos)
+  }, [finalEp, currentNode])
   const isPhone  = !loading && !error && currentNode?.type === 'phone'
   const isChat   = !loading && !error && currentNode?.type === 'chat'
 
@@ -174,13 +186,13 @@ export default function GameScreen() {
         // Enter o espacio sobre un botón enfocado: lo pulsa, no avanza
         if (e.target instanceof Element && e.target.closest('button, a, input')) return
         e.preventDefault()
-        if (!currentNode || isChoice || wait || imageReveal || confirmMenu || menuOpen || panel || currentNode.type === 'summary') return
+        if (!currentNode || isChoice || isWaitNode || wait || joint || imageReveal || confirmMenu || menuOpen || panel || currentNode.type === 'summary') return
         advanceTo(currentNode.next ?? null)
       }
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
-  }, [currentNode, isChoice, advanceTo, noticeOk, confirmMenu, menuOpen, panel, wait, imageReveal])
+  }, [currentNode, isChoice, isWaitNode, advanceTo, noticeOk, confirmMenu, menuOpen, panel, wait, joint, imageReveal])
 
   if (!noticeOk) {
     return isNpcRoute
@@ -192,11 +204,17 @@ export default function GameScreen() {
 
   function handleNext() {
     if (panel) { setPanel(null); return }
-    if (!currentNode || isChoice || wait || confirmMenu || menuOpen) return
+    if (!currentNode || isChoice || isWaitNode || wait || joint || confirmMenu || menuOpen) return
     advanceTo(currentNode.next ?? null)
   }
 
   function handleChoice(choice) {
+    if (finalEp) {
+      if (currentNode.joint) { setJoint({ node: currentNode, choice }); return }
+      makeChoice(choice)
+      publish(currentNode.pos)
+      return
+    }
     const point = multi ? pointOf(protagonistId, sceneId, currentNode.id) : 0
     if (!point) { makeChoice(choice); return }
     const p = useRoom.getState().progress
@@ -472,7 +490,7 @@ export default function GameScreen() {
         )}
 
         {/* ── Panel de elecciones ───────────────────────────── */}
-        {isChoice && !wait && (
+        {isChoice && !wait && !joint && (
           <div onClick={(e) => e.stopPropagation()}>
             <ChoicePanel
               key={currentNode.id}
@@ -491,6 +509,17 @@ export default function GameScreen() {
 
         {/* ── Multijugador ──────────────────────────────────── */}
         {multi && <PartnerBadge style={layout === 'landscape' ? null : layout === 'portrait' ? { left: 12, top: 46 } : { left: 22 }} />}
+        {isWaitNode && currentNode.type === 'sync' && (
+          <SyncWait key={currentNode.id} node={currentNode} onDone={() => advanceTo(currentNode.next ?? null)} />
+        )}
+        {isWaitNode && currentNode.type === 'partner' && (
+          <PartnerWait key={currentNode.id} node={currentNode}
+            onDone={(letter) => advanceTo(currentNode.branches?.[letter] ?? currentNode.next ?? null)} />
+        )}
+        {joint && (
+          <JointReveal key={joint.node.id} node={joint.node} choice={joint.choice}
+            onContinue={() => { const c = joint.choice; setJoint(null); makeChoice(c); publish(joint.node.pos) }} />
+        )}
         {wait && (
           <WaitPanel key={wait.point} point={wait.point} mine={wait.choice.label}
             onContinue={() => { setWait(null); makeChoice(wait.choice) }} />

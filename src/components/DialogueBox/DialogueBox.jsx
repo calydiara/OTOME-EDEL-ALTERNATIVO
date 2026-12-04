@@ -31,7 +31,7 @@ export default function DialogueBox({ node }) {
     return () => ro.disconnect()
   }, [node])
 
-  if (!node || ['choice', 'thought', 'cartel', 'summary', 'setup', 'route', 'check'].includes(node.type)) return null
+  if (!node || ['choice', 'thought', 'cartel', 'summary', 'setup', 'route', 'check', 'sync', 'partner', 'cond', 'set', 'state', 'goto'].includes(node.type)) return null
 
   const route = routeOf(protagonistId)
 

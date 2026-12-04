@@ -46,6 +46,10 @@ export default function App() {
   const audioRef = useRef(null)
   const trackRef = useRef(null)
   const sceneId = useGameStore((s) => s.sceneId)
+  // Episodio final: en cuanto el final queda fijado suena su música (si el archivo existe)
+  const finalMusic = useGameStore((s) => (s.sceneId?.startsWith('epf_') ? s.runFlags.mp_musica ?? null : null))
+  const missingRef = useRef(new Set())
+  const [missingTick, setMissingTick] = useState(0)
   // Móvil en vertical: el lienzo es horizontal (16:10), así que se sugiere girar el teléfono
   const [portraitPhone, setPortraitPhone] = useState(false)
   const [hintDismissed, setHintDismissed] = useState(false)
@@ -56,7 +60,9 @@ export default function App() {
 
   useEffect(() => {
     // El especial del episodio 4 tiene su propia música; el resto, la general
-    const src = SPECIAL_SCENE_RE.test(sceneId ?? '') ? SPECIAL_MUSIC_SRC : MUSIC_SRC
+    const finalSrc = finalMusic ? `/assets/audio/final_edel-alt_${finalMusic}.mp3` : null
+    const src = finalSrc && !missingRef.current.has(finalSrc) ? finalSrc
+      : SPECIAL_SCENE_RE.test(sceneId ?? '') ? SPECIAL_MUSIC_SRC : MUSIC_SRC
 
     if (audioRef.current && trackRef.current !== src) {
       audioRef.current.pause()
@@ -65,6 +71,10 @@ export default function App() {
     if (!audioRef.current) {
       const audio = new Audio(src)
       trackRef.current = src
+      if (src === finalSrc) {
+        // Si la pista del final todavía no está subida, se vuelve a la general
+        audio.addEventListener('error', () => { missingRef.current.add(src); setMissingTick((t) => t + 1) }, { once: true })
+      }
       audio.loop = true
       audio.volume = volume
       audioRef.current = audio
@@ -79,7 +89,7 @@ export default function App() {
       audio.pause()
       audio.currentTime = 0
     }
-  }, [currentScreen, gameBehind, sceneId])
+  }, [currentScreen, gameBehind, sceneId, finalMusic, missingTick])
 
   useEffect(() => {
     if (audioRef.current) audioRef.current.volume = volume

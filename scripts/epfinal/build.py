@@ -1,0 +1,1001 @@
+"""
+Generador del episodio final multijugador (tres capítulos) para el motor.
+
+Lee los guiones privados de _privado/epfinal/*.md (no se suben al repo) y
+escribe en src/data/scenes/ una escena por capítulo y protagonista:
+
+  epf_c1_sol · epf_c1_ayla · epf_c2_sol · epf_c2_ayla
+  epf_c3_sol · epf_c3_ayla        (entrada: carga el estado y elige el final)
+  epf_c3b_* · epf_c3n_* · epf_c3m_*   (final bueno, neutro y malo)
+
+Uso: python3 -I scripts/epfinal/build.py
+"""
+import json
+import os
+import re
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from parse import Parser, label_kind, sprite, strip_md, NAME_ID, PNAME, PID, OTHER  # noqa: E402
+
+ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
+SRC = os.path.join(ROOT, '_privado', 'epfinal')
+OUT = os.path.join(ROOT, 'src', 'data', 'scenes')
+
+PFX = {'sol': 'sol', 'ayl': 'ayl'}
+ANCHORS = {'sol': ['luna', 'ethan', 'frey'], 'ayl': ['xavier', 'lydia', 'ethan']}
+ANCHOR_NAMES = ['luna', 'ethan', 'frey', 'xavier', 'lydia']
+
+# Fondos que el guion nombra distinto a los del repo
+BG_ALIAS = {
+    'lotus_cafeteria': 'cafeteria_Lotus',
+    'habitacion_soledad_noche': 'habitacion_Soledad_noche',
+    'habitacion_soledad_dia': 'habitacion_Soledad_dia',
+    'gimnasio_astraea': 'astraea_sala_entrenamiento',
+    'calle_residencial_dia': 'casa_soledad_exterior_dia',
+    'residencia_pasillo_dia': 'residencia_habitacion_dia',
+}
+BGS = set(f[:-5] for f in os.listdir(os.path.join(ROOT, 'public', 'assets', 'backgrounds')) if f.endswith('.webp'))
+
+INITIAL_AF = {
+    'sol': {'ethan': 50, 'luna': 50, 'frey': 50, 'ayla': 45, 'padre': 45, 'madre': 45, 'leo': 40,
+            'estrella': 15, 'grace': 15, 'noah': 15, 'maven': 10, 'lydia': 10, 'saphire': 5},
+    'ayl': {'xavier': 50, 'lydia': 50, 'ethan': 50, 'soledad': 45, 'estrella': 40, 'henrik': 40,
+            'ingrid': 35, 'grace': 15, 'aurora': 10, 'nico': 10, 'frey': 5},
+}
+
+WARN = []
+
+
+def warn(msg):
+    WARN.append(msg)
+
+
+def bg_of(name):
+    if not name:
+        return None
+    name = BG_ALIAS.get(name, name)
+    if name in BGS:
+        return name
+    warn(f'fondo desconocido: {name}')
+    return None
+
+
+def js(v):
+    return json.dumps(v, ensure_ascii=False)
+
+
+def value(v):
+    v = v.strip().strip('`').strip()
+    if v == 'true':
+        return True
+    if v == 'false':
+        return False
+    if re.fullmatch(r'-?\d+', v):
+        return int(v)
+    return v
+
+
+def af_key(p, name):
+    nid = name.lower().strip()
+    nid = {'noah': 'noah'}.get(nid, NAME_ID.get(nid, nid))
+    if nid == 'noa':
+        nid = 'noah'
+    return f'{p}_af_{nid}'
+
+
+# ── efectos de una opción ────────────────────────────────────────────────
+def effects(text, p):
+    """'**Ayla +5 · Ethan +5** · flag `x = y`' → (set, increment, onMatch)."""
+    st, inc, on_match = {}, {}, {}
+    t = strip_md(text.replace('−', '-'))
+    for seg in re.split(r'\s*·\s*', t):
+        seg = seg.strip()
+        if not seg or seg in ('0', '—'):
+            continue
+        cm = 'si coinciden' in seg
+        target = on_match if cm else st
+        m = re.match(r'^(?:flag\s+)?`?(\w+)\s*=\s*([^`]+?)`?(?:\s+si coinciden)?$', seg)
+        if m:
+            target[m.group(1)] = value(m.group(2))
+            continue
+        m = re.match(r'^(?:flag\s+)?`(\w+)\s*([+-]\d+)`$', seg)
+        if m:
+            inc[m.group(1)] = int(m.group(2))
+            continue
+        m = re.match(r'^(?:flag\s+)?`(\w+)`$', seg)
+        if m:
+            target[m.group(1)] = True
+            continue
+        m = re.match(r'^(Ancla|Lazo de la escena)\s*([+-]?\s?\d+)$', seg)
+        if m:
+            d = int(m.group(2).replace(' ', ''))
+            if d:
+                inc[f'{p}_af_{{@anc}}'] = d
+            continue
+        m = re.match(r'^([A-ZÁÉÍÓÚ][\wáéíóúñ]+)(?:\s*\((Soledad|Ayla)\))?\s*([+-]?\s?\d+)$', seg)
+        if m:
+            d = int(m.group(3).replace(' ', ''))
+            who = {'Soledad': 'sol', 'Ayla': 'ayl'}.get(m.group(2), p)
+            nm = m.group(1).lower()
+            if nm in NAME_ID or nm == 'noah':
+                if d:
+                    inc[af_key(who, m.group(1))] = d
+            elif d:
+                warn(f'efecto sin tratar: {seg}')
+            continue
+        # «ancla si acepta», «Henrik se despierta», «Destinatario de la carta +5»…: texto
+        if re.search(r'`\w+', seg) and 'ancla_ok' not in seg and 'version' not in seg:
+            warn(f'efecto sin tratar: {seg}')
+    return st, inc, on_match
+
+
+# ── condiciones de las etiquetas de rama ─────────────────────────────────
+def anc(p):
+    return f"anc('{p}')"
+
+
+def names_in(label):
+    low = label.lower()
+    return [n for n in ANCHOR_NAMES if re.search(r'\b' + n + r'\b', low)]
+
+
+def anchor_owner(labels, ctx_p):
+    txt = ' '.join(labels).lower()
+    if 'soledad' in txt.split('·')[0] and re.search(r'\bsoledad\b', txt):
+        pass
+    found = set()
+    for n in ANCHOR_NAMES:
+        if re.search(r'\b' + n + r'\b', txt):
+            found.add(n)
+    if found & {'luna', 'frey'}:
+        return 'sol'
+    if found & {'xavier', 'lydia'}:
+        return 'ayl'
+    return ctx_p
+
+
+def anchor_cond(label, p):
+    low = label.lower()
+    m = re.match(r'^(soledad|ayla)\s*·', low)
+    if m:
+        p = 'sol' if m.group(1) == 'soledad' else 'ayl'
+    if 'ancla de soledad' in low:
+        p = 'sol'
+    if 'ancla de ayla' in low:
+        p = 'ayl'
+    if 'sin ancla' in low:
+        return f'{anc(p)} === null'
+    ns = names_in(label)
+    if not ns:
+        warn(f'etiqueta de ancla sin nombre: {label}')
+        return 'true'
+    expr = ' || '.join(f"{anc(p)} === '{n}'" for n in ns)
+    if re.search(r'\bno fue\b|\bno es\b', low):
+        return f'!({expr})'
+    return f'({expr})'
+
+
+def letters_of(label):
+    m = re.match(r'^Rama\s+([A-E](?:\s*/\s*[A-E])*)', label)
+    return re.findall(r'[A-E]', m.group(1)) if m else []
+
+
+def flag_cond(label):
+    m = re.search(r'`(\w+)\s*=\s*([^`]+)`', label)
+    if not m:
+        warn(f'condición sin tratar: {label}')
+        return 'true'
+    k = m.group(1)
+    vals = [value(v) for v in re.split(r'\s*/\s*|\s+o\s+', m.group(2).strip())]
+    return '(' + ' || '.join(f'f[{js(k)}] === {js(v)}' for v in vals) + ')'
+
+
+def cvar_cond(cond):
+    parts = re.findall(r'`([^`]+)`', cond)
+    key = None
+    alts = []
+    for part in parts:
+        m = re.match(r'(\w+)\s*=\s*(.+)$', part)
+        if m:
+            key = m.group(1)
+            alts.append(f'f[{js(key)}] === {js(value(m.group(2)))}')
+        elif key:
+            alts.append(f'f[{js(key)}] === {js(value(part))}')
+        else:
+            alts.append(f'!!f[{js(part)}]')
+    return '(' + ' || '.join(alts) + ')' if alts else 'true'
+
+
+def num_cond(c):
+    """'sol_resiste` ≥ 3' → expresión."""
+    m = re.search(r'(\w+)`?\s*(≥|<|>|≤)\s*(\d+)', c)
+    if not m:
+        warn(f'condición numérica sin tratar: {c}')
+        return 'false'
+    op = {'≥': '>=', '≤': '<=', '<': '<', '>': '>'}[m.group(2)]
+    return f'(f[{js(m.group(1))}] ?? 0) {op} {m.group(3)}'
+
+
+# ── compilador ───────────────────────────────────────────────────────────
+class Ctx(dict):
+    def __getattr__(self, k):
+        return self.get(k)
+
+
+class Builder:
+    def __init__(self, me, chapter, file_key, scene_id):
+        self.me = me                    # 'sol' | 'ayl'
+        self.other = OTHER[me]
+        self.chapter = chapter
+        self.file_key = file_key
+        self.scene_id = scene_id
+        self.nodes = {}
+        self.n = 0
+        self.first_scene_nodes = {}     # num de escena → id del primer nodo
+
+    # nodos
+    def nid(self, hint='n'):
+        self.n += 1
+        return f'{hint}{self.n:04d}'
+
+    def add(self, node, nid=None):
+        nid = nid or self.nid()
+        node = {'id': nid, **node}
+        self.nodes[nid] = node
+        return nid
+
+    def seq(self, nodes, cont):
+        """Encadena una lista de nodos (dicts) hacia cont; devuelve el primero."""
+        nxt = cont
+        for nd in reversed(nodes):
+            if 'next' not in nd:
+                nd['next'] = nxt
+            nxt = self.add(nd)
+        return nxt
+
+    # visibilidad
+    def visible(self, track):
+        return track in ('shared', self.me)
+
+    # ── elementos ──
+    def compile(self, items, cont, ctx):
+        """Compila hacia atrás. ctx: track, scene_track, owner (de la decisión), joint."""
+        # pasada hacia delante: pista de cada elemento y decisión a la que pertenece cada grupo
+        plan = []
+        track = ctx.track
+        last_dec = ctx.anchor
+        last_joint = ctx.joint
+        last_by = dict(ctx.last_by or {})
+        prev_joint = False
+        for it in items:
+            k = it['kind']
+            if k == 'trackmark':
+                track = it['track']
+                continue
+            if k == 'sub':
+                track = it.get('track') or ctx.scene_track
+                plan.append((it, track, last_dec, last_joint, False, last_by))
+                continue
+            if k == 'note':
+                plan.append((it, track, last_dec, last_joint, False, last_by))
+                continue
+            after_joint = prev_joint and k == 'group'
+            prev_joint = False
+            if k == 'decision':
+                last_dec = it['id']
+                last_by = {**last_by, it['owner']: it['id']}
+            if k == 'joint':
+                last_joint = it['id']
+                prev_joint = True
+            plan.append((it, track, last_dec, last_joint, after_joint, last_by))
+        entry = cont
+        i = len(plan) - 1
+        while i >= 0:
+            it, track, dec, joint, after_joint, lb = plan[i]
+            k = it['kind']
+            # viñetas condicionales seguidas: un solo bloque
+            if k == 'cvar':
+                j = i
+                while j - 1 >= 0 and plan[j - 1][0]['kind'] == 'cvar':
+                    j -= 1
+                if self.visible(track):
+                    entry = self.cvars([p[0] for p in plan[j:i + 1]], entry)
+                i = j - 1
+                continue
+            sub = Ctx(ctx, track=track, anchor=dec, joint=joint, last_by=lb)
+            if k == 'sync':
+                vis = track in ('shared', 'ayl') or self.me == 'sol'
+                if vis:
+                    entry = self.sync(it, entry)
+            elif k == 'joint':
+                entry = self.joint(it, entry)
+            elif k == 'group' and after_joint:
+                entry = self.joint_group(it, entry, sub)
+            elif self.visible(track):
+                entry = self.item(it, entry, sub)
+            i -= 1
+        return entry
+
+    def item(self, it, cont, ctx):
+        k = it['kind']
+        line = it.get('line', 0)
+        if k == 'narr':
+            return self.seq([{'type': 'narration', 'character': None, 'text': it['text']}], cont)
+        if k == 'dlg':
+            return self.seq([self.dialogue(it)], cont)
+        if k == 'thought':
+            owner = it['owner'] or (ctx.track if ctx.track != 'shared' else self.me)
+            if owner != self.me:
+                return cont
+            nd = {'type': 'thought', 'character': None, 'text': it['text']}
+            if it.get('expr'):
+                nd['protagonistExpression'] = it['expr']
+            return self.seq([nd], cont)
+        if k == 'reply':
+            return self.reply(it, cont, ctx)
+        if k == 'decision':
+            return self.decision(it, cont, ctx)
+        if k == 'group':
+            return self.group(it, cont, ctx)
+        if k == 'voz':
+            return self.voz(it, cont)
+        if k == 'msg':
+            frm = it['frm']
+            return self.seq([{'type': 'narration', 'character': None, 'text': f'📱 {frm}: «{it["text"]}»'}], cont)
+        if k == 'call':
+            return self.seq([{'type': 'narration', 'character': None, 'text': f'📞 {it["frm"]} llama a {it["to"]}.'}], cont)
+        if k == 'flashback':
+            nodes = []
+            for mem in it['memories']:
+                nd = {'type': 'narration', 'character': None, 'text': mem['text']}
+                b = bg_of(mem['bg'])
+                if b:
+                    nd['background'] = b
+                nodes.append(nd)
+            return self.seq(nodes, cont)
+        if k == 'vignette':
+            nd = {'type': 'narration', 'character': None, 'text': f'— {it["title"]} —'}
+            b = bg_of(it.get('bg'))
+            if b:
+                nd['background'] = b
+            return self.seq([nd], cont)
+        if k in ('note', 'sub', 'cg'):
+            return cont
+        warn(f'{self.file_key}:{line + 1}: elemento sin tratar: {k}')
+        return cont
+
+    def dialogue(self, it):
+        name = it['name']
+        low = name.lower()
+        cid = NAME_ID.get(low)
+        sp = sprite(it['tag'])
+        nd = {'type': 'dialogue', 'text': it['text']}
+        if low == PNAME[self.me].lower():
+            nd['character'] = None
+            if sp:
+                nd['protagonistExpression'] = sp[2]
+            return nd
+        if cid:
+            if cid == 'noa':
+                cid = 'noa'
+            nd['character'] = cid
+            if sp and sp[0] in (cid, 'noah' if cid == 'noa' else cid):
+                nd['expression'] = sp[2]
+                nd['lookChanges'] = {cid: sp[1]}
+            if it.get('aside'):
+                nd['text'] = f'({it["aside"]}) {nd["text"]}'
+            return nd
+        # «Maven y Matteo», «Señora»…: nombre libre con el sprite del primero
+        first = NAME_ID.get(low.split(' y ')[0])
+        nd['character'] = first
+        nd['speakerName'] = name
+        if not first:
+            nd['character'] = None
+            nd = {'type': 'narration', 'character': None, 'text': f'{name}: «{it["text"]}»'}
+        return nd
+
+    def said(self, label, who):
+        """Nodo con la frase elegida: diálogo si va entre «», narración si es una acción."""
+        t = label.strip()
+        if t.startswith('«') or t.startswith('"'):
+            body = t
+            m = re.match(r'^(\(.*?\))\s*(«.*)$', t)
+            if m:
+                body = m.group(2)
+            body = body.strip('«»" ')
+            return {'type': 'dialogue', 'character': None if who == self.me else PID[who], 'text': body}
+        m = re.match(r'^\((.*)\)\s*(«.*»)?$', t)
+        if m and m.group(2):
+            return {'type': 'dialogue', 'character': None if who == self.me else PID[who],
+                    'text': m.group(2).strip('«» ')}
+        if who != self.me:
+            return {'type': 'narration', 'character': None, 'plain': True, 'text': f'{PNAME[who]} elige: {t}'}
+        return {'type': 'narration', 'character': None, 'text': t.strip('() ')}
+
+    def reply(self, it, cont, ctx):
+        owner = it['owner']
+        rid = it['id']
+        if owner == self.me:
+            choices = []
+            for o in it['options']:
+                line_node = self.seq([self.said(o['label'], owner)], cont)
+                choices.append({'label': o['label'], 'set': {rid: o['letter']}, 'next': line_node})
+            nd = {'type': 'choice', 'heading': '¿QUÉ DICES?', 'text': None, 'choices': choices, 'pos': it['line']}
+            if it.get('expr'):
+                nd['protagonistExpression'] = it['expr']
+            return self.add(nd)
+        branches = {o['letter']: self.seq([self.said(o['label'], owner)], cont) for o in it['options']}
+        return self.add({'type': 'partner', 'pick': rid, 'owner': PID[owner], 'kind': 'reply', 'pos': it['line'],
+                         'branches': branches, 'next': branches.get('A', cont)})
+
+    def decision(self, it, cont, ctx):
+        owner = it['owner']
+        did = it['id']
+        hook = HOOKS.get(did, {})
+        if owner != self.me:
+            branches = {}
+            for o in it['options']:
+                branches[o['letter']] = self.seq([self.said(o['label'], owner)], cont)
+            return self.add({'type': 'partner', 'pick': did, 'owner': PID[owner], 'kind': 'decision', 'pos': it['line'],
+                             'question': it['question'], 'branches': branches, 'next': branches.get('A', cont)})
+        after = cont
+        if hook.get('after'):
+            after = hook['after'](self, cont)
+        choices = []
+        for o in it['options']:
+            st, inc, _ = effects(o['effect'], owner)
+            st = {did: o['letter'], **st}
+            ch = {'label': o['label'], 'set': st, 'next': after}
+            if inc:
+                ch['increment'] = inc
+            choices.append(ch)
+        if hook.get('choices'):
+            hook['choices'](self, choices)
+        nd = {'type': 'choice', 'text': it['question'], 'choices': choices, 'pos': it['line']}
+        entry = self.add(nd)
+        if hook.get('before'):
+            entry = hook['before'](self, entry, cont)
+        return entry
+
+    def group(self, g, cont, ctx):
+        cases = g['cases']
+        kinds = [label_kind(c['label']) for c in cases]
+        p = ctx.track if ctx.track in ('sol', 'ayl') else self.me
+        dec_owner = None
+        if g.get('anchor') and not g['anchor'].startswith('mp_'):
+            ctx = Ctx(ctx, anchor=g['anchor'])
+        if ctx.anchor:
+            dec_owner = 'sol' if ctx.anchor.startswith('sol_') else 'ayl' if ctx.anchor.startswith('ayl_') else None
+        # Todo etiquetas libres («→ Soledad», «→ Ayla», «→ Xavier»): se leen seguidas
+        if all(k.startswith('other:') for k in kinds) and not any(c['label'] in ('Luna', 'Sus padres') for c in cases):
+            entry = cont
+            for c in reversed(cases):
+                lab = c['label']
+                if lab in ('Soledad', 'Ayla') and PNAME[self.me] != lab and False:
+                    continue
+                entry = self.compile(c['items'], entry, Ctx(ctx))
+            return entry
+        anchor_p = anchor_owner([c['label'] for c in cases if label_kind(c['label']) == 'anchor'],
+                                dec_owner or p)
+        conds = []
+        for c, k in zip(cases, kinds):
+            lab = c['label']
+            pre = []
+            if k == 'dec':
+                if lab.startswith('Todas'):
+                    expr = 'true'
+                else:
+                    ls = letters_of(lab)
+                    if not ctx.anchor:
+                        warn(f'{self.file_key}:{c["line"] + 1}: rama sin decisión: {lab}')
+                        expr = 'true'
+                    else:
+                        expr = '(' + ' || '.join(f'f[{js(ctx.anchor)}] === {js(x)}' for x in ls) + ')'
+                    rest = re.sub(r'^Rama\s+[A-E](?:\s*/\s*[A-E])*\s*·?\s*', '', lab)
+                    if re.match(r'(variante|versión)\b', rest, re.I):
+                        expr = f'{expr} && {anchor_cond(rest, dec_owner or anchor_p)}'
+            elif k == 'anchor':
+                expr = anchor_cond(lab, anchor_p)
+            elif k == 'aff':
+                m = re.match(r'^Si\s+(.+?)\s*(≥|<)\s*(\d+)', lab)
+                who, op, n = m.group(1), m.group(2), int(m.group(3))
+                q = dec_owner or p
+                mm = re.match(r'(\w+)\s*[–-]\s*(Soledad|Ayla)', who)
+                if mm:
+                    who, q = mm.group(1), 'sol' if mm.group(2) == 'Soledad' else 'ayl'
+                key = af_key(q, who)
+                expr = f'(f[{js(key)}] ?? 0) {">=" if op == "≥" else "<"} {n}'
+                if 'acepta' in lab and q == self.me:
+                    if who.lower() == 'ethan':
+                        pre.append({'type': 'set', 'expr': {f'{q}_ethan_ts': 'Date.now()'}})
+                if 'se niega' in lab and q == self.me:
+                    pre.append({'type': 'set', 'set': {f'{q}_compromiso': 'rechazado'}})
+            elif k == 'flag':
+                expr = flag_cond(lab)
+            elif k == 'joint':
+                jid = g['anchor'] if (g.get('anchor') or '').startswith('mp_') else (ctx.joint if ctx.in_joint else None)
+                expr = self.joint_cond(lab, jid, ctx.last_by or {})
+            elif lab == 'Luna':
+                expr = f"{anc('sol')} !== 'luna'"
+            elif lab == 'Sus padres':
+                expr = f"{anc('sol')} === 'luna'"
+            else:
+                warn(f'{self.file_key}:{c["line"] + 1}: etiqueta sin tratar: {lab}')
+                expr = 'true'
+            target = self.compile(c['items'], cont, Ctx(ctx))
+            if pre:
+                target = self.seq(pre, target)
+            conds.append({'if': expr, 'next': target})
+        return self.add({'type': 'cond', 'cases': conds, 'else': cont})
+
+    def joint_cond(self, lab, jid, last_by):
+        if jid:
+            s, a = f'f[{js(jid + "_sol")}]', f'f[{js(jid + "_ayl")}]'
+        else:
+            # decisiones por turnos (no conjuntas): la última de cada una
+            if 'sol' not in last_by or 'ayl' not in last_by:
+                warn(f'rama de las dos sin decisiones: {lab}')
+            s, a = f'f[{js(last_by.get("sol", "?"))}]', f'f[{js(last_by.get("ayl", "?"))}]'
+        m = re.match(r'^(?:([AB]) \+ ([AB])|Soledad ([AB]) (?:\+|y) Ayla ([AB]))', lab)
+        if m:
+            x, y = (m.group(1), m.group(2)) if m.group(1) else (m.group(3), m.group(4))
+            return f"{s} === '{x}' && {a} === '{y}'"
+        if lab.startswith('Las dos A'):
+            return f"{s} === 'A' && {a} === 'A'"
+        if lab.startswith('Coinciden'):
+            return f'{s} === {a}'
+        if lab.startswith('No coinciden') or lab.startswith('Cualquier otra'):
+            return 'true'
+        m = re.match(r'^(Soledad|Ayla) ([A-C](?:\s*/\s*[A-C])*)', lab)
+        if m:
+            v = s if m.group(1) == 'Soledad' else a
+            return '(' + ' || '.join(f"{v} === '{x}'" for x in re.findall('[A-C]', m.group(2))) + ')'
+        warn(f'rama conjunta sin tratar: {lab}')
+        return 'true'
+
+    def joint_group(self, g, cont, ctx):
+        """Tras una conjunta: «Soledad X» lo ve Soledad, «Ayla X» lo ve Ayla, el resto las dos."""
+        parts = {'sol': [], 'ayl': [], 'both': []}
+        for c in g['cases']:
+            m = re.match(r'^(Soledad|Ayla) [A-C](?:\s*/\s*[A-C])*$', c['label'])
+            parts['sol' if m and m.group(1) == 'Soledad' else 'ayl' if m else 'both'].append(c)
+        entry = cont
+        if parts['both']:
+            entry = self.group({**g, 'cases': parts['both']}, entry, Ctx(ctx, track='shared', in_joint=True))
+        if parts[self.me]:
+            entry = self.group({**g, 'cases': parts[self.me]}, entry, Ctx(ctx, track=self.me, in_joint=True))
+        return entry
+
+    def joint(self, it, cont):
+        jid = it['id']
+        mine = it['options'][self.me]
+        theirs = it['options'][self.other]
+        rule_t = it['rule'].lower()
+        if 'ningún caso' in rule_t:
+            rule = 'none'
+        elif 'las dos eligen a' in rule_t:
+            rule = 'bothA'
+        else:
+            rule = 'match'
+        cracks = rule != 'none' and 'final malo no hay grieta' not in rule_t
+        on_match = {}
+        choices = []
+        for o in mine:
+            st, inc, om = effects(o['effect'], self.me)
+            on_match.update(om)
+            ch = {'label': o['label'], 'set': {f'{self.me}_{jid}': o['letter'], **st}, 'next': cont}
+            if inc:
+                ch['increment'] = inc
+            choices.append(ch)
+        for o in theirs:
+            _, _, om = effects(o['effect'], self.other)
+            on_match.update(om)
+        nd = {'type': 'choice', 'heading': 'DECISIÓN CONJUNTA', 'text': it['questions'][self.me], 'choices': choices,
+              'pos': it['line'],
+              'joint': {'id': jid, 'rule': rule, 'cracks': cracks, 'onMatch': on_match,
+                        'theirs': [{'letter': o['letter'], 'label': o['label']} for o in theirs],
+                        'question': it['questions'][self.other]}}
+        entry = self.add(nd)
+        return entry
+
+    def sync(self, it, cont):
+        return self.add({'type': 'sync', 'pos': it['line'], 'next': self.upkeep(cont)})
+
+    def upkeep(self, cont):
+        """Tras cada espera: rama según grietas y quién se queda con Ethan."""
+        me = self.me
+        exprs = {
+            'mp_rama': "(f.mp_grietas ?? 0) >= 3 ? 'malo' : (f.mp_grietas ?? 0) >= 1 ? 'neutro' : 'bueno'",
+            'mp_ethan_con': ("(f.sol_compromiso === 'ethan' && f.ayl_compromiso === 'ethan')"
+                             " ? ((f.sol_ethan_ts ?? 0) <= (f.ayl_ethan_ts ?? 0) ? 'soledad' : 'ayla')"
+                             " : f.sol_compromiso === 'ethan' ? 'soledad' : f.ayl_compromiso === 'ethan' ? 'ayla'"
+                             " : (f.mp_ethan_con ?? null)"),
+        }
+        if self.chapter < 3:
+            exprs['mp_musica'] = "(f.mp_grietas ?? 0) >= 3 ? 'malo' : (f.mp_musica ?? null)"
+        fix = {f'{me}_compromiso': (f"f.{me}_compromiso === 'ethan' && f.mp_ethan_con && f.mp_ethan_con !== '{PID[me]}'"
+                                     f" ? 'rechazado' : (f.{me}_compromiso ?? null)")}
+        return self.seq([{'type': 'set', 'expr': exprs}, {'type': 'set', 'expr': fix}], cont)
+
+    def voz(self, it, cont):
+        mine = [v for v in it['variants'] if v['owner'] == self.me]
+        if not mine:
+            return cont
+        cases = []
+        for v in mine:
+            c = v['cond'].lower()
+            if it['ckind'] == 'rama':
+                r = {'buena': 'bueno', 'neutra': 'neutro', 'mala': 'malo'}.get(c.split()[0], c)
+                expr = f"(f.mp_rama ?? 'bueno') === '{r}'"
+            elif it['ckind'] == 'grietas':
+                expr = ("(f.mp_grietas ?? 0) === 0" if c.startswith('0') else
+                        "(f.mp_grietas ?? 0) === 1" if c.startswith('1') else "(f.mp_grietas ?? 0) >= 2")
+            else:
+                expr = num_cond(v['cond'])
+            nd = {'type': 'thought', 'character': None, 'text': v['text']}
+            if v.get('expr'):
+                nd['protagonistExpression'] = v['expr']
+            cases.append({'if': expr, 'next': self.seq([nd], cont)})
+        return self.add({'type': 'cond', 'cases': cases, 'else': cont})
+
+    def cvars(self, cvs, cont):
+        cases = []
+        always = []
+        default = cont
+        for cv in cvs:
+            nd = {'type': 'narration', 'character': None, 'text': cv['text']}
+            if cv['when'] == 'En los demás casos':
+                default = self.seq([nd], cont)
+            elif cv['when'] == 'En cualquier caso':
+                always.append(nd)
+            else:
+                expr = cvar_cond(cv['cond'])
+                if cv['when'] == 'Sin':
+                    expr = f'!{expr}'
+                cases.append({'if': expr, 'nd': nd})
+        after = self.seq(always, cont) if always else cont
+        if default is cont:
+            default = after
+        conds = [{'if': c['if'], 'next': self.seq([c['nd']], after)} for c in cases]
+        return self.add({'type': 'cond', 'cases': conds, 'else': default})
+
+    # ── escenas ──
+    def scene(self, sc, cont, hora_bg):
+        meta = sc['meta']
+        track = meta['track']
+        notes = ' '.join(it['text'] for it in sc['items'] if it['kind'] == 'note')
+        m = re.search(r'ESCENARIO:\*\*\s*`([^`]+)`', notes)
+        bg = bg_of(m.group(1)) if m else None
+        hm = re.search(r'HORA:\*\*\s*([^>]*?)(?:\s*>|$)', notes)
+        hora = strip_md(hm.group(1)) if hm else ''
+        ctx = Ctx(track=track, scene_track=track, anchor=None, joint=None)
+        num = meta['num']
+        # Escena compartida o mía: cartel con la hora; si no es mía, solo lo compartido que lleve dentro
+        mine = track in ('shared', self.me)
+        entry = self.compile(sc['items'], cont, ctx)
+        hook = SCENE_HOOKS.get((self.chapter, num, track if track != 'shared' else 'shared'))
+        if hook and mine:
+            entry = hook(self, entry)
+        if not mine:
+            return entry
+        t = re.match(r'^(\w+)[^,]*,\s*(\d{1,2}:\d\d)', hora)
+        title = meta['title']
+        head = f'{t.group(1)}, {t.group(2)} · {title}' if t else f'{title}'
+        nd = {'type': 'narration', 'character': None, 'text': head}
+        if bg:
+            nd['background'] = bg
+        elif 'sin escenario' in notes:
+            nd['background'] = None
+        nid = f'scene_{num}' if f'scene_{num}' not in self.nodes else None
+        nd['next'] = entry
+        return self.add(nd, nid)
+
+
+# ── reglas especiales por decisión ───────────────────────────────────────
+def ethan_gray(me):
+    def f(b, choices):
+        for ch in choices:
+            if ch['set'].get(f'{me}_compromiso') == 'ethan':
+                o = OTHER[me]
+                ch['disabledIf'] = f"f.{o}_compromiso === 'ethan'"
+                ch['disabledLabel'] = f'Ethan ya se lo ha prometido a {PNAME[o]}'
+    return f
+
+
+def midnight(me):
+    valid = ANCHORS[me]
+    ok_expr = f"(f[`{me}_af_${{anc('{me}')}}`] ?? 0) >= 80"
+    if me == 'sol':
+        ok_expr += " && (anc('sol') !== 'luna' || f.sol_perdona_luna !== false)"
+    no_hand = 'No hay ninguna mano a la que tender la tuya.' if me == 'sol' else 'No hay nadie fuera del tiempo para ti.'
+
+    def choices(b, chs):
+        for ch in chs:
+            if ch['set'][f'{me}_epfinalc2_d25'] == 'A':
+                ch['expr'] = {f'{me}_ancla_ok': f"({ok_expr}) ? 'si' : 'no'"}
+            else:
+                ch['set'][f'{me}_version'] = 'sin_ancla'
+
+    def before(b, entry, cont):
+        alone = b.seq([{'type': 'narration', 'character': None, 'text': no_hand},
+                       {'type': 'set', 'set': {f'{me}_version': 'sin_ancla'}}], cont)
+        has = ' || '.join(f"f.{me}_compromiso === '{v}'" for v in valid)
+        return b.add({'type': 'cond', 'cases': [{'if': has, 'next': entry}], 'else': alone})
+    return {'choices': choices, 'before': before}
+
+
+def luna_forgive_after(b, cont):
+    return b.seq([{'type': 'set', 'expr': {'sol_compromiso': "f.sol_perdona_luna === false && f.sol_compromiso === 'luna' ? 'roto' : (f.sol_compromiso ?? null)"}}], cont)
+
+
+def promise_after(me):
+    """Con tu ancla: si había que volver a pedirlo, acepta aquí con 70."""
+    def after(b, cont):
+        valid = ANCHORS[me]
+        has = ' || '.join(f"f.{me}_compromiso === '{v}'" for v in valid)
+        lazo = f'f.{me}_lazo'
+        yes = b.seq([{'type': 'dialogue', 'characterFlag': f'{me}_lazo', 'character': None, 'text': 'Vale. Ahora sí. Te sujeto.'},
+                     {'type': 'set', 'expr': {f'{me}_compromiso': lazo,
+                                              f'{me}_ethan_ts': f"{lazo} === 'ethan' ? Date.now() : (f.{me}_ethan_ts ?? null)"}}], cont)
+        no = b.seq([{'type': 'narration', 'character': None, 'text': 'Se lo vuelve a pedir. Le dice que no, con mucho cariño. Esta noche no tiene ancla.'}], cont)
+        return b.add({'type': 'cond', 'cases': [{'if': has, 'next': cont},
+                                                 {'if': f"(f[`{me}_af_${{{lazo}}}`] ?? 0) >= 70", 'next': yes}],
+                      'else': no})
+    return after
+
+
+HOOKS = {
+    'sol_epfinalc1_d25': {'choices': ethan_gray('sol')},
+    'ayl_epfinalc1_d25': {'choices': ethan_gray('ayl')},
+    'sol_epfinalc2_d02': {'after': luna_forgive_after},
+    'sol_epfinalc2_d05': {'after': promise_after('sol')},
+    'ayl_epfinalc2_d06': {'after': promise_after('ayl')},
+    'sol_epfinalc2_d25': midnight('sol'),
+    'ayl_epfinalc2_d25': midnight('ayl'),
+}
+
+
+def reask_hook(me):
+    """Capítulo 2, «Con tu ancla»: se fija el lazo de la escena (y se vuelve a pedir si hace falta)."""
+    def hook(b, entry):
+        valid = ANCHORS[me]
+        has = ' || '.join(f"f.{me}_compromiso === '{v}'" for v in valid)
+        keep = b.seq([{'type': 'set', 'expr': {f'{me}_lazo': f'f.{me}_compromiso'}}], entry)
+        o = OTHER[me]
+        choices = []
+        for v in valid:
+            ch = {'label': f'({NAME_ID[v].capitalize() if v != "ethan" else "Ethan"}.)', 'set': {f'{me}_lazo': v}, 'next': entry}
+            if v == 'ethan':
+                ch['disabledIf'] = f"f.mp_ethan_con === '{PID[o]}' || f.{o}_compromiso === 'ethan'"
+                ch['disabledLabel'] = f'Ethan ya se lo ha prometido a {PNAME[o]}'
+            choices.append(ch)
+        ask = b.add({'type': 'choice', 'text': 'Todavía no tienes ancla. ¿A quién se lo vuelves a pedir?', 'choices': choices})
+        return b.add({'type': 'cond', 'cases': [{'if': has, 'next': keep}], 'else': ask})
+    return hook
+
+
+def patio_hook(b, entry):
+    return b.seq([{'type': 'set', 'expr': {'mp_ethan_con': "f.mp_ethan_con ?? ((f.sol_af_ethan ?? 0) >= (f.ayl_af_ethan ?? 0) ? 'soledad' : 'ayla')"}}], entry)
+
+
+SCENE_HOOKS = {
+    (2, '3', 'sol'): reask_hook('sol'),
+    (2, '3', 'ayl'): reask_hook('ayl'),
+    (2, '6', 'shared'): patio_hook,
+}
+
+
+# ── capítulos ────────────────────────────────────────────────────────────
+def defaults():
+    d = {'mp_grietas': 0, 'mp_rama': 'bueno'}
+    for p, tab in INITIAL_AF.items():
+        for k, v in tab.items():
+            d[f'{p}_af_{k}'] = v
+    return d
+
+
+CH_META = {
+    1: {'file': 'cap1', 'title': 'La llamada'},
+    2: {'file': 'cap2', 'title': 'La cueva'},
+    'b': {'file': 'cap3_bueno', 'title': 'Final bueno'},
+    'n': {'file': 'cap3_neutro', 'title': 'Final neutro'},
+    'm': {'file': 'cap3_malo', 'title': 'Final malo'},
+}
+SID = {'sol': 'sol', 'ayl': 'ayla'}
+
+
+def scenes_of(file):
+    p = Parser(open(os.path.join(SRC, file + '.md'), encoding='utf-8').read(), file)
+    sc = p.parse()
+    return [s for s in sc if s['meta']['kind'] == 'scene']
+
+
+def chapter_end(b, texts, cont, endline):
+    cases = [{'if': f"f.{key} === '{val}'", 'next': b.seq([{'type': 'narration', 'character': None, 'text': t}], cont)}
+             for key, val, t in texts]
+    return b.add({'type': 'cond', 'cases': cases, 'else': cont})
+
+
+def build_chapter(me, key):
+    meta = CH_META[key]
+    chapter = key if isinstance(key, int) else 3
+    sid = f'epf_c{chapter}{"" if chapter < 3 else key}_{SID[me]}'
+    b = Builder(me, chapter, meta['file'], sid)
+    scenes = scenes_of(meta['file'])
+    end_pos = 10 ** 6
+
+    # final del capítulo
+    final = b.add({'type': 'narration', 'character': None, 'text': f'Fin del capítulo {chapter} — «{meta["title"]}»' if chapter < 3 else 'Fin del episodio final',
+                   'next': None, 'endEpisode': True})
+    save = b.add({'type': 'state', 'op': 'save', 'next': final})
+    tail = save
+    if chapter == 1:
+        tail = chapter_end(b, [
+            ('mp_rama', 'bueno', 'En la oscuridad se oye una pluma rascando papel y el tic de un reloj, al mismo compás.'),
+            ('mp_rama', 'neutro', 'Se oye la pluma y se oye el reloj. Pero no van al mismo compás.'),
+            ('mp_rama', 'malo', 'Solo se oye el reloj. La pluma se ha callado.'),
+        ], save, end_pos)
+        tail = b.add({'type': 'sync', 'pos': end_pos, 'next': b.upkeep(tail)})
+    if chapter == 2:
+        tail = chapter_end(b, [
+            ('mp_final', 'bueno', 'En el blanco, dos manos agarradas. Ninguna suelta.'),
+            ('mp_final', 'neutro', 'En el blanco, dos manos agarradas. Una tiembla.'),
+            ('mp_final', 'malo', 'En el blanco, una mano abierta. No la coge nadie.'),
+        ], save, end_pos)
+        resol = {
+            'type': 'set', 'expr': {
+                'mp_final': ("f.sol_version === 'sin_ancla' || f.ayl_version === 'sin_ancla' ? 'malo'"
+                             " : (f.mp_grietas ?? 0) >= 3 ? 'malo' : (f.mp_grietas ?? 0) >= 1 ? 'neutro'"
+                             " : (f.sol_ancla_ok === 'si' && f.ayl_ancla_ok === 'si') ? 'bueno' : 'neutro'"),
+            }}
+        ver = {'type': 'set', 'expr': {f'{me}_version': f"f.{me}_version === 'sin_ancla' ? 'sin_ancla' : (anc('{me}') ?? 'sin_ancla')"}}
+        mus = {'type': 'set', 'expr': {'mp_musica': 'f.mp_final'}}
+        tail = b.seq([ver, {'type': 'sync', 'pos': end_pos}, resol, mus], tail)
+    if chapter == 3:
+        tail = b.add({'type': 'sync', 'pos': end_pos, 'next': save})
+
+    entry = tail
+    for sc in reversed(scenes):
+        entry = b.scene(sc, entry, None)
+        # Final bueno: tras la conjunta «Volver a por alguien», una grieta salta al neutro
+        if key == 'b' and sc['meta']['num'] == '3' and sc['meta']['track'] == 'shared':
+            first_neutral = f'epf_c3n_{SID[me]}'
+            jump = b.seq([{'type': 'set', 'set': {'mp_final': 'neutro', 'mp_musica': 'neutro'}},
+                          {'type': 'goto', 'scene': first_neutral, 'node': 'scene_3', 'next': None}], None)
+            entry = b.add({'type': 'cond', 'cases': [{'if': "f['mp_epfinalc3b_j01_grieta'] === true", 'next': jump}],
+                           'else': b.add({'type': 'sync', 'pos': sc['meta']['line'] - 1, 'next': entry})})
+    # comienzo
+    start = []
+    if chapter == 1:
+        start.append({'type': 'state', 'op': 'init', 'defaults': defaults()})
+    elif chapter in (2,) :
+        start.append({'type': 'state', 'op': 'load', 'defaults': defaults()})
+    else:
+        start.append({'type': 'state', 'op': 'load', 'defaults': {**defaults(), 'mp_final': {'b': 'bueno', 'n': 'neutro', 'm': 'malo'}[key]}})
+    if chapter > 1:
+        notice = b.seq([{'type': 'narration', 'character': None,
+                         'text': 'No hay partida guardada del capítulo anterior: se empieza con los valores iniciales. Para que vuestras decisiones cuenten, jugad los tres capítulos seguidos.'}], None)
+        start.append({'type': 'cond', 'cases': [{'if': 'f._nosave === true', 'next': '@notice'}]})
+    start.append({'type': 'sync', 'pos': 0})
+    first = b.seq(start, entry)
+    if chapter > 1:
+        for n in b.nodes.values():
+            if n.get('type') == 'cond' and n['cases'] and n['cases'][0]['next'] == '@notice':
+                n['cases'][0]['next'] = notice
+                b.nodes[notice]['next'] = n['next']
+                n['else'] = n['next']
+    # Se generan de atrás hacia delante: al revés quedan en el orden del guion (la entrada, la primera)
+    nodes = list(reversed(list(b.nodes.values())))
+    nodes.sort(key=lambda n: n['id'] != first)
+    title = f'Episodio final · Capítulo {chapter}' + ('' if chapter < 3 else f' · {meta["title"]}')
+    return sid, {'id': sid, 'title': title, 'background': None,
+                 'multiFile': f'c{chapter}{"" if chapter < 3 else key}', 'nodes': nodes}
+
+
+def build_router(me):
+    sid = f'epf_c3_{SID[me]}'
+    nodes = [
+        {'id': 'r1', 'type': 'state', 'op': 'load', 'defaults': defaults(), 'next': 'r2'},
+        {'id': 'r2', 'type': 'cond', 'cases': [
+            {'if': "f.mp_final === 'bueno'", 'next': 'rb'},
+            {'if': "f.mp_final === 'neutro'", 'next': 'rn'}], 'else': 'rm'},
+        {'id': 'rb', 'type': 'goto', 'scene': f'epf_c3b_{SID[me]}', 'next': None},
+        {'id': 'rn', 'type': 'goto', 'scene': f'epf_c3n_{SID[me]}', 'next': None},
+        {'id': 'rm', 'type': 'goto', 'scene': f'epf_c3m_{SID[me]}', 'next': None},
+    ]
+    return sid, {'id': sid, 'title': 'Episodio final · Capítulo 3', 'background': None,
+                 'multiFile': 'c3', 'nodes': nodes}
+
+
+def check(scene):
+    ids = {n['id'] for n in scene['nodes']}
+    bad = []
+    for n in scene['nodes']:
+        refs = [n.get('next'), n.get('else')]
+        refs += [c.get('next') for c in n.get('choices', [])]
+        refs += [c.get('next') for c in n.get('cases', [])]
+        refs += list((n.get('branches') or {}).values())
+        for r in refs:
+            if r and r not in ids:
+                bad.append((n['id'], r))
+        if n.get('next') is None and n['type'] not in ('choice', 'cond', 'goto', 'partner') and not n.get('endEpisode'):
+            bad.append((n['id'], 'sin siguiente'))
+    return bad
+
+
+COMPUTED = {'mp_rama', 'mp_ethan_con', 'mp_grietas', 'mp_musica', 'mp_final'}
+
+
+def refs_of(scene):
+    """Claves de flags que lee una escena (para saber qué tiene que mandar la otra)."""
+    keys = set()
+    txt = []
+    for n in scene['nodes']:
+        for c in n.get('cases', []):
+            txt.append(c['if'])
+        for k in ('expr',):
+            txt.extend((n.get(k) or {}).values())
+        for ch in n.get('choices', []):
+            if ch.get('disabledIf'):
+                txt.append(ch['disabledIf'])
+            txt.extend((ch.get('expr') or {}).values())
+        if n.get('type') == 'partner':
+            keys.add(n['pick'])
+        if n.get('characterFlag'):
+            keys.add(n['characterFlag'])
+    for t in txt:
+        keys.update(re.findall(r'f\["(\w+)"\]', t))
+        keys.update(re.findall(r'f\.(\w+)', t))
+        for p in re.findall(r"anc\('(\w+)'\)", t):
+            keys.update({f'{p}_version', f'{p}_compromiso', f'{p}_lazo'})
+        for p in re.findall(r"f\[`(\w+)_af_\$\{anc\('\w+'\)\}`\]", t):
+            keys.update(f'{p}_af_{a}' for a in ANCHOR_NAMES)
+        for p in re.findall(r"f\[`(\w+)_af_\$\{f\.\w+\}`\]", t):
+            keys.update(f'{p}_af_{a}' for a in ANCHOR_NAMES)
+    return keys
+
+
+def main():
+    out = {}
+    for me in ('sol', 'ayl'):
+        for key in (1, 2, 'b', 'n', 'm'):
+            sid, sc = build_chapter(me, key)
+            out[sid] = sc
+        sid, sc = build_router(me)
+        out[sid] = sc
+    for sid, sc in out.items():
+        bad = check(sc)
+        if bad:
+            warn(f'{sid}: enlaces rotos {bad[:5]}')
+        with open(os.path.join(OUT, sid + '.json'), 'w', encoding='utf-8') as fh:
+            json.dump(sc, fh, ensure_ascii=False, separators=(',', ':'))
+        print(f'{sid}: {len(sc["nodes"])} nodos')
+    # Qué manda cada una en cada fichero: lo suyo que lee la escena de la otra
+    sync = {}
+    for sid, sc in out.items():
+        m = re.match(r'epf_(c\w+)_(sol|ayla)$', sid)
+        f, who = m.group(1), m.group(2)
+        reader = 'sol' if who == 'sol' else 'ayl'
+        sender = OTHER[reader]
+        keys = refs_of(sc)
+        # las conjuntas: mi elección la lee la otra al revelar
+        for n in sc['nodes']:
+            if n.get('joint'):
+                keys.add(f'{sender}_{n["joint"]["id"]}')
+        lst = sorted(k for k in keys if k.startswith(sender + '_') or (
+            k.startswith('mp_') and k not in COMPUTED and not re.search(r'_j\d+_(sol|ayl|grieta)$', k)))
+        sync.setdefault(f, {})[sender] = lst
+    with open(os.path.join(ROOT, 'src', 'data', 'epfinal_sync.json'), 'w', encoding='utf-8') as fh:
+        json.dump(sync, fh, ensure_ascii=False, separators=(',', ':'))
+    for f, d in sync.items():
+        print('sync', f, {k: len(v) for k, v in d.items()})
+    seen = set()
+    for w in WARN:
+        if w not in seen:
+            seen.add(w)
+            print('AVISO', w)
+
+
+if __name__ == '__main__':
+    main()

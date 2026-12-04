@@ -131,7 +131,7 @@ export function MultiRoomScreen() {
         {mine && other && !playing
           ? <button className="edel-ghost" style={{ marginTop: 12, padding: '7px 18px', fontSize: 13 }} onClick={() => choose(mine === 'soledad' ? 'ayla' : 'soledad')}>⇄ Cambiar entre nosotras</button>
           : <p style={{ margin: '14px 0 0', fontStyle: 'italic', fontSize: 16, color: '#ffd6f3', textAlign: 'center' }}>La primera que elija se queda con su protagonista; la otra recibe la que queda.</p>}
-        <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginTop: 16 }}>
+        <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', alignItems: 'center', gap: 12, marginTop: 16, maxWidth: 900 }}>
           <span className="alt-kick">EPISODIO</span>
           {multiEps.map((ep) => {
             const on = shared.ep === ep
