@@ -99,11 +99,25 @@
 [data-pmenu] .alt-sel { width: 100%; height: 210px; }
 [data-pmenu] .alt-h2 { text-align: center; }
 
-/* Portada en el móvil en vertical: la imagen recorre despacio todas las caras */
+/* Portada en el móvil en vertical: la imagen recorre muy despacio todas las caras
+   y se enfoca y desenfoca de forma sutil */
 @keyframes altPan {
-  0%, 6% { object-position: 0% 50%; }
-  44%, 56% { object-position: 100% 50%; }
-  94%, 100% { object-position: 0% 50%; }
+  0%, 5% { object-position: 0% 50%; }
+  45%, 55% { object-position: 100% 50%; }
+  95%, 100% { object-position: 0% 50%; }
 }
-.alt-pan { animation: altPan 36s ease-in-out infinite; }
-@media (prefers-reduced-motion: reduce) { .alt-pan { animation: none; } }
+@keyframes altFocus {
+  0%, 100% { filter: blur(0); }
+  50% { filter: blur(1.2px); }
+}
+.alt-pan { transform: scale(1.03); transform-origin: 50% 0; animation: altPan 64s ease-in-out infinite, altFocus 13s ease-in-out infinite; }
+
+/* Portada en el ordenador: al pasar el ratón se acerca un poco y respira el enfoque */
+.alt-cover { transition: transform 1.6s cubic-bezier(.2,.7,.2,1); transform-origin: 50% 40%; will-change: transform; }
+@media (hover: hover) {
+  .alt-screen:hover .alt-cover { transform: scale(1.05); animation: altFocus 7s ease-in-out infinite; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .alt-pan { animation: none; }
+  .alt-screen:hover .alt-cover { transform: none; animation: none; }
+}

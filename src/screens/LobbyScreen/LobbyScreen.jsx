@@ -30,7 +30,7 @@ export default function LobbyScreen() {
   return (
     <div className="alt-screen">
       <div className="edel-sky edel-fill" />
-      <img src="/assets/portada_otomeEDEL_alternativo.webp" alt="" className={P ? 'alt-pan' : undefined} style={{ position: 'absolute', top: 0, left: 0, width: '100%', height: P ? '108%' : '100%', objectFit: 'cover' }} />
+      <img src="/assets/portada_otomeEDEL_alternativo.webp" alt="" className={P ? 'alt-pan' : 'alt-cover'} style={{ position: 'absolute', top: 0, left: 0, width: '100%', height: P ? '108%' : '100%', objectFit: 'cover' }} />
       <div className="edel-fill" style={{ pointerEvents: 'none', background: P ? 'linear-gradient(rgba(20,20,46,0) 0%, rgba(20,20,46,0) 30%, rgba(20,20,46,.6) 42%, rgba(20,20,46,.93) 56%, rgba(20,20,46,.97) 100%)' : 'linear-gradient(rgba(20,20,46,0) 0%, rgba(20,20,46,0) 34%, rgba(20,20,46,.55) 52%, rgba(20,20,46,.9) 74%, rgba(20,20,46,.96) 100%)' }} />
       <EdelBackdrop sky={false} />
       <Spark size={30} color="#ff5fd0" style={{ position: 'absolute', top: 90, left: 80, animation: 'heartDrift 5s ease-in-out infinite' }} />
