@@ -94,6 +94,16 @@
 [data-pmenu] .alt-routes button { flex: 1 1 0; padding: 8px 6px; font-size: 12px; }
 [data-pmenu] .alt-photo { width: auto; padding: 10px 10px 14px; }
 [data-pmenu] .alt-pill { font-size: 20px; padding: 8px 16px; }
-[data-pmenu] .mode-card { width: 100%; box-sizing: border-box; padding: 18px 20px; }
+[data-pmenu] .mode-card { width: 100%; box-sizing: border-box; padding: 14px 18px; gap: 6px; }
+[data-pmenu] .mode-card .mode-text { display: none; }
 [data-pmenu] .alt-sel { width: 100%; height: 210px; }
 [data-pmenu] .alt-h2 { text-align: center; }
+
+/* Portada en el móvil en vertical: la imagen recorre despacio todas las caras */
+@keyframes altPan {
+  0%, 6% { object-position: 0% 50%; }
+  44%, 56% { object-position: 100% 50%; }
+  94%, 100% { object-position: 0% 50%; }
+}
+.alt-pan { animation: altPan 36s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .alt-pan { animation: none; } }
