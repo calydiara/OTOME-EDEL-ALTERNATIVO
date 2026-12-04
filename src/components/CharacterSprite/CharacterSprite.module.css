@@ -46,6 +46,9 @@
 }
 
 /* ── Móvil en vertical ── */
-:global([data-portrait]) .wrapper { bottom: 100px; }
-:global([data-portrait]) .sprite { transform: scale(0.46); }
+:global([data-portrait]) .wrapper { bottom: 150px; }
+:global([data-portrait]) .sprite { transform: scale(0.3); }
 :global([data-portrait]) .small { bottom: 230px; left: 55%; }
+
+/* ── Escritorio agrandado: personajes un 15 % más grandes ── */
+:global([data-expanded]) .sprite { transform: scale(0.85); }

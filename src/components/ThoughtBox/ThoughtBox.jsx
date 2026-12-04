@@ -43,11 +43,12 @@ export default function ThoughtBox({ node }) {
   if (!protagonist) return null
 
   const isThought = node?.type === 'thought'
+  const otherTalking = node?.type === 'dialogue' && !!node.character
   const faceSrc = face.src
 
   return (
     <>
-      <div className={styles.avatarWrap}>
+      <div className={`${styles.avatarWrap} ${otherTalking ? styles.otherTalking : ''}`}>
         <div className={styles.avatarRing} style={{ background: routeOf(protagonistId).face }}>
           <img
             className={styles.avatar}

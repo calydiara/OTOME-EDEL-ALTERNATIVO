@@ -79,13 +79,13 @@
 /* ── Móvil en horizontal: foto +30 %, burbuja a todo el ancho y texto +30 % ── */
 :global([data-mobile]) .avatarWrap {
   left: 16px;
-  bottom: 16px;
+  bottom: var(--safe-bottom, 16px);
   transform: scale(1.3);
   transform-origin: left bottom;
 }
 :global([data-mobile]) .bubble {
   top: auto !important;
-  bottom: 16px;
+  bottom: var(--safe-bottom, 16px);
   left: 290px;
   right: 16px;
   width: auto;
@@ -103,3 +103,6 @@
 :global([data-portrait]) .bubble { top: auto !important; left: 10px; right: 10px; bottom: 10px; width: auto; box-sizing: border-box; transform: none; padding: 38px 18px 18px; border-radius: 24px; }
 :global([data-portrait]) .bubble::before, :global([data-portrait]) .bubble::after { display: none; }
 :global([data-portrait]) .text { font-size: 16px; max-height: 230px; }
+
+/* En vertical, cuando habla otro personaje no se muestra la foto de la protagonista */
+:global([data-portrait]) .otherTalking { display: none; }

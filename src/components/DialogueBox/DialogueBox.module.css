@@ -126,23 +126,26 @@
   .box:hover::after { background: var(--acc-soft); }
 }
 
-/* ── Móvil en horizontal: cuadros a todo el ancho (junto a la foto) y texto +30 % ── */
+/* ── Disposición inmersiva (móvil en horizontal / escritorio agrandado): texto +30 %.
+   Los personajes hablan en bocadillo, encima de la foto de la protagonista; la voz
+   de la protagonista va en la barra inferior. --safe-bottom deja aire debajo. ── */
+:global([data-mobile]) { --safe-bottom: 16px; }
+:global([data-mobile][data-expanded]) { --safe-bottom: 58px; }
 :global([data-mobile]) .box {
   top: auto !important;
-  bottom: 16px;
-  left: 290px;
-  right: 16px;
-  width: auto;
-  padding: 22px 44px 26px;
+  bottom: calc(var(--safe-bottom) + 290px);
+  left: 120px;
+  width: 640px;
+  padding: 30px 42px 34px;
   border-radius: 30px;
 }
-:global([data-mobile]) .box::after { display: none; }
+:global([data-mobile]) .box::after { right: 70px; bottom: -18px; width: 40px; height: 40px; }
 :global([data-mobile]) .name { font-size: 18px; margin-bottom: 12px; }
-:global([data-mobile]) .text { font-size: 27px; max-height: 330px; }
+:global([data-mobile]) .text { font-size: 27px; max-height: 300px; }
 :global([data-mobile]) .ownVoiceBox {
   left: 290px;
   right: 16px;
-  bottom: 16px;
+  bottom: var(--safe-bottom);
   padding: 20px 44px;
   border-radius: 30px;
   min-height: 0;
@@ -161,3 +164,27 @@
 :global([data-portrait]) .box::after { display: none; }
 :global([data-portrait]) .name { margin: 0 0 12px 66px; font-size: 12px; min-height: 16px; }
 :global([data-portrait]) .text, :global([data-portrait]) .ownVoiceText { font-size: 16px; line-height: 1.5; max-height: 230px; }
+
+/* Vertical: el bocadillo de los personajes se distingue de la barra de la protagonista:
+   etiqueta con el nombre, cola hacia el personaje y fondo blanco con borde del color de la ruta */
+:global([data-portrait]) .box {
+  left: 16px; right: 16px; bottom: 14px;
+  padding: 22px 18px 18px;
+  background: #ffffff;
+  border: 2px solid var(--name);
+  border-top-width: 2px;
+  border-radius: 20px;
+  overflow: visible;
+}
+:global([data-portrait]) .box::after {
+  display: block; top: -11px; bottom: auto; right: auto; left: 50%;
+  width: 20px; height: 20px; margin-left: -10px; border-radius: 3px;
+  background: #ffffff; border: 2px solid var(--name); border-right: 0; border-bottom: 0;
+  box-shadow: none;
+}
+:global([data-portrait]) .box .name {
+  position: absolute; top: -13px; left: 16px; margin: 0; min-height: 0;
+  padding: 4px 12px; border-radius: 999px; background: var(--name); color: #fff;
+  font-size: 11px; line-height: 1.2;
+}
+:global([data-portrait]) .box .text { color: #1f2330; }
