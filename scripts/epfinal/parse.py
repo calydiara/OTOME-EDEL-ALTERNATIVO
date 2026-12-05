@@ -67,6 +67,7 @@ class Parser:
         self.name = name
         self.i = 0
         self.warnings = []
+        self.sub_bg = None
 
     def warn(self, msg, line=None):
         self.warnings.append(f'{self.name}:{(line if line is not None else self.i) + 1}: {msg}')
@@ -96,6 +97,7 @@ class Parser:
                 title = m.group(2).strip()
                 sc = self.scene_header(title)
                 if sc is not None:
+                    self.sub_bg = None
                     cur = sc
                     scenes.append(cur)
                     self.i += 1
@@ -183,6 +185,9 @@ class Parser:
                     tr = {'🟣': 'shared', '🟠': 'sol', '🟢': 'ayl'}[mk.group(1)]
                     h = re.sub(r'\s*·?\s*(🟣|🟠|🟢)\s*(Soledad|Ayla)?', '', h).strip()
                 items.append(item('sub', title=h, track=tr, line=self.i))
+                for k, b in (self.sub_bg or {}).items():
+                    if h.startswith(k + ' ') or h.startswith(k + ' ·') or h.startswith(k + ' —'):
+                        items.append(item('bg', all=b, line=self.i))
                 self.i += 1
                 continue
             if s.startswith('>'):
@@ -212,37 +217,91 @@ class Parser:
 
     def speaker(self, s):
         """**Nombre** `sprite` (+ línea siguiente) · o en línea: **Nombre** `sprite` — «…»."""
-        m = re.match(r'^\*\*([^*]+?)\*\*\s*(`[^`]*`)?\s*(\*\([^)]*\)\*)?\s*(?:·\s*(`[^`]*`))?\s*(?:—\s*(.+))?$', s)
+        remote = None
+        mr = re.match(r'^(\*\*[^*]+?\*\*)\s*(📞|📱)\s*(.*)$', s)
+        if mr:
+            remote = 'video' if mr.group(2) == '📱' else 'call'
+            s = f'{mr.group(1)} {mr.group(3)}'.strip()
+        m = re.match(r'^\*\*([^*]+?)\*\*\s*(`[^`]*`)?\s*(\*\([^)]*\)\*)?\s*(?:·\s*(`[^`]*`))?\s*(\*\([^)]*\)\*)?\s*(?:—\s*(.+))?$', s)
         if not m:
             return None
         name = m.group(1).strip()
         if name.startswith('→') or name.startswith('⇄') or name.endswith(':'):
             return None
         tag = (m.group(2) or m.group(4) or '').strip('`')
-        aside = (m.group(3) or '').strip('*()')
-        inline = m.group(5)
+        aside = (m.group(3) or m.group(5) or '').strip('*()')
+        inline = m.group(6)
         line = self.i
         self.i += 1
+        if m.group(4) and '/' not in tag and not remote:
+            # Cabecera de viñeta «**Grace** · `fondo`»: lo que sigue es narración en ese escenario
+            return [item('vignette', title=name, bg=tag or None, line=line)]
         if inline is None:
             # texto en las líneas siguientes (hasta línea vacía)
             texts = []
             while self.i < len(self.lines) and self.lines[self.i].strip() and not self.lines[self.i].startswith(('>', '**', '#', '|', '---')):
                 texts.append(self.lines[self.i].strip())
                 self.i += 1
+            if not texts and remote:
+                self.warn(f'línea {remote} sin texto: {name}', line)
+                return []
             if not texts:
                 # Encabezado de viñeta («**Ryan y Lucas** · `lotus`»): se trata como título
                 return [item('vignette', title=name, bg=tag or None, line=line)]
             text = ' '.join(texts)
         else:
             text = inline
-        return [item('dlg', name=name, tag=tag, aside=aside, text=strip_md(text), line=line)]
+        return [item('dlg', name=name, tag=tag, aside=aside, text=strip_md(text), remote=remote, line=line)]
 
     # ── bloques citados ───────────────────────────────────────────────
+    def escenario(self, s):
+        """Línea «**ESCENARIO:** …» → {'all'|'sol'/'ayl'|'variants'|'subs'}, o None si no fija fondo."""
+        s = s[len('**ESCENARIO:**'):].strip()
+        if s.startswith('varios'):
+            return {'all': 'pantalla_negra'}   # cada viñeta trae su fondo; entre ellas, fundido
+        gray = bool(re.search(r'en gris|filtro del Sosiego', s))
+        def g(b):
+            return f'gris:{b}' if gray else b
+        if s.startswith('—') or 'sin escenario' in s:
+            return {'all': 'blanco' if 'recuerdo' in s else 'pantalla_negra'}
+        if '🟠' in s and '🟢' in s:
+            a = re.search(r'🟠\s*`([^`]+)`', s)
+            b = re.search(r'🟢\s*`([^`]+)`', s)
+            # Cada una en su sitio: la otra solo por el móvil (videollamada o mensajes)
+            return {'sol': g(a.group(1)), 'ayl': g(b.group(1)),
+                    'apart': 'video' if re.search(r'📱|videollamada', s) else 'chat'}
+        if 'pantalla partida' in s:
+            # Soledad bajo el techo de agua (abajo), Ayla sobre el charco (arriba)
+            up = re.search(r'`([^`]+)`\s*\*\(arriba', s)
+            dn = re.search(r'`([^`]+)`\s*\*\(abajo', s)
+            return {'sol': g(dn.group(1)), 'ayl': g(up.group(1))}
+        vs = re.findall(r'variante (\w+)\s*`([^`]+)`', s)
+        if vs:
+            return {'variants': {k.lower(): g(b) for k, b in vs}}
+        subs = re.findall(r'`([^`]+)`\s*\*\((\d+\.\d+)\)\*', s)
+        if subs:
+            return {'all': g(subs[0][0]), 'subs': {k: g(b) for b, k in subs}}
+        m = re.search(r'`([^`]+)`', s)
+        if not m:
+            self.warn('escenario raro: ' + s[:80])
+            return None
+        return {'all': g(m.group(1))}
+
     def quote(self):
         line = self.i
         q = self.blockquote()
+        q = [re.sub(r'^(💬|📞|📱|🎞️|🎞)\s*', '', x) for x in q]
         head = q[0]
         out = []
+        esc = [x for x in q if x.startswith('**ESCENARIO:**')]
+        if esc:
+            e = self.escenario(esc[-1])
+            if e and e.get('subs'):
+                self.sub_bg = e['subs']
+            res = [item('note', text=' '.join(q), line=line)]
+            if e:
+                res.append(item('bg', line=line, **{k: v for k, v in e.items() if k != 'subs'}))
+            return res
         if head.startswith('**PENSAMIENTO**'):
             m = re.match(r'\*\*PENSAMIENTO\*\*\s*(?:\((\w+)\))?\s*·\s*(.+?)\s*(`[^`]+`)?\s*$', head)
             if not m:
@@ -290,9 +349,12 @@ class Parser:
                 elif cur and ln:
                     cur['body'].append(ln)
             return [item('msg', frm=c['frm'], dest=c['dest'], text=strip_md(' '.join(c['body'])), line=line) for c in out]
-        if head.startswith('**LLAMADA**'):
-            m = re.match(r'\*\*LLAMADA\*\*\s*·\s*\*\*([^*]+)\*\*\s*→\s*\*\*([^*]+)\*\*', head)
-            out.append(item('call', frm=m.group(1) if m else None, to=m.group(2) if m else None, line=line))
+        if head.startswith('**LLAMADA**') or head.startswith('**VIDEOLLAMADA**'):
+            m = re.match(r'\*\*(?:VIDEO)?LLAMADA\*\*\s*·\s*\*\*([^*]+)\*\*\s*→\s*\*\*([^*]+)\*\*', head)
+            if not m:
+                self.warn('llamada rara: ' + head[:80], line)
+            out.append(item('call', frm=m.group(1) if m else None, to=m.group(2) if m else None,
+                            video=head.startswith('**VIDEO'), line=line))
             return out
         if head.startswith('**VOZ'):
             cond_kind = 'rama' if 'RAMA' in head else ('grietas' if 'grietas' in head else 'expr')

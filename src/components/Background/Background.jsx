@@ -17,7 +17,10 @@ const MORADO = MORADO_LAYERS.join(', ')
 const urlOf = (id) => `url('/assets/backgrounds/${id}.webp')`
 
 export default function Background() {
-  const backgroundId = useGameStore((s) => s.backgroundId)
+  const stored = useGameStore((s) => s.backgroundId)
+  // «gris:<fondo>»: el escenario sin color (fuera del tiempo, filtro del Sosiego)
+  const gray = typeof stored === 'string' && stored.startsWith('gris:')
+  const backgroundId = gray ? stored.slice(5) : stored
 
   let bgStyle
   if (backgroundId === 'pantalla_negra') {
@@ -38,5 +41,6 @@ export default function Background() {
     bgStyle = { backgroundImage: `${backgroundId.split('|').map(urlOf).join(', ')}, ${MORADO}` }
   }
 
+  if (gray) bgStyle = { ...bgStyle, filter: 'grayscale(1) brightness(0.9)' }
   return <div className={styles.background} style={bgStyle} />
 }

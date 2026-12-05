@@ -89,9 +89,17 @@ def warn(msg):
     WARN.append(msg)
 
 
+SPECIAL_BG = {'pantalla_negra', 'blanco'}
+
+
 def bg_of(name):
     if not name:
         return None
+    if name in SPECIAL_BG:
+        return name
+    if name.startswith('gris:'):
+        b = bg_of(name[5:])
+        return f'gris:{b}' if b else None
     name = BG_ALIAS.get(name, name)
     if name.split('|')[-1] in BGS:
         return name
@@ -306,8 +314,13 @@ class Builder:
         last_joint = ctx.joint
         last_by = dict(ctx.last_by or {})
         prev_joint = False
+        apart = ctx.apart
+        aparts = {}
         for it in items:
             k = it['kind']
+            if k == 'bg':
+                apart = it.get('apart')
+            aparts[id(it)] = apart
             if k == 'trackmark':
                 track = it['track']
                 continue
@@ -341,7 +354,7 @@ class Builder:
                     entry = self.cvars([p[0] for p in plan[j:i + 1]], entry)
                 i = j - 1
                 continue
-            sub = Ctx(ctx, track=track, anchor=dec, joint=joint, last_by=lb)
+            sub = Ctx(ctx, track=track, anchor=dec, joint=joint, last_by=lb, apart=aparts.get(id(it)))
             if k == 'sync':
                 vis = track in ('shared', 'ayl') or self.me == 'sol'
                 if vis:
@@ -358,6 +371,7 @@ class Builder:
     def item(self, it, cont, ctx):
         k = it['kind']
         line = it.get('line', 0)
+        self.apart = ctx.apart
         if k == 'narr':
             return self.seq([{'type': 'narration', 'character': None, 'text': it['text']}], cont)
         if k == 'dlg':
@@ -378,6 +392,19 @@ class Builder:
             return self.group(it, cont, ctx)
         if k == 'voz':
             return self.voz(it, cont)
+        if k == 'bg':
+            # «ESCENARIO:» en mitad de la escena: manda el último leído (se aplica al siguiente nodo con pantalla)
+            if it.get('variants'):
+                vs = [(a, bg_of(b)) for a, b in it['variants'].items()]
+                p = 'ayl' if any(a in ('xavier', 'lydia') for a, _ in vs) else 'sol'
+                if p != self.me:
+                    return cont
+                return self.add({'type': 'cond', 'cases': [], 'else': cont,
+                                 '_bgvar': [(f"{anc(p)} === '{a}'", b) for a, b in vs if b]})
+            b = bg_of(it.get(self.me) or it.get('all'))
+            if not b:
+                return cont
+            return self.add({'type': 'cond', 'cases': [], 'else': cont, '_bgset': b})
         if k == 'msg':
             # Mensaje de móvil: burbuja de chat centrada con el nombre de quien escribe
             frm = it['frm']
@@ -394,9 +421,19 @@ class Builder:
             mine = frm.lower() == PNAME[self.me].lower()
             other = to if mine else frm
             if not mine and to.lower() != PNAME[self.me].lower():
+                if it.get('video'):
+                    return cont
                 return self.seq([{'type': 'narration', 'character': None, 'text': f'{frm} llama a {to}.'}], cont)
-            nd = {'type': 'phone', 'character': NAME_ID.get(other.lower()), 'speakerName': other, 'text': None,
-                  'callLabel': 'Llamando…' if mine else 'Llamada entrante'}
+            label = 'Videollamada' if it.get('video') else ('Llamando…' if mine else 'Llamada entrante')
+            if other == '{ancla}':
+                cases = []
+                for a in ANCHORS[self.me]:
+                    nd = self.add({'type': 'phone', 'character': NAME_ID[a], 'speakerName': a.capitalize(),
+                                   'text': None, 'callLabel': label, 'next': cont})
+                    cases.append({'if': f"{anc(self.me)} === '{a}'", 'next': nd})
+                return self.add({'type': 'cond', 'cases': cases, 'else': cont})
+            nd = {'type': 'phone', 'character': self.who_id(other), 'speakerName': other, 'text': None,
+                  'callLabel': label}
             return self.seq([nd], cont)
         if k == 'flashback':
             # Recuerdos: fondo blanco con el escenario al 30 %; al acabar se vuelve al fondo de antes
@@ -455,7 +492,14 @@ class Builder:
             nd['character'] = None
             if sp:
                 nd['protagonistExpression'] = sp[2]
-            return nd
+            return self.remote(nd, self.me)
+        if low == PNAME[self.other].lower() and getattr(self, 'apart', None) and not it.get('remote'):
+            return self.remote({'type': 'dialogue', 'character': PID[self.other], 'text': it['text']}, self.other)
+        if it.get('remote'):
+            # No está en el mismo sitio: solo se oye (o se ve) por el móvil, sin sprite
+            out = {'type': 'phone', 'character': self.who_id(name) or cid, 'speakerName': name, 'text': it['text'],
+                   'callLabel': 'Videollamada' if it['remote'] == 'video' else 'Llamada'}
+            return out
         if cid:
             if cid == 'noa':
                 cid = 'noa'
@@ -464,6 +508,9 @@ class Builder:
                 nd['expression'] = sp[2]
                 nd['lookChanges'] = {cid: sp[1]}
             if it.get('aside'):
+                if it['aside'].strip().lower() == 'voz':
+                    nd['hideSprite'] = True      # solo se oye: sin cuerpo en pantalla
+                    return nd
                 if PHONE_RE.search(it['aside']):
                     return phone_line(nd, name, it['aside'])
                 nd['text'] = f'({it["aside"]}) {nd["text"]}'
@@ -479,7 +526,31 @@ class Builder:
             nd = {'type': 'narration', 'character': None, 'text': f'{name}: «{it["text"]}»'}
         return nd
 
+    def who_id(self, name):
+        """Id de personaje de un nombre; «Mamá»/«Papá» dependen de la protagonista."""
+        low = name.lower().split(' y ')[0].strip()
+        fam = {'mamá': {'sol': 'madre', 'ayl': 'ingrid'}, 'mama': {'sol': 'madre', 'ayl': 'ingrid'},
+               'papá': {'sol': 'padre', 'ayl': 'henrik'}, 'papa': {'sol': 'padre', 'ayl': 'henrik'}}
+        if low in fam:
+            return fam[low][self.me]
+        return NAME_ID.get(low)
+
+    def remote(self, nd, who):
+        """Cada una en su sitio: lo que se dicen va por mensaje o por videollamada, nunca con sprite."""
+        ap = getattr(self, 'apart', None)
+        if not ap or nd.get('type') != 'dialogue':
+            return nd
+        if ap == 'chat':
+            return {'type': 'chat', 'character': PID[who], 'speakerName': PNAME[who], 'text': nd['text']}
+        if who == self.me:
+            return nd
+        return {'type': 'phone', 'character': PID[who], 'speakerName': PNAME[who], 'text': nd['text'],
+                'callLabel': 'Videollamada'}
+
     def said(self, label, who):
+        return self.remote(self._said(label, who), who)
+
+    def _said(self, label, who):
         """Nodo con la frase elegida: diálogo si va entre «», narración si es una acción."""
         t = label.strip()
         if t.startswith('«') or t.startswith('"'):
@@ -751,10 +822,10 @@ class Builder:
         meta = sc['meta']
         track = meta['track']
         notes = ' '.join(it['text'] for it in sc['items'] if it['kind'] == 'note')
-        m = re.search(r'ESCENARIO:\*\*\s*`([^`]+)`', notes)
-        bg = bg_of(m.group(1)) if m else None
-        if re.search(r'ESCENARIO:\*\*\s*variante', notes):
-            bg = 'pantalla_negra'    # cada variante pone el suyo
+        first = next((it for it in sc['items'] if it['kind'] == 'bg'), None)
+        bg = None
+        if first is not None:
+            bg = 'pantalla_negra' if first.get('variants') else bg_of(first.get(self.me) or first.get('all'))
         hm = re.search(r'HORA:\*\*\s*([^>]*?)(?:\s*>|$)', notes)
         hora = strip_md(hm.group(1)) if hm else ''
         ctx = Ctx(track=track, scene_track=track, anchor=None, joint=None)
@@ -896,6 +967,7 @@ SID = {'sol': 'sol', 'ayl': 'ayla'}
 def scenes_of(file):
     p = Parser(open(os.path.join(SRC, file + '.md'), encoding='utf-8').read(), file)
     sc = p.parse()
+    WARN.extend(w for w in p.warnings if 'convergencia suelta' not in w)
     return [s for s in sc if s['meta']['kind'] == 'scene']
 
 
@@ -980,50 +1052,25 @@ def build_chapter(me, key):
     sc = {'id': sid, 'title': title, 'background': None,
           'multiFile': f'c{chapter}{"" if chapter < 3 else key}', 'nodes': nodes}
     fix_backgrounds(sc, chapter if chapter < 3 else f'3{key}', me)
-    fix_texts(sc)
+    fix_texts(sc, me)
     return sid, sc
 
 
 # Fondos que el guion no marca bien: (capítulo, yo o None) → [(inicio del texto, fondo)]
 # «a|b»: se ve «a» cuando exista el archivo; mientras, «b».
-COMUN = 'astraea_sala_comun|astraea_sede'
-INGRID = 'casa_ingrid_exterior_dia|casa_soledad_exterior_dia'
 BG_FIX = {
+    # Las líneas «ESCENARIO:» del guion mandan; aquí solo lo que el guion cuenta sin escenario propio
     (1, None): [
-        ('Ethan arranca.', 'coche_interior_dia'),
-        ('En la oscuridad se oye', 'pantalla_negra'),
+        ('En la oscuridad se oye', 'pantalla_negra'),     # «Las dos pantallas se funden en negro»
         ('Se oye la pluma', 'pantalla_negra'),
         ('Solo se oye el reloj', 'pantalla_negra'),
     ],
-    (1, 'sol'): [
-        ('scene_3B', 'habitacion_Soledad_noche'),
-        ('scene_4', 'habitacion_Soledad_noche'),
-        ('scene_4B', 'sala_medica_astraea'),
-        ('scene_5', COMUN),
-        ('Al recoger, Luna arrastra', 'cocina_soledad_dia|comedor_soledad_dia'),
-        ('Vuelven al comedor', 'comedor_soledad_dia'),
-        ('scene_8', 'callejones_guadalajara_dia'),
-        ('En la sala común de Astraea', COMUN),
-        ('Al otro lado, Guadalajara', 'calle_interseccion_disonancia'),
-        ('La mansión Mendoza huele', 'mansion_mendoza_interior_disonancia'),
-        ('Luna está sola en la sala de reuniones', 'astraea_sede'),
-        ('Ethan contesta en diez segundos', 'astraea_sala_entrenamiento'),
-        ('Frey abre la puerta en calcetines', 'habitacion_frey_noche|astraea_pasillo'),
+    (2, None): [
+        ('En el blanco,', 'blanco'),                      # «Las dos pantallas se funden en blanco»
     ],
     (1, 'ayl'): [
-        ('scene_4', 'piso_ayla_salon_noche'),
-        ('Lydia se va a su examen', 'parada_bus_dia'),
+        ('Lydia se va a su examen', 'parada_bus_dia'),   # «se queda sola en la parada del bus»
         ('Cuando llega, se sube', 'autobus_dia'),
-    ],
-    ('3b', 'ayl'): [
-        ('La azotea de un edificio del centro', 'azotea_ciudad_noche'),
-        ('El salón del piso con todas las luces apagadas', 'piso_ayla_salon_noche'),
-        ('El gimnasio de Astraea, vacío', 'astraea_sala_entrenamiento'),
-    ],
-    ('3m', None): [
-        ('El comedor de los Ramírez', 'comedor_soledad_dia'),
-        ('La casa de Ingrid. Ingrid pone', INGRID),
-        ('El patio de los Leones, de noche, como siempre. Pero ya', 'palacio_infantado_patio_noche'),
     ],
 }
 
@@ -1036,7 +1083,96 @@ def succ(n):
     return [x for x in out if x]
 
 
+LOGIC = ('cond', 'set', 'state')
+
+
+def remap(n, f):
+    """Copia de un nodo con sus sucesores pasados por f."""
+    c = dict(n)
+    for k in ('next', 'else'):
+        if c.get(k):
+            c[k] = f(c[k])
+    if c.get('cases'):
+        c['cases'] = [{**x, 'next': f(x['next'])} for x in c['cases']]
+    if c.get('choices'):
+        c['choices'] = [{**x, 'next': f(x['next'])} if x.get('next') else x for x in c['choices']]
+    if c.get('branches'):
+        c['branches'] = {k: f(v) for k, v in c['branches'].items()}
+    return c
+
+
+def apply_markers(sc):
+    """Marcas de «ESCENARIO:»: el fondo pasa al primer nodo con pantalla que viene detrás."""
+    nodes = sc['nodes']
+    by = {n['id']: n for n in nodes}
+    marker = lambda n: '_bgset' in n or '_bgvar' in n
+
+    def heads(nid, seen):
+        n = by.get(nid)
+        if n is None or nid in seen:
+            return []
+        seen.add(nid)
+        if marker(n):
+            return []
+        if n['type'] in LOGIC:
+            return [h for x in succ(n) for h in heads(x, seen)]
+        if n['type'] == 'goto':
+            return []
+        return [n]
+
+    for n in list(nodes):
+        if '_bgset' in n:
+            for h in heads(n['else'], set()):
+                if 'background' not in h:
+                    h['background'] = n['_bgset']
+    # Variantes por ancla: copia del primer nodo de la variante con su fondo
+    for n in list(nodes):
+        if '_bgvar' not in n:
+            continue
+        cases = []
+        for i, (cond, b) in enumerate(n['_bgvar']):
+            made = {}
+
+            def clone(nid, depth=0):
+                m = by.get(nid)
+                if m is None or marker(m) or m['type'] == 'goto' or depth > 6:
+                    return nid
+                if nid in made:
+                    return made[nid]
+                if m['type'] in LOGIC:
+                    made[nid] = nid    # mientras se copia
+                    c = remap(m, lambda x: clone(x, depth + 1))
+                elif 'background' in m:
+                    return nid
+                else:
+                    c = dict(m)
+                    c['background'] = b
+                c['id'] = f'{nid}_v{i}'
+                made[nid] = c['id']
+                nodes.append(c)
+                by[c['id']] = c
+                return c['id']
+            cases.append({'if': cond, 'next': clone(n['else'])})
+        n['cases'] = cases
+        del n['_bgvar']
+    # Fuera las marcas simples: quien apuntaba a ellas apunta a lo que sigue
+    gone = {n['id']: n['else'] for n in nodes if '_bgset' in n}
+
+    def real(x):
+        while x in gone:
+            x = gone[x]
+        return x
+    keep = []
+    for i, n in enumerate(nodes):
+        if n['id'] in gone and i > 0:
+            continue
+        n.pop('_bgset', None)
+        keep.append(remap(n, real) if gone else n)
+    sc['nodes'] = keep
+
+
 def fix_backgrounds(sc, chapter, me):
+    apply_markers(sc)
     nodes = sc['nodes']
     by = {n['id']: n for n in nodes}
     rules = BG_FIX.get((chapter, None), []) + BG_FIX.get((chapter, me), [])
@@ -1091,7 +1227,34 @@ HUECOS = {
 }
 
 
-def fix_texts(sc):
+def fix_ancla(sc, me):
+    """«{ancla}» → nombre del ancla de la protagonista (nunca se ve entre llaves)."""
+    nodes = sc['nodes']
+    extra = []
+    for n in nodes:
+        raw = json.dumps(n, ensure_ascii=False)
+        if '{ancla}' not in raw:
+            continue
+        cases, other = [], None
+        for a in ANCHORS[me] + [None]:
+            name = a.capitalize() if a else 'su lazo'
+            txt = re.sub(r'(^|(?<=[«"(¿¡*])|(?<=[.!?]\s))\{ancla\}', lambda m: m.group(1) + name[0].upper() + name[1:], raw)
+            txt = txt.replace('{ancla}', name)
+            cp = json.loads(txt)
+            cp['id'] = f'{n["id"]}_{a or "x"}'
+            extra.append(cp)
+            if a:
+                cases.append({'if': f"{anc(me)} === '{a}'", 'next': cp['id']})
+            else:
+                other = cp['id']
+        keep = n['id']
+        n.clear()
+        n.update({'id': keep, 'type': 'cond', 'cases': cases, 'else': other})
+    nodes.extend(extra)
+
+
+def fix_texts(sc, me):
+    fix_ancla(sc, me)
     nodes = sc['nodes']
     by = {n['id']: n for n in nodes}
     # Notas de diseño que se han colado como texto: se saltan
