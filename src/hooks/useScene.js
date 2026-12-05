@@ -182,8 +182,10 @@ export function useScene(sceneId) {
     setLoading(true)
     setError(null)
 
+    let live = true
     loadScene(sceneId)
       .then((data) => {
+        if (!live) return   // otra carga la ha sustituido (no se gasta el salto pendiente)
         setScene(data)
         markSceneVisited(sceneId)
         setPhoneCallActive(false)
@@ -209,13 +211,17 @@ export function useScene(sceneId) {
         setLoading(false)
       })
       .catch((err) => {
+        if (!live) return
         console.error(`[useScene] Error cargando escena "${sceneId}":`, err)
         setError(err)
         setLoading(false)
       })
+    return () => { live = false }
   }, [sceneId])
 
   useEffect(() => {
+    // Por dónde va la partida (para volver a la misma frase si se recarga en una sala)
+    useGameStore.setState({ currentNodeId: currentNode?.id ?? null })
     const spriteChar   = currentNode?.activeCharacter ?? null
     const dialogueChar = currentNode?.character ?? null
     // hideSprite: el personaje habla (nombre y bocadillo normales) pero su

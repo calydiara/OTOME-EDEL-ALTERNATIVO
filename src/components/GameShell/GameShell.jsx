@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { AltLogo, PoweredBy } from '../Edel/Edel'
 import { ROUTE, routeOf } from '../../constants/theme'
 import styles from './GameShell.module.css'
+import { useRoom } from '../../multi/room'
 
 const PATHS = {
   play: <path d="M7 4l13 8-13 8z" />,
@@ -67,6 +68,9 @@ export default function GameShell({
   onNav, onSwitch, settings, book, children, overlays, onExpand, onShrink,
 }) {
   const r = routeOf(protagonistId)
+  // En la sala, cada una ve su propio nombre (el que puso al entrar)
+  const roomName = useRoom((s) => (s.status !== 'off' ? s.name : null))
+  const player = (multi && roomName) || r.player
   const photo = `/assets/avatars/${r === ROUTE.ayla ? 'isa' : 'sara'}.webp`
   const [menu, setMenu] = useState(false)
   const toggle = (p) => { setMenu(false); setPanel(panel === p ? null : p) }
@@ -94,7 +98,7 @@ export default function GameShell({
           <span className={styles.immChips}>
             {lazos !== null && <span><i style={{ color: '#ff6fae' }}>♥</i> {lazos}%</span>}
             {images && <span><i style={{ color: 'var(--acc-t)' }}>✦</i> {images}</span>}
-            <span className={styles.immPlayer}><img src={photo} alt="" />{r.player}</span>
+            <span className={styles.immPlayer}><img src={photo} alt="" />{player}</span>
           </span>
         </header>
         <nav className={styles.immRail} aria-label="Acciones">
@@ -122,7 +126,7 @@ export default function GameShell({
         <header className={styles.phoneTop}>
           <span className="alt-inline"><span className={`edel-neon ${styles.phoneLogo}`}>EDEL</span><span className="alt-mini" style={{ fontSize: 14 }}>alt.</span></span>
           <button className={styles.phonePlayer} aria-expanded={menu} onClick={() => { setPanel(null); setMenu((m) => !m) }}>
-            <img src={photo} alt="" />{r.player}<Icon name="down" />
+            <img src={photo} alt="" />{player}<Icon name="down" />
           </button>
         </header>
         <main className={styles.phoneStage}>
@@ -160,7 +164,7 @@ export default function GameShell({
       <div className={`edel-panel edel-hud ${styles.player}`}>
         <div className={styles.playerRow}>
           <img src={photo} alt="" />
-          <span className={styles.playerName}><b>{r.player}</b><small>RUTA DE {r.player.toUpperCase()} · {r.name.toUpperCase()}</small></span>
+          <span className={styles.playerName}><b>{player}</b><small>RUTA DE {player.toUpperCase()} · {r.name.toUpperCase()}</small></span>
           <span className={styles.playerEp}><b>{title}</b>{part && <small>Parte {partNow} de {partTotal}</small>}</span>
         </div>
         <div className={styles.chips}>

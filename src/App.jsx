@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { resumeRoom } from './multi/room'
 import { useGameStore } from './store/gameStore'
 import LobbyScreen from './screens/LobbyScreen/LobbyScreen'
 import { MultiNameScreen, MultiRoomScreen } from './screens/MultiScreens/MultiScreens'
@@ -56,6 +57,7 @@ export default function App() {
 
   useEffect(() => {
     initSession()
+    resumeRoom().catch(() => {})
   }, [initSession])
 
   useEffect(() => {

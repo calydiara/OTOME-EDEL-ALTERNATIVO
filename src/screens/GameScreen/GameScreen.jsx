@@ -56,6 +56,10 @@ export default function GameScreen() {
     return () => { cancelled = true }
   }, [imageReveal])
   const clearImageReveal   = useGameStore((s) => s.clearImageReveal)
+  // Al salir la imagen, un toque de lectura no la cierra sin verla (medio segundo de margen)
+  const revealAt = useRef(0)
+  useEffect(() => { if (imageReveal) revealAt.current = Date.now() }, [imageReveal])
+  const closeReveal = () => { if (Date.now() - revealAt.current > 600) clearImageReveal() }
   const setScreen          = useGameStore((s) => s.setScreen)
   const saveProgress       = useGameStore((s) => s.saveProgress)
   const userId             = useGameStore((s) => s.userId)
@@ -138,17 +142,28 @@ export default function GameScreen() {
   const [here, setHere] = useState(-1)
   const reached = useRef(new Map())
   const stageRef = useRef(null)
+  // Partes ya jugadas en otras partidas (se guardan en el navegador con cómo iba la partida)
+  const partsKey = `edelalt:parts:${selectedEpisode}:${protagonistId}`
+  const played = useRef({})
+  useEffect(() => {
+    try { played.current = JSON.parse(localStorage.getItem(partsKey) || '{}') } catch { played.current = {} }
+  }, [partsKey])
+  // El capítulo 3 del final sale de una escena que salta a la de su final: se sigue la escena actual
+  const partsFrom = sceneId?.startsWith('epf_') ? sceneId : null
   useEffect(() => {
     let off = false
-    loadParts(selectedEpisode, protagonistId).then((l) => { if (!off) setParts(l) })
+    loadParts(selectedEpisode, protagonistId, partsFrom).then((l) => { if (!off) setParts(l) })
     return () => { off = true }
-  }, [selectedEpisode, protagonistId])
+  }, [selectedEpisode, protagonistId, partsFrom])
   useEffect(() => {
     if (loading || !currentNode) return
     const i = parts.findIndex((p) => p.scene === sceneId && p.node === currentNode.id)
     if (i < 0) return
     setHere(i)
-    reached.current.set(i, { ...useGameStore.getState().runFlags })
+    const flags = { ...useGameStore.getState().runFlags }
+    reached.current.set(i, flags)
+    played.current[`${sceneId}|${currentNode.id}`] = flags
+    try { localStorage.setItem(partsKey, JSON.stringify(played.current)) } catch { /* sin espacio */ }
   }, [parts, sceneId, currentNode, loading])
 
   // Móvil en vertical: la foto se coloca según lo alto que sea el cuadro de texto
@@ -190,6 +205,7 @@ export default function GameScreen() {
         // Enter o espacio sobre un botón enfocado: lo pulsa, no avanza
         if (e.target instanceof Element && e.target.closest('button, a, input')) return
         e.preventDefault()
+        if (imageReveal && !confirmMenu && !menuOpen && !panel) { closeReveal(); return }
         if (!currentNode || isChoice || isWaitNode || wait || joint || imageReveal || confirmMenu || menuOpen || panel || currentNode.type === 'summary') return
         advanceTo(currentNode.next ?? null)
       }
@@ -240,6 +256,7 @@ export default function GameScreen() {
     if (snapshot) useGameStore.setState({ runFlags: { ...snapshot }, lovePulse: null })
     clearImageReveal()
     freezeAffinity()   // en una repetición, saltar no toca la afinidad
+    if (multi) setProgress({ pos: 0 })   // en la sala: vuelvo atrás, la otra no debe darme por adelantada
     if (decision.scene === sceneId) {
       jumpToNode(decision.node)
     } else {
@@ -268,11 +285,12 @@ export default function GameScreen() {
   }
 
   const bookParts = parts.map((p, i) => {
-    const seen = reached.current.has(i)
+    const before = played.current[`${p.scene}|${p.node}`]
+    const seen = reached.current.has(i) || !!before
     const isHere = i === here
     // Las partes sin jugar se abren al haber terminado el episodio (salvo si lleva
-    // lovómetro, que depende de todo lo decidido antes)
-    const open = !multi && (isHere || seen || (completed.includes(selectedEpisode) && !hasLovometer))
+    // lovómetro, que depende de todo lo decidido antes). En multijugador, solo las ya jugadas.
+    const open = isHere || seen || (!multi && completed.includes(selectedEpisode) && !hasLovometer)
     return { ...p, index: i, here: isHere, locked: !open, status: isHere ? 'AQUÍ ESTÁS' : seen ? 'JUGADA' : open ? 'DISPONIBLE' : 'BLOQUEADA' }
   })
   const keyBox = keyDecisions.length > 0 && (
@@ -318,7 +336,7 @@ export default function GameScreen() {
               )
 
   const bookList = (
-    <BookList parts={bookParts} onJump={(p) => handleJump(p, reached.current.get(p.index))}>{keyBox}</BookList>
+    <BookList parts={bookParts} onJump={(p) => handleJump(p, reached.current.get(p.index) ?? played.current[`${p.scene}|${p.node}`])}>{keyBox}</BookList>
   )
   const volumeBox = (
               <div className={styles.drawerSection}>
@@ -586,7 +604,8 @@ export default function GameScreen() {
           <div
             className={`edel-cursor ${styles.imageReveal}`}
             style={{ '--route': look.c, '--route-light': look.light, '--route-text': look.text }}
-            onClick={(e) => e.stopPropagation()}
+            // No bloquea: tocar en cualquier sitio (fuera de los botones) la cierra y se sigue leyendo
+            onClick={(e) => { e.stopPropagation(); if (!e.target.closest('button, a')) closeReveal() }}
           >
             <div className="edel-sky edel-fill" />
             {meta && <img src={`/assets/gallery/${meta.file}`} alt="" className={styles.revealBg} />}

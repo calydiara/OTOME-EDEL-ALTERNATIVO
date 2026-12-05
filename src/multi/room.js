@@ -117,28 +117,40 @@ export function leaveRoom() {
   const old = session
   session = null
   set(EMPTY)
+  forget()
   closeSession(old)
 }
 
-async function connect() {
-  if (!fb) {
-    const app = initializeApp(CONFIG)
-    // Una identidad por pestaña: si recargas, sigues siendo la misma jugadora
-    fb = { auth: initializeAuth(app, { persistence: browserSessionPersistence }), db: getDatabase(app) }
-  }
-  await fb.auth.authStateReady()
-  const user = fb.auth.currentUser ?? (await signInAnonymously(fb.auth)).user
-  goOnline(fb.db)
-  return user.uid
+let connecting = null
+function connect() {
+  // Una sola conexión a la vez (si se pide dos veces, se espera a la misma)
+  connecting ??= (async () => {
+    if (!fb) {
+      const app = initializeApp(CONFIG)
+      // Una identidad por pestaña: si recargas, sigues siendo la misma jugadora
+      fb = { auth: initializeAuth(app, { persistence: browserSessionPersistence }), db: getDatabase(app) }
+    }
+    await fb.auth.authStateReady()
+    const user = fb.auth.currentUser ?? (await signInAnonymously(fb.auth)).user
+    goOnline(fb.db)
+    return user.uid
+  })().finally(() => { connecting = null })
+  return connecting
+}
+
+/** Se empieza a conectar en cuanto se abre la pantalla de la sala, para que entrar sea rápido. */
+export function warmUp() {
+  connect().catch(() => {})
 }
 
 /** Ocupa una plaza libre; devuelve la referencia o un texto de error. */
-async function takeSeat(room, me, isNew) {
+async function takeSeat(room, me, isNew, resume) {
   const roomRef = ref(fb.db, `rooms/${room}`)
   const seats = (await read(roomRef)).val() ?? {}
   const others = Object.values(seats).filter((x) => x.uid !== me)
   if (isNew && Object.keys(seats).length) return 'retry'
-  if (!isNew && !others.length) return 'No hay ninguna sala abierta con ese código.'
+  // Al volver tras recargar, la sala puede estar vacía un momento: se vuelve a abrir
+  if (!isNew && !resume && !others.length) return 'No hay ninguna sala abierta con ese código.'
   if (others.length > 1) return 'Esa sala ya está llena: solo caben dos jugadoras.'
   const order = seats.b?.uid === me ? ['b', 'a'] : ['a', 'b']
   for (const id of order) {
@@ -153,7 +165,7 @@ async function takeSeat(room, me, isNew) {
 const FAIL = 'No se ha podido conectar. Comprueba tu internet y vuelve a intentarlo.'
 
 /** create=true crea una sala; si no, se une a `code`. Devuelve un texto de error o null. */
-export async function joinRoom({ name, code, create: isNew }) {
+export async function joinRoom({ name, code, create: isNew, resume = null }) {
   leaveRoom()
   const mine = { slot: null, stops: [] }
   session = mine
@@ -163,7 +175,13 @@ export async function joinRoom({ name, code, create: isNew }) {
     const me = await connect()
     if (session !== mine) return null
     set({ me })
-    return takeSeat(room, me, isNew)
+    if (resume) {
+      // Se recupera lo que había en la sala (protagonista elegida, episodio, partida)
+      const sh = resume.shared ?? SHARED
+      const owner = sh.owner && sh.owner === resume.me ? me : sh.owner
+      set({ shared: { ...sh, owner }, progress: { ...PROGRESS, ...resume.progress } })
+    }
+    return takeSeat(room, me, isNew, !!resume)
   }
   let late = false
   const attempt = enter().catch((e) => { console.error('[sala]', e); return FAIL })
@@ -212,3 +230,68 @@ useGameStore.subscribe((s, prev) => {
   if (s.currentScreen === 'game' || s.gameBehind) setProgress({ inGame: true })
   else if (get().progress.inGame) setProgress({ inGame: false, ended: s.currentScreen === 'episodeEnd' })
 })
+
+// ── Volver a la sala tras recargar la página ───────────────────────────
+// En móvil el navegador recarga a veces la pestaña (al cambiar de app, por
+// memoria…). Se guarda en la pestaña la sala y por dónde iba la partida, y al
+// volver a abrir se entra otra vez sola, en la misma frase.
+const KEEP = 'edelalt:sala'
+let keepTimer = null
+
+function remember() {
+  keepTimer = null
+  const r = get()
+  if (r.status === 'off' || r.status === 'connecting' || !r.code) return
+  const g = useGameStore.getState()
+  const playing = (g.currentScreen === 'game' || g.gameBehind) && g.sceneId && r.progress.run
+  const data = {
+    code: r.code, name: r.name, me: r.me, shared: r.shared, progress: r.progress,
+    game: playing ? { sceneId: g.sceneId, node: g.currentNodeId ?? null, flags: g.runFlags, pid: g.protagonistId, ep: g.selectedEpisode } : null,
+  }
+  try { sessionStorage.setItem(KEEP, JSON.stringify(data)) } catch { /* sin almacenamiento */ }
+}
+const later = () => { if (!keepTimer) keepTimer = setTimeout(remember, 250) }
+function forget() {
+  clearTimeout(keepTimer)
+  keepTimer = null
+  try { sessionStorage.removeItem(KEEP) } catch { /* nada */ }
+}
+
+useRoom.subscribe(later)
+useGameStore.subscribe((s, p) => {
+  if (s.currentNodeId !== p.currentNodeId || s.runFlags !== p.runFlags || s.currentScreen !== p.currentScreen || s.sceneId !== p.sceneId) later()
+})
+if (typeof window !== 'undefined') {
+  window.addEventListener('pagehide', () => { if (keepTimer) { clearTimeout(keepTimer); remember() } })
+  // Aviso al cerrar o recargar en mitad de una partida en sala
+  window.addEventListener('beforeunload', (e) => {
+    if (get().status === 'off' || !get().progress.inGame) return
+    remember()
+    e.preventDefault()
+    e.returnValue = ''
+  })
+}
+
+/** Al abrir la web: si esta pestaña estaba en una sala, se vuelve a entrar (y a la partida). */
+export async function resumeRoom() {
+  let data = null
+  try { data = JSON.parse(sessionStorage.getItem(KEEP) || 'null') } catch { /* nada */ }
+  if (!data?.code || !data.name) return false
+  const g = useGameStore.getState()
+  g.setGameMode('multi')
+  g.setScreen('multiRoom')
+  const error = await joinRoom({ name: data.name, code: data.code, resume: data })
+  if (error) return false
+  const gm = data.game
+  if (gm?.sceneId && gm.pid) {
+    g.selectProtagonist(gm.pid)
+    g.setSelectedEpisode(gm.ep)
+    useGameStore.setState({ runFlags: gm.flags ?? {} })
+    if (gm.node) g.setPendingNode(gm.node)
+    g.setScene(gm.sceneId)
+    g.newRun()
+    g.setScreen('game')
+    send()
+  }
+  return true
+}

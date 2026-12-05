@@ -188,6 +188,7 @@ export const useGameStore = create((set, get) => ({
   setNodeIndex: (idx) => set({ nodeIndex: idx }),
   // Salto a una decisión clave en otra escena (menú lateral): al cargarse la
   // escena nueva se empieza en este nodo en vez de en el primero.
+  currentNodeId: null,          // nodo en pantalla (para volver a él tras recargar en una sala)
   pendingNodeId: null,
   setPendingNode: (nodeId) => set({ pendingNodeId: nodeId }),
   clearPendingNode: () => set({ pendingNodeId: null }),

@@ -34,10 +34,13 @@ async function hasSession(request, user, pass) {
   return safeEqual(m[2], await sign(m[1], user, pass))
 }
 
-function loginPage(failed) {
+function loginPage(failed, request) {
   const error = failed ? '<p class="err" role="alert">Usuario o contraseña incorrectos.</p>' : ''
+  // La página de acceso es una página normal (200): un 401 sale como error en la consola.
+  // Lo que no es una página (imágenes, scripts…) sigue cerrado con 401.
+  const isPage = (request?.headers.get('accept') ?? '').includes('text/html')
   return new Response(LOGIN.replace('<!--ERROR-->', error), {
-    status: 401,
+    status: isPage ? 200 : 401,
     headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex, nofollow' },
   })
 }
@@ -67,7 +70,7 @@ export default async function middleware(request) {
       })
     }
     await new Promise((r) => setTimeout(r, 800)) // frena los intentos a ciegas
-    return loginPage(true)
+    return loginPage(true, request)
   }
-  return loginPage(false)
+  return loginPage(false, request)
 }

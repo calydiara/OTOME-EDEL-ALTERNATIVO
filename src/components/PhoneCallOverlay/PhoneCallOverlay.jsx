@@ -47,7 +47,7 @@ export default function PhoneCallOverlay({ node, onAdvance }) {
   const characterId  = node.character
   const allChars     = [...NPC_CHARACTERS, ...PROTAGONISTS]
   const charData     = allChars.find((c) => c.id === characterId)
-  const callerName   = charData?.name ?? characterId ?? '???'
+  const callerName   = node.speakerName ?? charData?.name ?? characterId ?? '???'
 
   const protagData    = PROTAGONISTS.find((p) => p.id === protagonistId)
   const expr          = callFrozenExpression ?? protagonistExpression ?? 'neutral'
@@ -73,7 +73,7 @@ export default function PhoneCallOverlay({ node, onAdvance }) {
         <div className={styles.cardHead}>
           <img src={`/assets/ui/icons/phone_${iconSet}.svg`} alt="" className={styles.iconInline} />
           <span className={styles.speaker} style={{ color: route.ink }}>{callerName}</span>
-          <span className={styles.remoteLabel}>Llamada entrante</span>
+          <span className={styles.remoteLabel}>{node.callLabel ?? 'Llamada entrante'}</span>
         </div>
         {node.text && <p className={styles.text}>{node.text}</p>}
       </div>

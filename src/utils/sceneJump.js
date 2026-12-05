@@ -11,7 +11,8 @@ function successors(node) {
   if (node.type === 'choice') return (node.choices ?? []).map((c) => c.next).filter(Boolean)
   if (node.type === 'check') return [node.next, node.else].filter(Boolean)
   if (node.type === 'protagonistBranch') return Object.values(node.branches ?? {})
-  return node.next ? [node.next] : []
+  // Episodio final: condiciones, esperas a la otra jugadora, ramas
+  return [node.next, node.else, ...(node.cases ?? []).map((c) => c.next), ...Object.values(node.branches ?? {})].filter(Boolean)
 }
 
 /** Ids de los nodos del camino más corto start → target (sin incluir el destino). */

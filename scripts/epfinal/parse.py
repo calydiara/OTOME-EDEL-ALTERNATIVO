@@ -277,16 +277,19 @@ class Parser:
             out.append(item('reply', id=rid, owner=owner, expr=sp[2] if sp else None, options=opts, line=line))
             return out
         if head.startswith('**MENSAJE**'):
-            m = re.match(r'\*\*MENSAJE\*\*\s*·\s*\*\*([^*]+)\*\*\s*→\s*(.+?)(?:\s*·\s*(.+))?$', head)
-            if not m:
-                self.warn('mensaje raro', line)
-                return out
-            frm = m.group(1).strip()
-            dest = strip_md(m.group(2)).strip('() ')
-            body = [m.group(3)] if m.group(3) else []
-            body += [x for x in q[1:] if x]
-            out.append(item('msg', frm=frm, dest=dest, text=strip_md(' '.join(body)), line=line))
-            return out
+            # Varios mensajes seguidos en el mismo bloque: uno por cabecera
+            cur = None
+            for ln in q:
+                m = re.match(r'\*\*MENSAJE\*\*\s*·\s*\*\*([^*]+)\*\*\s*→\s*(.+?)(?:\s*·\s*(.+))?$', ln)
+                if m:
+                    cur = {'frm': m.group(1).strip(), 'dest': strip_md(m.group(2)).strip('() '),
+                           'body': [m.group(3)] if m.group(3) else []}
+                    out.append(cur)
+                elif ln.startswith('**MENSAJE**'):
+                    self.warn('mensaje raro', line)
+                elif cur and ln:
+                    cur['body'].append(ln)
+            return [item('msg', frm=c['frm'], dest=c['dest'], text=strip_md(' '.join(c['body'])), line=line) for c in out]
         if head.startswith('**LLAMADA**'):
             m = re.match(r'\*\*LLAMADA\*\*\s*·\s*\*\*([^*]+)\*\*\s*→\s*\*\*([^*]+)\*\*', head)
             out.append(item('call', frm=m.group(1) if m else None, to=m.group(2) if m else None, line=line))

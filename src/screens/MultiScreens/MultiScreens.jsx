@@ -1,9 +1,9 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { useGameStore } from '../../store/gameStore'
 import { PROTAGONISTS } from '../../constants/characters'
 import { ROUTE } from '../../constants/theme'
 import { EPISODES, getEpisodeLabel } from '../../constants/episodes'
-import { changeShared, cleanCode, enterGame, joinRoom, leaveRoom, pickOf, startRun, useRoom } from '../../multi/room'
+import { changeShared, cleanCode, enterGame, joinRoom, leaveRoom, pickOf, startRun, useRoom, warmUp } from '../../multi/room'
 import { AltInline, EdelBackdrop, PoweredBy } from '../../components/Edel/Edel'
 import { usePortraitMenu } from '../../hooks/useMobileLandscape'
 
@@ -25,6 +25,7 @@ export function MultiNameScreen() {
   const [code, setCode] = useState('')
   const [notice, setNotice] = useState(null)
   const [busy, setBusy] = useState(false)
+  useEffect(() => { warmUp() }, [])
   const enter = async (isNew) => {
     setBusy(true); setNotice(null)
     const error = await joinRoom({ name: clean, code, create: isNew })

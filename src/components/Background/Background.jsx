@@ -14,6 +14,8 @@ const MORADO_LAYERS = [
 ]
 const MORADO = MORADO_LAYERS.join(', ')
 
+const urlOf = (id) => `url('/assets/backgrounds/${id}.webp')`
+
 export default function Background() {
   const backgroundId = useGameStore((s) => s.backgroundId)
 
@@ -23,9 +25,17 @@ export default function Background() {
   } else if (!backgroundId || backgroundId === 'edel_morado') {
     // Sin escenario → fondo morado por defecto
     bgStyle = { backgroundImage: MORADO }
+  } else if (backgroundId === 'blanco') {
+    // Recuerdo sin escenario: blanco
+    bgStyle = { backgroundImage: 'none', background: '#fff' }
+  } else if (backgroundId.startsWith('recuerdo:')) {
+    // Recuerdo (flashback): el escenario al 30 % sobre blanco
+    const ids = backgroundId.slice(9).split('|')
+    bgStyle = { backgroundImage: ['linear-gradient(rgba(255,255,255,.7), rgba(255,255,255,.7))', ...ids.map(urlOf)].join(', '), backgroundColor: '#fff' }
   } else {
-    // Con imagen: el morado queda debajo, así que si el archivo falta o no carga se ve el morado
-    bgStyle = { backgroundImage: `url('/assets/backgrounds/${backgroundId}.webp'), ${MORADO}` }
+    // Con imagen: el morado queda debajo, así que si el archivo falta o no carga se ve el morado.
+    // «a|b»: si aún no existe «a», se ve «b» (los fondos van en capas, el primero encima).
+    bgStyle = { backgroundImage: `${backgroundId.split('|').map(urlOf).join(', ')}, ${MORADO}` }
   }
 
   return <div className={styles.background} style={bgStyle} />
