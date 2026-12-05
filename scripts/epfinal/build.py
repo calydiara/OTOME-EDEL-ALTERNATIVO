@@ -228,6 +228,8 @@ def letters_of(label):
 
 
 def flag_cond(label):
+    if re.match(r'^(Si no|En los demás casos|En cualquier otro caso)\b', label):
+        return 'true'
     m = re.search(r'`(\w+)\s*=\s*([^`]+)`', label)
     if not m:
         warn(f'condición sin tratar: {label}')
@@ -392,6 +394,14 @@ class Builder:
             return self.group(it, cont, ctx)
         if k == 'voz':
             return self.voz(it, cont)
+        if k == 'setflag':
+            st, inc, _ = effects(it['text'], self.me)
+            nd = {'type': 'set'}
+            if st:
+                nd['set'] = st
+            if inc:
+                nd['increment'] = inc
+            return self.seq([nd], cont) if len(nd) > 1 else cont
         if k == 'bg':
             # «ESCENARIO:» en mitad de la escena: manda el último leído (se aplica al siguiente nodo con pantalla)
             if it.get('variants'):
@@ -1052,7 +1062,7 @@ def build_chapter(me, key):
     sc = {'id': sid, 'title': title, 'background': None,
           'multiFile': f'c{chapter}{"" if chapter < 3 else key}', 'nodes': nodes}
     fix_backgrounds(sc, chapter if chapter < 3 else f'3{key}', me)
-    fix_texts(sc, me)
+    fix_texts(sc, me, f'c{chapter}' if chapter < 3 else f'c3{key}')
     return sid, sc
 
 
@@ -1069,7 +1079,7 @@ BG_FIX = {
         ('En el blanco,', 'blanco'),                      # «Las dos pantallas se funden en blanco»
     ],
     (1, 'ayl'): [
-        ('Lydia se va a su examen', 'parada_bus_dia'),   # «se queda sola en la parada del bus»
+        ('Lydia se va a la sesión clínica', 'parada_bus_dia'),   # «se queda sola en la parada del bus»
         ('Cuando llega, se sube', 'autobus_dia'),
     ],
 }
@@ -1253,8 +1263,128 @@ def fix_ancla(sc, me):
     nodes.extend(extra)
 
 
-def fix_texts(sc, me):
+# Variantes de una línea según lo elegido antes (correcciones del guion: «solo si…; si no…»).
+# (capítulo, protagonista o None) → [(texto que identifica el nodo, condición, [(busca, pon), …])]
+# Con la condición se ve el nodo cambiado; si no, el original.
+VARIANTS = {
+    ('c2', 'sol'): [
+        # D3: si en el cap. 1 le pidió a Ethan que fuera su ancla, ya la llamó «rayito de sol» ese día
+        ('Hacía años que no me llamabas así.', "f.sol_epfinalc1_d25 === 'B'",
+         [('Hacía años que no me llamabas así.', 'Dos veces en un día. Me vas a malacostumbrar.')]),
+    ],
+    ('c2', None): [
+        # D6: «no te separes de mí», a Ethan solo si va con Soledad; si no, a Frey
+        ('Ethan, no te separes de mí.', "f.mp_ethan_con !== 'soledad'",
+         [('Ethan, no te separes de mí.', 'Frey, no te separes de mí.'), ('sol_af_ethan', 'sol_af_frey')]),
+        ('¿Yo? Ni loco. Aquí me quedo.', "f.mp_ethan_con !== 'soledad'", [('"ethan"', '"frey"')]),
+    ],
+    ('c2', 'ayl'): [
+        # D4: Matteo, solo si Ayla le dijo que no a la cara (ayl_crimson = no)
+        ('eres la única de Astraea que me ha dicho que no a la cara', "f.ayl_crimson !== 'no'",
+         [('eres la única de Astraea que me ha dicho que no a la cara', 'eres de las pocas que me habla sin miedo')]),
+        ('Me dijiste mañana.', "f.ayl_epfinalc2_d20 !== 'A'", [('Me dijiste mañana.', 'Me dijiste que esperara.')]),
+        # D5: con Xavier de ancla, ya va hacia el Palacio
+        ('Esta noche. Lo sé. ¿Dónde?', "f.ayl_compromiso === 'xavier'",
+         [('Esta noche. Lo sé. ¿Dónde?', 'Ya estoy en la puerta.')]),
+    ],
+    ('c3b', None): [
+        # B5: con Ethan de ancla de Ayla, Ethan está en casa
+        ('Ethan ha mandado un audio desde el gimnasio', "anc('ayl') === 'ethan'",
+         [('Ethan ha mandado un audio desde el gimnasio, con los brazos vendados, gritando que guarden croquetas.',
+           'Ethan llega del gimnasio con el pelo mojado y se deja caer en el sofá.')]),
+        # D9: el mensaje habla del dibujo que eligió Soledad
+        ('Una con una nariz torcida', "f.sol_primer_dibujo === 'manos'",
+         [('Una con una nariz torcida y otra con pecas.', 'Unas manos que no sé dibujar y una cara con pecas.')]),
+        ('Una con una nariz torcida', "f.sol_primer_dibujo === 'puerta'",
+         [('Una con una nariz torcida y otra con pecas.', 'Una puerta que no cierra y una cara con pecas.')]),
+        ('La nariz torcida es lo mejor del dibujo.', "f.sol_primer_dibujo === 'manos'",
+         [('La nariz torcida es lo mejor del dibujo. No la toques.', 'Las manos son lo mejor del dibujo. No las toques.')]),
+        ('La nariz torcida es lo mejor del dibujo.', "f.sol_primer_dibujo === 'puerta'",
+         [('La nariz torcida es lo mejor del dibujo. No la toques.', 'La puerta es lo mejor del dibujo. No la toques.')]),
+    ],
+    # D8: el mechero de Maven solo si Ayla lo tiene y no se lo dio a Maven
+    ('c3b', 'ayl'): [
+        ('(La quemas con el mechero de Maven.)', '!(f.ayl_mechero && !f.sol_saca_maven)',
+         [('(La quemas con el mechero de Maven.)', '(La quemas con el mechero de la cocina.)')]),
+    ],
+    ('c3n', 'ayl'): [
+        ('(La quemas con el mechero de Maven.)', '!(f.ayl_mechero && !f.sol_saca_maven)',
+         [('(La quemas con el mechero de Maven.)', '(La quemas con el mechero de la cocina.)')]),
+        # B3: si viene del bueno por grieta, Henrik sí le dio el negativo
+        ('Saca el negativo que su padre no le llegó a dar', 'f.mp_salto_bueno_neutro',
+         [('Saca el negativo que su padre no le llegó a dar: lo cogió ella del suelo del patio.',
+           'Saca el negativo que le dio su padre.')]),
+    ],
+    ('c3n', None): [
+        # N7: con Luna de ancla, Luna perdió su poder
+        ('sigue pudiendo tocar los recuerdos de los demás', "anc('sol') === 'luna'",
+         [('Luna sigue pudiendo tocar los recuerdos de los demás; no lo hace nunca.',
+           'Luna ya no puede tocar los recuerdos de nadie. No lo echa de menos.')]),
+    ],
+    ('c3m', 'sol'): [
+        # D13: la página que arrancó solo existe con d01 A
+        ('En la página siguiente a la que arrancó', "f.sol_epfinalc3m_d01 !== 'A'",
+         [('En la página siguiente a la que arrancó', 'En una página en blanco del diario')]),
+        # D14: con Luna de ancla, Luna ya no se acuerda de ella
+        ('Tu hermana sí. Llama a tu número cada hora.', "anc('sol') === 'luna'",
+         [('Tu hermana sí. Llama a tu número cada hora. Nadie lo coge.',
+           'Tu hermana no. Pero tu madre ha puesto un plato de más en la mesa.')]),
+        ('Ona te dice que tu hermana llama a tu número cada hora.', "anc('sol') === 'luna'",
+         [('Ona te dice que tu hermana llama a tu número cada hora.', 'Ona te dice que alguien llama a tu número cada hora.')]),
+        # D15
+        ('Y quien me ha sujetado de verdad ya no está.', "anc('sol') === 'luna'",
+         [('Y quien me ha sujetado de verdad ya no está.', 'Y quien me ha sujetado de verdad ya no sabe quién soy.')]),
+    ],
+    ('c3m', None): [
+        # D41: si Ethan es de piedra, Atenea protege a los demás
+        ('para proteger a Ethan', "anc('sol') === 'ethan' || anc('ayl') === 'ethan'",
+         [('para proteger a Ethan', 'para proteger a los que quedan')]),
+        # M4: con Lydia de ancla, ya no se pone la peluca
+        ('Lydia, con la peluca torcida', "anc('ayl') === 'lydia'",
+         [('Lydia, con la peluca torcida', 'Lydia, sin peluca, con las grietas a la vista')]),
+        # M5: la palabra que salvó Soledad en la escena 6 (sol_salva_final)
+        ('{palabra_salvada}', "f.sol_salva_final === 'olor'", [('{palabra_salvada}', '«croquetas»')]),
+        ('{palabra_salvada}', "f.sol_salva_final === 'radio'", [('{palabra_salvada}', '«la radio»')]),
+        ('{palabra_salvada}', 'true', [('{palabra_salvada}', '«¡Es la ley!»')]),
+    ],
+}
+
+
+def fix_variants(sc, key, me):
+    rules = VARIANTS.get((key, None), []) + VARIANTS.get((key, me), [])
+    if not rules:
+        return
+    nodes = sc['nodes']
+    used = set()
+    for mark, cond, subs in rules:
+        hit = False
+        for n in list(nodes):
+            if n['type'] == 'cond':
+                continue
+            raw = json.dumps(n, ensure_ascii=False)
+            if mark not in raw:
+                continue
+            hit = True
+            alt = raw
+            for a, b in subs:
+                alt = alt.replace(a, b)
+            k = 0
+            while f'{n["id"]}_w{k}' in used:
+                k += 1
+            cp, orig = json.loads(alt), json.loads(raw)
+            cp['id'], orig['id'] = f'{n["id"]}_w{k}', f'{n["id"]}_o{k}'
+            used.update((cp['id'], orig['id']))
+            nodes.extend([cp, orig])
+            keep = n['id']
+            n.clear()
+            n.update({'id': keep, 'type': 'cond', 'cases': [{'if': cond, 'next': cp['id']}], 'else': orig['id']})
+        if not hit:
+            warn(f'{key}/{me}: variante sin nodo: {mark}')
+
+
+def fix_texts(sc, me, key=None):
     fix_ancla(sc, me)
+    fix_variants(sc, key, me)
     nodes = sc['nodes']
     by = {n['id']: n for n in nodes}
     # Notas de diseño que se han colado como texto: se saltan

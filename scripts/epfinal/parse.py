@@ -386,6 +386,10 @@ class Parser:
                     mem.append({'bg': bg, 'text': strip_md(mo.group(2))})
             out.append(item('flashback', memories=mem, line=line))
             return out
+        if head.startswith('**FLAG**'):
+            # «> **FLAG** · `x` · `y = z`»: se fija al pasar por aquí
+            out.append(item('setflag', text=re.sub(r'^\*\*FLAG\*\*\s*·?\s*', '', head), line=line))
+            return out
         if '**SINCRONÍA**' in head:
             out.append(item('sync', text=strip_md(head), line=line))
             return out
@@ -501,6 +505,8 @@ class Parser:
             s = self.lines[self.i].strip()
             if s.startswith('**⇄'):
                 group['converge'] = strip_md(s)
+                # «**⇄** *(sigue la rama)*»: se vuelve a la rama de fuera, no al tronco
+                group['resume'] = bool(parent_kinds) and 'sigue la rama' in s
                 self.i += 1
                 return group
             if re.match(r'^#{1,4} ', self.lines[self.i]):
@@ -523,6 +529,8 @@ class Parser:
                 self.read_group(sub, parent_kinds + (first_kind,))
                 group['cases'][-1]['items'].append(sub)
                 group['cases'][-1]['items'].extend(sub.pop('after', []))
+                if sub.pop('resume', False):
+                    group['cases'][-1]['items'].extend(self.body(case=True))
                 continue
             line = self.i
             self.i += 1
