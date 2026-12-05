@@ -1287,7 +1287,15 @@ VARIANTS = {
         ('Esta noche. Lo sé. ¿Dónde?', "f.ayl_compromiso === 'xavier'",
          [('Esta noche. Lo sé. ¿Dónde?', 'Ya estoy en la puerta.')]),
     ],
+    ('c3b', 'sol'): [
+        # mp_grace_pedida (cap. 2): Grace se quedó arriba y está mucho mejor
+        ('Grace está despierta, con el pecho conectado a un cable azul', 'f.mp_grace_pedida',
+         [('Grace está despierta, con el pecho conectado a un cable azul y cara de estar muy ofendida por ello.',
+           'Grace ya está sentada en la cama, con el pecho conectado a un cable azul, y le pide a todo el que pasa que se lo quite.')]),
+    ],
     ('c3b', None): [
+        ('Grace sale de la UCI andando, con un bastón que odia.', 'f.mp_grace_pedida',
+         [('Grace sale de la UCI andando, con un bastón que odia.', 'Grace sale de la UCI andando al tercer día, sin el bastón que le querían poner.')]),
         # B5: con Ethan de ancla de Ayla, Ethan está en casa
         ('Ethan ha mandado un audio desde el gimnasio', "anc('ayl') === 'ethan'",
          [('Ethan ha mandado un audio desde el gimnasio, con los brazos vendados, gritando que guarden croquetas.',
@@ -1315,7 +1323,15 @@ VARIANTS = {
          [('Saca el negativo que su padre no le llegó a dar: lo cogió ella del suelo del patio.',
            'Saca el negativo que le dio su padre.')]),
     ],
+    ('c3n', 'sol'): [
+        # mp_grace_pedida (cap. 2)
+        ('Grace está despierta, con el pecho conectado a un cable azul', 'f.mp_grace_pedida',
+         [('Grace está despierta, con el pecho conectado a un cable azul y cara de estar muy ofendida por ello.',
+           'Grace ya está sentada en la cama, con el pecho conectado a un cable azul, y le pide a todo el que pasa que se lo quite.')]),
+    ],
     ('c3n', None): [
+        ('Grace se recupera más despacio de lo que dice.', 'f.mp_grace_pedida',
+         [('Grace se recupera más despacio de lo que dice.', 'Grace se recupera antes de lo que nadie esperaba: se quedó arriba cuando se lo pidieron.')]),
         # N7: con Luna de ancla, Luna perdió su poder
         ('sigue pudiendo tocar los recuerdos de los demás', "anc('sol') === 'luna'",
          [('Luna sigue pudiendo tocar los recuerdos de los demás; no lo hace nunca.',
@@ -1334,6 +1350,9 @@ VARIANTS = {
         # D15
         ('Y quien me ha sujetado de verdad ya no está.', "anc('sol') === 'luna'",
          [('Y quien me ha sujetado de verdad ya no está.', 'Y quien me ha sujetado de verdad ya no sabe quién soy.')]),
+        # sin ancla, nadie la sujetó
+        ('Y quien me ha sujetado de verdad ya no está.', "anc('sol') === null",
+         [('Y quien me ha sujetado de verdad ya no está.', 'Y no he dejado que nadie me sujete.')]),
     ],
     ('c3m', None): [
         # D41: si Ethan es de piedra, Atenea protege a los demás
