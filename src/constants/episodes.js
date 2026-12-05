@@ -101,6 +101,32 @@ export const EPISODES = {
       ayla: 'Cinco años después, cada vez que paro el tiempo me cuesta un mechón, y mi padre sigue atrapado en una hora que no existe. Esta noche tengo que pedirle a alguien que sea mi ancla.',
     },
     firstScene: { soledad: 'epf_c1_sol', ayla: 'epf_c1_ayla' },
+    // Aviso del ancla antes de la primera escena (texto de cada jugadora)
+    notice: {
+      soledad: {
+        kicker: '✦ Antes de empezar ✦',
+        title: 'El ancla',
+        paragraphs: [
+          'Al final de este capítulo («¿Serás mi ancla?») cada una le pide a una persona que sea su **ancla**. Solo puedes pedírselo a alguien con **afinidad 70 o más**: por debajo, te dirá que no, con cariño. Para que **te sujete a medianoche** (capítulo 2) tiene que llegar a **80**.',
+          '**Sin ancla, el mundo cae en el final malo**, aunque no haya grietas. **Ethan es uno solo:** será el ancla de la primera que se lo pida, y a la otra le saldrá en gris. Habladlo antes entre vosotras.',
+          'Todos empiezan en 50. **Luna** sube en «La primera desaparecida», «La palabra que se repite», «Lo que se escribe de noche», «Lo que Luna calla» y «Ven a casa» (hasta 100). **Ethan**, en «La primera desaparecida», «La piel», «La palabra que se repite» y «Ven a casa» (hasta 90). **Frey**, en «Pintar con Noah», «Lo que Luna calla», «Los diarios Mendoza» y «Ven a casa» (hasta 100). Son máximos eligiendo siempre lo que más le sube; algunas de esas opciones son de ramas distintas.',
+          '⚠️ **Cuidado con quedarte sin ancla.** Te faltan 20 puntos para poder pedirlo. Si los repartes entre tus tres lazos, puede que ninguno llegue a 70. **Elige pronto a quién quieres y súbelo a él.**',
+        ],
+        button: 'Entendido',
+      },
+      ayla: {
+        kicker: '✦ Antes de empezar ✦',
+        title: 'El ancla',
+        paragraphs: [
+          'Al final de este capítulo («¿Serás mi ancla?») cada una le pide a una persona que sea su **ancla**. Solo puedes pedírselo a alguien con **afinidad 70 o más**: por debajo, te dirá que no, con cariño. Para que **te sujete a medianoche** (capítulo 2) tiene que llegar a **80**.',
+          '**Sin ancla, el mundo cae en el final malo**, aunque no haya grietas. **Ethan es uno solo:** será el ancla de la primera que se lo pida, y a la otra le saldrá en gris. Habladlo antes entre vosotras.',
+          'Todos empiezan en 50. **Xavier** sube en «Sin peluca», «Viernes por la mañana» y «La foto en la que no estás» (hasta 90). **Lydia**, en «Sin peluca», «Un segundo de lluvia», «Viernes por la mañana», «Un segundo» y «El limitador» (hasta 100). **Ethan**, solo en «La primera desaparecida» y «Un segundo» (hasta 90): si es tu ancla, no te saltes ninguna. Son máximos eligiendo siempre lo que más le sube; algunas de esas opciones son de ramas distintas.',
+          '⚠️ **Cuidado con quedarte sin ancla.** Te faltan 20 puntos para poder pedirlo. Si los repartes entre tus tres lazos, puede que ninguno llegue a 70. **Elige pronto a quién quieres y súbelo a él.**',
+          '⚠️ **Sobre todo tú:** en el capítulo 2 tus lazos no suben antes de «Con tu ancla», que es la última oportunidad de pedirlo. **Tu 70 lo tienes que conseguir en este capítulo.**',
+        ],
+        button: 'Entendido',
+      },
+    },
   },
   [FINAL_2_ID]: {
     title: 'Final · 2. La cueva',
@@ -116,6 +142,32 @@ export const EPISODES = {
       ayla: 'Halloween. A medianoche la hora se rompe y alguien tiene que tirar de mí desde fuera del tiempo. Si no me quiere lo bastante, la hora se lo cobra.',
     },
     firstScene: { soledad: 'epf_c2_sol', ayla: 'epf_c2_ayla' },
+    // Aviso del ancla antes de la primera escena (texto de cada jugadora)
+    notice: {
+      soledad: {
+        kicker: '✦ Antes de empezar ✦',
+        title: 'El ancla',
+        paragraphs: [
+          'La afinidad viene del capítulo 1. **Si ya tienes ancla**, tiene que llegar a **80 a medianoche** para sujetarte: sigue subiéndola.',
+          '**Si no tienes ancla** (te dijo que no, no se lo pediste o se rompió el compromiso), en **«Con tu ancla»** puedes volver a pedírselo a la misma persona o a otra, si llega a **70**. **Es la última oportunidad.** Sin ancla, el final del mundo será el malo.',
+          'Si tu ancla es **Luna**, tienes que **perdonarla** en «Los años que faltan». Si no la perdonas, el compromiso se rompe.',
+          '**Luna** sube antes de «Con tu ancla» en «Los años que faltan», y después en «Antes de bajar», «Prepararse», «La voz de mamá», «El patio de los Leones» y «El jardín de Érebo» (hasta +60). **Ethan**, antes en «Rayito de sol», y después en «Prepararse», «El patio de los Leones» y «El jardín de Érebo» (hasta +40). **Frey**, solo después: «El patio de los Leones» y «El jardín de Érebo» (hasta +30).',
+          '⚠️ **Con Frey:** no sube antes de «Con tu ancla». Si no tienes 70 al empezar, no podrás pedírselo.',
+        ],
+        button: 'Entendido',
+      },
+      ayla: {
+        kicker: '✦ Antes de empezar ✦',
+        title: 'El ancla',
+        paragraphs: [
+          'La afinidad viene del capítulo 1. **Si ya tienes ancla**, tiene que llegar a **80 a medianoche** para sujetarte: sigue subiéndola.',
+          '**Si no tienes ancla** (te dijo que no, no se lo pediste o se rompió el compromiso), en **«Con tu ancla»** puedes volver a pedírselo a la misma persona o a otra, si llega a **70**. **Es la última oportunidad.** Sin ancla, el final del mundo será el malo.',
+          'Antes de «Con tu ancla» no sube ninguno de tus lazos. Después: **Xavier**, en «Antes de bajar», «Lydia pregunta, de camino», «El patio de los Leones» y «La hora se rompe» (hasta +45). **Lydia**, en «Lydia pregunta, de camino» y «La hora se rompe» (hasta +20). **Ethan**, en «El patio de los Leones» y «La hora se rompe» (hasta +35).',
+          '⚠️ **Con Lydia:** este capítulo solo le suma 20. Si empiezas por debajo de 60, no llegará a 80 a medianoche.',
+        ],
+        button: 'Entendido',
+      },
+    },
   },
   [FINAL_3_ID]: {
     title: 'Final · 3. El regreso',
@@ -131,6 +183,18 @@ export const EPISODES = {
       ayla: 'Lo que pasó a medianoche ya no se puede cambiar. Ahora toca volver, o no volver, y ver qué queda de cada uno.',
     },
     firstScene: { soledad: 'epf_c3_sol', ayla: 'epf_c3_ayla' },
+    // Aviso del ancla antes de la primera escena
+    notice: {
+      kicker: '✦ Antes de empezar ✦',
+      title: 'El ancla',
+      paragraphs: [
+        'El ancla ya está decidida: viene del capítulo 2 y aquí no se puede cambiar. Decide **qué versión del final vives** y **qué imagen consigues**.',
+        'Lo que pasa en el mundo (bueno, neutro o malo) lo decidisteis entre las dos, con las grietas y las anclas. Si una de las dos llegó **sin ancla**, juega la versión «sin ancla» de su final.',
+        'Tus lazos siguen contigo aunque no sean tu ancla: todos tienen su final.',
+        '⚠️ **En el final bueno**, todavía puede abrirse una grieta en «Volver a por alguien». Si se abre, el mundo baja al final neutro.',
+      ],
+      button: 'Entendido',
+    },
   },
 }
 

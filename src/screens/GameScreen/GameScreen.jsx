@@ -79,8 +79,10 @@ export default function GameScreen() {
   const noAffinity         = isSpecialScene || isSpecialEpisode
 
   // Aviso propio del episodio (p. ej. «Domingo 29N»): solo antes de la primera escena
-  const episodeNotice = EPISODES[selectedEpisode]?.notice &&
-    sceneId === getFirstScene(selectedEpisode, protagonistId) ? EPISODES[selectedEpisode].notice : null
+  // (puede ser uno para las dos o uno por protagonista: { soledad, ayla })
+  const rawNotice = EPISODES[selectedEpisode]?.notice
+  const episodeNotice = rawNotice && sceneId === getFirstScene(selectedEpisode, protagonistId)
+    ? (rawNotice.paragraphs ? rawNotice : rawNotice[protagonistId] ?? null) : null
 
   // Aviso previo (especial privado o POV de NPC): se enseña cada vez que se entra en la partida
   const [noticeOk, setNoticeOk] = useState(!isSpecialScene && !isNpcRoute && !episodeNotice)

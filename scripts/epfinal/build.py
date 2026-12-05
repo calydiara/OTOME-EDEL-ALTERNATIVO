@@ -210,9 +210,11 @@ def anchor_cond(label, p):
         p = 'sol'
     if 'ancla de ayla' in low:
         p = 'ayl'
-    if 'sin ancla' in low:
-        return f'{anc(p)} === null'
     ns = names_in(label)
+    if 'sin ancla' in low:
+        # «Versión Xavier / Versión Ethan / Sin ancla»: esas anclas o ninguna
+        alt = ''.join(f" || {anc(p)} === '{n}'" for n in ns)
+        return f'({anc(p)} === null{alt})'
     if not ns:
         warn(f'etiqueta de ancla sin nombre: {label}')
         return 'true'
@@ -1358,9 +1360,6 @@ VARIANTS = {
         # D41: si Ethan es de piedra, Atenea protege a los demás
         ('para proteger a Ethan', "anc('sol') === 'ethan' || anc('ayl') === 'ethan'",
          [('para proteger a Ethan', 'para proteger a los que quedan')]),
-        # M4: con Lydia de ancla, ya no se pone la peluca
-        ('Lydia, con la peluca torcida', "anc('ayl') === 'lydia'",
-         [('Lydia, con la peluca torcida', 'Lydia, sin peluca, con las grietas a la vista')]),
         # M5: la palabra que salvó Soledad en la escena 6 (sol_salva_final)
         ('{palabra_salvada}', "f.sol_salva_final === 'olor'", [('{palabra_salvada}', '«croquetas»')]),
         ('{palabra_salvada}', "f.sol_salva_final === 'radio'", [('{palabra_salvada}', '«la radio»')]),
