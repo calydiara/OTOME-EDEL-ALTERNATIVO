@@ -1648,6 +1648,7 @@
     },
     {
       "id": "s9_03",
+      "lookChanges": { "frey": "arc1_policia" },
       "type": "narration",
       "character": null,
       "activeCharacter": "frey",
@@ -1656,6 +1657,7 @@
     },
     {
       "id": "s9_04",
+      "lookChanges": { "frey": "arc1_policia" },
       "type": "narration",
       "character": null,
       "activeCharacter": "frey",
@@ -2914,6 +2916,7 @@
     },
     {
       "id": "s14b15_2",
+      "lookChanges": { "frey": "arc1_policia" },
       "type": "narration",
       "character": null,
       "background": "piso_franco_salon_dia",
@@ -2923,6 +2926,7 @@
     },
     {
       "id": "s14b15_3",
+      "lookChanges": { "frey": "arc1_policia" },
       "type": "dialogue",
       "character": "frey",
       "expression": "surprised",
@@ -2962,6 +2966,7 @@
     },
     {
       "id": "s14b17_2",
+      "lookChanges": { "frey": "arc1_policia" },
       "type": "narration",
       "character": null,
       "background": "piso_franco_habitacion",
@@ -2971,6 +2976,7 @@
     },
     {
       "id": "s14b17_3",
+      "lookChanges": { "frey": "arc1_policia" },
       "type": "dialogue",
       "character": "frey",
       "expression": "surprised",
@@ -2979,6 +2985,7 @@
     },
     {
       "id": "s14b17_4",
+      "lookChanges": { "frey": "arc1_policia" },
       "type": "dialogue",
       "character": null,
       "text": "Perdona. Estaba buscando… un abrigo.",
@@ -3003,6 +3010,7 @@
     },
     {
       "id": "s14b18_3",
+      "lookChanges": { "frey": "arc1_policia" },
       "type": "dialogue",
       "character": "frey",
       "hideSprite": true,
@@ -3018,6 +3026,7 @@
     },
     {
       "id": "s14b18_5",
+      "lookChanges": { "frey": "arc1_policia" },
       "type": "dialogue",
       "character": "frey",
       "hideSprite": true,
@@ -3042,6 +3051,7 @@
     },
     {
       "id": "s14b18_8",
+      "lookChanges": { "frey": "arc1_policia" },
       "type": "dialogue",
       "character": "frey",
       "hideSprite": true,
@@ -3058,6 +3068,7 @@
     },
     {
       "id": "s14b18_10",
+      "lookChanges": { "frey": "arc1_policia" },
       "type": "dialogue",
       "character": "frey",
       "hideSprite": true,
@@ -3073,6 +3084,7 @@
     },
     {
       "id": "s14_11",
+      "lookChanges": { "frey": "arc1_policia" },
       "type": "narration",
       "character": null,
       "background": "piso_franco_salon_dia",
@@ -3082,6 +3094,7 @@
     },
     {
       "id": "s14_12",
+      "lookChanges": { "frey": "arc1_policia" },
       "type": "dialogue",
       "character": "frey",
       "expression": "neutral",
@@ -3090,6 +3103,7 @@
     },
     {
       "id": "s14_13",
+      "lookChanges": { "frey": "arc1_policia" },
       "type": "dialogue",
       "character": null,
       "text": "Sí. Soy Soledad. Perdona. Es que me he hecho un cambio de look. Integral.",
@@ -3098,6 +3112,7 @@
     },
     {
       "id": "s14_14",
+      "lookChanges": { "frey": "arc1_policia" },
       "type": "dialogue",
       "character": "frey",
       "expression": "neutral",
@@ -3106,6 +3121,7 @@
     },
     {
       "id": "s14_15",
+      "lookChanges": { "frey": "arc1_policia" },
       "type": "dialogue",
       "character": null,
       "text": "Es el estrés. El estrés te cambia mucho la cara.",
@@ -3114,6 +3130,7 @@
     },
     {
       "id": "s14_16",
+      "lookChanges": { "frey": "arc1_policia" },
       "type": "dialogue",
       "character": "frey",
       "expression": "angry",
@@ -3170,6 +3187,7 @@
     },
     {
       "id": "s14_23",
+      "lookChanges": { "frey": "arc1_policia" },
       "type": "dialogue",
       "character": "frey",
       "expression": "surprised",
@@ -3186,6 +3204,7 @@
     },
     {
       "id": "s14_25",
+      "lookChanges": { "frey": "arc1_policia" },
       "type": "dialogue",
       "character": "frey",
       "expression": "neutral",
@@ -3210,6 +3229,7 @@
     },
     {
       "id": "s14_28",
+      "lookChanges": { "frey": "arc1_policia" },
       "type": "dialogue",
       "character": "frey",
       "expression": "neutral",
@@ -3226,6 +3246,7 @@
     },
     {
       "id": "s14_30",
+      "lookChanges": { "frey": "arc1_policia" },
       "type": "dialogue",
       "character": "frey",
       "expression": "surprised",
@@ -3242,6 +3263,7 @@
     },
     {
       "id": "s14_32",
+      "lookChanges": { "frey": "arc1_policia" },
       "type": "narration",
       "character": null,
       "activeCharacter": "frey",
@@ -3250,6 +3272,7 @@
     },
     {
       "id": "s14_33",
+      "lookChanges": { "frey": "arc1_policia" },
       "type": "dialogue",
       "character": "frey",
       "expression": "neutral",
