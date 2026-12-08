@@ -46,9 +46,9 @@
 }
 
 /* ── Móvil en vertical ── */
-:global([data-portrait]) .wrapper { bottom: 150px; }
-:global([data-portrait]) .sprite { transform: scale(0.3); }
-:global([data-portrait]) .small { bottom: 230px; left: 55%; }
+:global([data-portrait]) .wrapper { bottom: calc(var(--portrait-canvas-h, 780px) * 0.14); }
+:global([data-portrait]) .sprite { transform: scale(var(--portrait-sprite-scale, 0.45)); }
+:global([data-portrait]) .small { bottom: calc(var(--portrait-canvas-h, 780px) * 0.3); left: 55%; }
 
 /* ── Escritorio agrandado: personajes un 15 % más grandes ── */
 :global([data-expanded]) .sprite { transform: scale(0.85); }

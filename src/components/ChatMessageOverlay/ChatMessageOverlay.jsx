@@ -59,7 +59,7 @@ export default function ChatMessageOverlay({ node, onAdvance }) {
 
       {protagonistId && <img src={face.src} alt="" className={styles.protagSprite} onError={face.onError} />}
 
-      <div className={styles.card} style={{ borderTopColor: route.border }}>
+      <div data-dlg className={styles.card} style={{ borderTopColor: route.border }}>
         <div className={styles.cardHead}>
           <img src={`/assets/ui/icons/chat_${iconSet}.svg`} alt="" className={styles.iconInline} />
           <span className={styles.speaker} style={{ color: route.ink }}>{displayName}</span>

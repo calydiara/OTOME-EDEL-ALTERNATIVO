@@ -153,37 +153,27 @@
 }
 :global([data-mobile]) .ownVoiceText { font-size: 25px; max-height: 320px; }
 
-/* ── Móvil en vertical ── */
+/* ── Móvil en vertical: todos los diálogos en la franja de abajo, a todo el
+   ancho. Arriba el nombre de quien habla (etiqueta del color de la ruta) y debajo
+   lo que dice ── */
 :global([data-portrait]) .box,
 :global([data-portrait]) .ownVoiceBox {
-  top: auto !important; left: 10px; right: 10px; bottom: 10px; width: auto; min-height: 0;
-  box-sizing: border-box; padding: 14px 16px 18px; border-radius: 18px; border-top-width: 4px;
-  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+  top: auto !important; left: 0; right: 0; bottom: 0; width: auto; min-height: 140px;
+  box-sizing: border-box; padding: 16px 18px calc(20px + env(safe-area-inset-bottom));
+  border-radius: 0; border-top-width: 4px;
+  box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.4);
 }
-:global([data-portrait]) .ownVoiceBox { padding-top: 38px; border-top-color: var(--accent); }
+:global([data-portrait]) .ownVoiceBox { border-top-color: var(--accent); align-items: flex-start; }
 :global([data-portrait]) .box::after { display: none; }
-:global([data-portrait]) .name { margin: 0 0 12px 66px; font-size: 12px; min-height: 16px; }
-:global([data-portrait]) .text, :global([data-portrait]) .ownVoiceText { font-size: 16px; line-height: 1.5; max-height: 230px; }
-
-/* Vertical: el bocadillo de los personajes se distingue de la barra de la protagonista:
-   etiqueta con el nombre, cola hacia el personaje y fondo blanco con borde del color de la ruta */
+:global([data-portrait]) .text, :global([data-portrait]) .ownVoiceText { font-size: 16px; line-height: 1.5; max-height: 46vh; }
 :global([data-portrait]) .box {
-  left: 16px; right: 16px; bottom: 14px;
-  padding: 22px 18px 18px;
   background: #ffffff;
-  border: 2px solid var(--name);
-  border-top-width: 2px;
-  border-radius: 20px;
+  border: 0;
+  border-top: 4px solid var(--name);
   overflow: visible;
 }
-:global([data-portrait]) .box::after {
-  display: block; top: -11px; bottom: auto; right: auto; left: 50%;
-  width: 20px; height: 20px; margin-left: -10px; border-radius: 3px;
-  background: #ffffff; border: 2px solid var(--name); border-right: 0; border-bottom: 0;
-  box-shadow: none;
-}
 :global([data-portrait]) .box .name {
-  position: absolute; top: -13px; left: 16px; margin: 0; min-height: 0;
+  position: static; align-self: flex-start; display: inline-block; margin: 0 0 8px; min-height: 0;
   padding: 4px 12px; border-radius: 999px; background: var(--name); color: #fff;
   font-size: 11px; line-height: 1.2;
 }

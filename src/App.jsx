@@ -35,6 +35,21 @@ const SCREENS = {
   credits: CreditsScreen,
 }
 
+/**
+ * Tamaño real de la pantalla. Algunos navegadores integrados (WhatsApp, Google)
+ * dan un `innerHeight` desfasado al cargar; una capa fija a pantalla completa
+ * mide el alto de verdad.
+ */
+function measureViewport(probe) {
+  const W = window.innerWidth
+  let H = window.innerHeight
+  if (probe) {
+    const r = probe.getBoundingClientRect()
+    if (r.height > 0) H = r.height
+  }
+  return { W, H }
+}
+
 export default function App() {
   const currentScreen = useGameStore((s) => s.currentScreen)
   const volume = useGameStore((s) => s.volume)
@@ -44,6 +59,7 @@ export default function App() {
   const runKey = useGameStore((s) => s.runKey)
   const Screen = SCREENS[currentScreen] ?? LobbyScreen
   const ref = useRef(null)
+  const probeRef = useRef(null)
   const audioRef = useRef(null)
   const trackRef = useRef(null)
   const sceneId = useGameStore((s) => s.sceneId)
@@ -116,8 +132,7 @@ export default function App() {
       for (const k of ['portrait', 'mobile', 'expanded', 'pmenu']) delete el.dataset[k]
       el.style.width = ''
       el.style.height = ''
-      const W = window.innerWidth
-      const H = window.innerHeight
+      const { W, H } = measureViewport(probeRef.current)
       const game = currentScreen === 'game'
       const fit = (w, h, scale, dx = 0, dy = 0) => {
         el.style.width = `${w}px`
@@ -129,7 +144,11 @@ export default function App() {
         if (game) {
           // Partida en vertical: diseño propio de 360 de ancho (debajo del aviso de girar)
           const scale = W / 360
-          fit(360, H / scale, scale)
+          const canvasH = H / scale
+          fit(360, canvasH, scale)
+          el.style.setProperty('--portrait-canvas-h', `${canvasH}px`)
+          // Personajes: un chico (1020 px) ocupa como mucho el 62 % del alto
+          el.style.setProperty('--portrait-sprite-scale', String(Math.min(0.5, (canvasH * 0.62) / 1020)))
           el.dataset.portrait = '1'
         } else {
           // Menús en vertical: lienzo estrecho (430 de ancho) con diseño en columna
@@ -170,12 +189,28 @@ export default function App() {
       fit(W / scale, H / scale, scale)
     }
     applyScale()
+    // Los navegadores integrados ajustan su barra después de cargar: se vuelve a medir
+    const timers = [150, 500, 1200].map((ms) => setTimeout(applyScale, ms))
+    const vv = window.visualViewport
     window.addEventListener('resize', applyScale)
-    return () => window.removeEventListener('resize', applyScale)
+    window.addEventListener('orientationchange', applyScale)
+    window.addEventListener('pageshow', applyScale)
+    vv?.addEventListener('resize', applyScale)
+    const ro = typeof ResizeObserver !== 'undefined' && probeRef.current ? new ResizeObserver(applyScale) : null
+    ro?.observe(probeRef.current)
+    return () => {
+      timers.forEach(clearTimeout)
+      window.removeEventListener('resize', applyScale)
+      window.removeEventListener('orientationchange', applyScale)
+      window.removeEventListener('pageshow', applyScale)
+      vv?.removeEventListener('resize', applyScale)
+      ro?.disconnect()
+    }
   }, [currentScreen, expanded])
 
   return (
     <>
+      <div ref={probeRef} className={styles.probe} aria-hidden="true" />
       <div ref={ref} className={styles.viewport}>
         {!authLoading && (currentScreen === 'game' || gameBehind) && (
           <div className={styles.menuZoom} style={{ zoom: 1, ...(currentScreen === 'game' ? null : { display: 'none' }) }}><GameScreen key={runKey} /></div>

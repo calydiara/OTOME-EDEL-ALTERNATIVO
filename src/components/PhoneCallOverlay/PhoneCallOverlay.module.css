@@ -96,10 +96,10 @@
 :global([data-mobile]) .iconCol { top: 92px; }
 
 /* ── Móvil en vertical ── */
-:global([data-portrait]) .iconCol { top: 48px; left: 12px; gap: 8px; }
+:global([data-portrait]) .iconCol { top: auto; left: 82px; bottom: calc(var(--dlg-h, 140px) + 14px); gap: 8px; flex-direction: row; }
 :global([data-portrait]) .iconOn, :global([data-portrait]) .iconOff { width: 40px; height: 40px; }
-:global([data-portrait]) .protagSprite { right: 50%; transform: translateX(50%); bottom: 90px; height: 440px; }
-:global([data-portrait]) .card { left: 10px; right: 10px; top: auto; bottom: 10px; transform: none; width: auto; box-sizing: border-box; max-height: 320px; padding: 18px; border-radius: 18px; }
+:global([data-portrait]) .protagSprite { right: 50%; transform: translateX(50%); bottom: calc(var(--portrait-canvas-h, 780px) * 0.14); height: calc(var(--portrait-canvas-h, 780px) * 0.56); }
+:global([data-portrait]) .card { left: 0; right: 0; top: auto; bottom: 0; transform: none; width: auto; box-sizing: border-box; min-height: 140px; max-height: 60%; padding: 16px 18px calc(20px + env(safe-area-inset-bottom)); border-radius: 0; }
 :global([data-portrait]) .text { font-size: 16px; }
 :global([data-portrait]) .speaker { font-size: 12px; }
 :global([data-portrait]) .remoteLabel { font-size: 9px; }

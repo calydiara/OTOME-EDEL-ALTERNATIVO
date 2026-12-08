@@ -97,12 +97,17 @@
 :global([data-mobile]) .bubble::after { display: none; }
 :global([data-mobile]) .text { font-size: 26px; max-height: 330px; }
 
-/* ── Móvil en vertical ── */
-:global([data-portrait]) .avatarWrap { left: 22px; bottom: max(10px, calc(var(--dlg-h, 0px) - 14px)); z-index: 11; }
-:global([data-portrait]) .avatarRing { width: 58px; height: 58px; border-width: 3px; box-sizing: border-box; box-shadow: 0 6px 14px rgba(0, 0, 0, 0.4); }
-:global([data-portrait]) .bubble { top: auto !important; left: 10px; right: 10px; bottom: 10px; width: auto; box-sizing: border-box; transform: none; padding: 38px 18px 18px; border-radius: 24px; }
+/* ── Móvil en vertical: la cara de la protagonista, pequeña, justo encima de la
+   franja de diálogo; el pensamiento ocupa la franja de abajo ── */
+:global([data-portrait]) .avatarWrap { left: 12px; bottom: calc(var(--dlg-h, 140px) + 10px); z-index: 11; transition: bottom 0.2s ease; }
+:global([data-portrait]) .avatarRing { width: 62px; height: 62px; border-width: 3px; box-sizing: border-box; box-shadow: 0 6px 14px rgba(0, 0, 0, 0.4); }
+:global([data-portrait]) .bubble {
+  top: auto !important; left: 0; right: 0; bottom: 0; width: auto; box-sizing: border-box; transform: none;
+  min-height: 140px; padding: 16px 18px calc(20px + env(safe-area-inset-bottom)); border-radius: 0;
+  box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.35);
+}
 :global([data-portrait]) .bubble::before, :global([data-portrait]) .bubble::after { display: none; }
-:global([data-portrait]) .text { font-size: 16px; max-height: 230px; }
+:global([data-portrait]) .text { font-size: 16px; max-height: 46vh; }
 
-/* En vertical, cuando habla otro personaje no se muestra la foto de la protagonista */
-:global([data-portrait]) .otherTalking { display: none; }
+/* Durante una decisión, la cara no asoma detrás de las opciones */
+:global([data-portrait]) .hideFace { display: none; }

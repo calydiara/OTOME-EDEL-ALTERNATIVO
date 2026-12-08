@@ -121,17 +121,12 @@ export default function GameShell({
   }
 
   if (layout === 'portrait') {
+    // Móvil en vertical: la escena a pantalla completa; arriba, una barra fina sobre
+    // la escena con el episodio y los botones (el resto de secciones, en el menú de la jugadora)
     return (
       <div className={`route-themed edel-cursor ${styles.phone}`} style={r.vars}>
-        <header className={styles.phoneTop}>
-          <span className="alt-inline"><span className={`edel-neon ${styles.phoneLogo}`}>EDEL</span><span className="alt-mini" style={{ fontSize: 14 }}>alt.</span></span>
-          <button className={styles.phonePlayer} aria-expanded={menu} onClick={() => { setPanel(null); setMenu((m) => !m) }}>
-            <img src={photo} alt="" />{player}<Icon name="down" />
-          </button>
-        </header>
         <main className={styles.phoneStage}>
           {children}
-          <span className={styles.phoneChip}>{title}{part ? ` · Parte ${partNow}/${partTotal}` : ''}</span>
           {menu && (
             <div className={`edel-panel ${styles.phoneMenu}`}>
               {!multi && <button className="edel-ghost" onClick={() => go('episodeList')}>Mis episodios</button>}
@@ -139,18 +134,25 @@ export default function GameShell({
               <button className="edel-ghost" onClick={() => go('characters')}>Personajes</button>
               <button className="edel-ghost" onClick={() => go('gallery')}>Galería</button>
               {!multi && <button className="edel-ghost" onClick={() => { setMenu(false); onSwitch() }}>⇄ Cambiar de jugadora</button>}
+              <button className="edel-ghost" onClick={() => go('credits')}>♥ Créditos</button>
+              <a className="edel-ghost" href={INSTAGRAM} target="_blank" rel="noopener noreferrer">Instagram</a>
               <button className="edel-ghost" onClick={() => go('lobby')}>⌂ Menú principal</button>
             </div>
           )}
           {panels}
         </main>
-        <nav className={styles.phoneNav} aria-label="Acciones">
-          <button aria-expanded={panel === 'book'} onClick={() => toggle('book')}><Icon name="book" />Saltar</button>
-          <button aria-expanded={panel === 'settings'} onClick={() => toggle('settings')}><Icon name="gear" />Ajustes</button>
-          <button onClick={() => go('credits')}><Icon name="heart" />Créditos</button>
-          <a href={INSTAGRAM} target="_blank" rel="noopener noreferrer"><Icon name="insta" />Instagram</a>
-          <button onClick={() => go('lobby')}><Icon name="home" />Menú</button>
-        </nav>
+        <header className={styles.phoneTop}>
+          <span className={`edel-panel ${styles.phoneTitle}`}>
+            <small><span className="edel-neon">EDEL</span> alt. · Ruta de {player}</small>
+            <b>{title}</b>
+            {part && <small>Parte {partNow} de {partTotal}</small>}
+          </span>
+          <button className={styles.phoneBtn} aria-label="Saltar a…" title="Saltar a…" aria-expanded={panel === 'book'} onClick={() => { setMenu(false); toggle('book') }}><Icon name="book" /></button>
+          <button className={styles.phoneBtn} aria-label="Ajustes" title="Ajustes" aria-expanded={panel === 'settings'} onClick={() => { setMenu(false); toggle('settings') }}><Icon name="gear" /></button>
+          <button className={styles.phonePlayer} aria-label="Menú" aria-expanded={menu} onClick={() => { setPanel(null); setMenu((m) => !m) }}>
+            <img src={photo} alt="" /><Icon name="down" />
+          </button>
+        </header>
         {overlays}
       </div>
     )

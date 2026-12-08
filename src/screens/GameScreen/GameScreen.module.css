@@ -728,7 +728,7 @@
 }
 
 /* ── Móvil en vertical ── */
-:global([data-portrait]) .commBadge { left: 12px; top: 48px; bottom: auto; width: 40px; height: 40px; }
+:global([data-portrait]) .commBadge { left: 58px; top: auto; bottom: calc(var(--dlg-h, 140px) + 50px); width: 34px; height: 34px; }
 :global([data-portrait]) .commBadgeIcon { width: 20px; height: 20px; }
 :global([data-portrait]) .confirmBox { width: 320px; box-sizing: border-box; padding: 24px 18px; }
 :global([data-portrait]) .confirmText { font-size: 23px; }
