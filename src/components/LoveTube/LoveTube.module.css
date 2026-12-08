@@ -8,6 +8,8 @@
   position: absolute;
   top: 176px;
   right: 44px;
+  scale: 0.72;               /* escritorio: un poco más pequeño */
+  transform-origin: 100% 0;
   z-index: 8;
   width: 108px;
   display: flex;
@@ -85,5 +87,5 @@
 }
 
 /* ── Móvil en vertical ── */
-:global([data-portrait]) .love { top: calc(72px + env(safe-area-inset-top)); right: 14px; transform: scale(0.42); transform-origin: top right; }
+:global([data-portrait]) .love { scale: 1; top: calc(72px + env(safe-area-inset-top)); right: 14px; transform: scale(0.42); transform-origin: top right; }
 :global([data-portrait]) .loveHeart b, :global([data-portrait]) .isNegative .loveHeart b { position: absolute; top: 108px; margin: 0; padding: 0; font-size: 30px; background: none; box-shadow: none; text-shadow: 0 2px 8px rgba(0, 0, 0, 0.9); }
