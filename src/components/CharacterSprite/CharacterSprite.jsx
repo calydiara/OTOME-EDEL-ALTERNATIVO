@@ -74,8 +74,12 @@ export default function CharacterSprite({ characterId, visible = true }) {
         alt={characterId}
         draggable={false}
         onError={() => setStage((s) => s + 1)}
-        // Sprites de 1000 px (Sara, Isa): se marcan para bajarlos a la altura de las chicas
-        onLoad={(e) => { const h = e.currentTarget.naturalHeight; e.currentTarget.toggleAttribute('data-mid', h > 900 && h < 1010) }}
+        // Chicas (816 px) y Sara/Isa (1000 px): se marcan para igualarlas a los chicos (1020 px)
+        onLoad={(e) => {
+          const h = e.currentTarget.naturalHeight
+          e.currentTarget.toggleAttribute('data-short', h <= 900)
+          e.currentTarget.toggleAttribute('data-mid', h > 900 && h < 1010)
+        }}
       />
     </div>
   )
