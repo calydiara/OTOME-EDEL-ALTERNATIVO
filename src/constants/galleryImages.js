@@ -37,6 +37,39 @@ export const GALLERY_IMAGES = [
     routes: ['soledad'],
     episode: 4.5,
   },
+  // «Intentando volver a la normalidad» (cierre): dos imágenes por ruta
+  {
+    id: 'sara_soledad_espejo',
+    file: 'gallery_soledad/sara_soledad_espejo.webp',
+    title: 'El espejo',
+    subtitle: 'Sara y Soledad',
+    routes: ['soledad'],
+    episode: 5.9,
+  },
+  {
+    id: 'cuatro_puerta_edel',
+    file: 'gallery_soledad/cuatro_puerta_edel.webp',
+    title: 'Esto es fuera',
+    subtitle: 'Sara, Isa, Soledad y Ayla',
+    routes: ['soledad'],
+    episode: 5.9,
+  },
+  {
+    id: 'isa_grace_hall',
+    file: 'gallery_ayla/isa_grace_hall.webp',
+    title: 'Olvidar también protege',
+    subtitle: 'Isa y Grace',
+    routes: ['ayla'],
+    episode: 5.9,
+  },
+  {
+    id: 'cuatro_puerta_edel_isa',
+    file: 'gallery_ayla/cuatro_puerta_edel_isa.webp',
+    title: 'Esto es fuera',
+    subtitle: 'Isa, Sara, Soledad y Ayla',
+    routes: ['ayla'],
+    episode: 5.9,
+  },
   // Episodio final (capítulo 3): cada final y cada ancla tiene su imagen
   {
     id: 'final_neutro_soledad_1',

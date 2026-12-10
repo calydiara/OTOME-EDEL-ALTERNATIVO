@@ -7,8 +7,9 @@ export const RUTA_APROBADO_ID = 4.9    // «Ruta al Aprobado» (solo ruta de Sar
 export const FINAL_1_ID = 5.1          // Episodio final multijugador · capítulo 1 «La llamada»
 export const FINAL_2_ID = 5.2          // capítulo 2 «La cueva»
 export const FINAL_3_ID = 5.3          // capítulo 3 «El regreso» (bueno, neutro o malo)
-export const AVAILABLE_EPISODES = [SPECIAL_4_ID, SPECIAL_29N_ID, RUTA_APROBADO_ID, FINAL_1_ID, FINAL_2_ID, FINAL_3_ID]
-export const LATEST_EPISODE = RUTA_APROBADO_ID
+export const VOLVER_NORMALIDAD_ID = 5.9 // «Intentando volver a la normalidad» (cierre de Cuarta Pared y del otome)
+export const AVAILABLE_EPISODES = [SPECIAL_4_ID, SPECIAL_29N_ID, RUTA_APROBADO_ID, FINAL_1_ID, FINAL_2_ID, FINAL_3_ID, VOLVER_NORMALIDAD_ID]
+export const LATEST_EPISODE = VOLVER_NORMALIDAD_ID
 
 /** Episodios con galería de una ruta, también los que solo se juegan en multijugador. */
 export const galleryEpisodesOf = (protagonistId) => AVAILABLE_EPISODES.filter((ep) => EPISODES[ep].firstScene[protagonistId])
@@ -196,6 +197,39 @@ export const EPISODES = {
       button: 'Entendido',
     },
   },
+  [VOLVER_NORMALIDAD_ID]: {
+    title: 'Intentando volver a la normalidad',
+    special: true,
+    tag: 'Cuarta pared',
+    published: '10/12/2026',
+    modes: ['solo', 'multi'],
+    note: 'Continuación de «Vida en el piso franco» · último episodio del otome',
+    endSubtitle: 'Gracias por jugar. No hay más episodios.',
+    lovometer: true,
+    // Lovómetro solo de estos personajes (el resto no puntúa en este episodio)
+    meters: { soledad: ['soledad', 'ayla'], ayla: ['ayla', 'soledad', 'frey'] },
+    // Medidor propio del episodio: cuánto vuelve la jugadora a su vida (máximo canon por ruta)
+    gauge: { key: 'normalidad', label: 'Normalidad', max: { soledad: 115, ayla: 105 } },
+    synopsis: {
+      soledad: 'Ayer nos abrazamos y desaparecimos. Hoy me despierto otra vez con el pelo de Soledad y su voz dentro de la cabeza. Toca declarar en comisaría, devolver un colgante y, sobre todo, encontrar la salida de verdad.',
+      ayla: 'Ayer nos despedimos. Hoy me despierto con rizos pelirrojos y una cámara al cuello. Toca declarar delante de Frey sin poder mentir, devolverle el colgante a Grace y aprender a irme sin mirar atrás.',
+    },
+    firstScene: {
+      soledad: 'sol_vn_especial',
+      ayla:    'ayla_vn_especial',
+    },
+    notice: {
+      kicker: '✦ Episodio de cierre ✦',
+      title: 'Intentando volver a la normalidad',
+      paragraphs: [
+        'Este es el **último episodio** de EDEL alternativo. Continúa «Vida en el piso franco»: Sara e Isa vuelven a despertarse dentro de Soledad y Ayla.',
+        'Esta vez no se mide el romance. El medidor **Normalidad** mide cuánto vuelve tu jugadora a su vida. Vas a tomar **11 decisiones**: las que te acercan a la salida suben la Normalidad. Ninguna corta el episodio: **todas las ramas llegan a la calle**.',
+        'Hay **dos imágenes** por ruta. Cada una depende de dos decisiones clave, que puedes ver en el menú.',
+        'Las personas reales que aparecen lo hacen como personajes de ficción. Si algo no te encaja o prefieres que se cambie, se cambia.',
+      ],
+      button: 'Entendido',
+    },
+  },
 }
 
 export function getFirstScene(epNum, protagonistId) {
@@ -215,14 +249,17 @@ export const EPISODE_COVERS = {
     [FINAL_1_ID]: '/assets/backgrounds/callejones_guadalajara_noche.webp',
     [FINAL_2_ID]: '/assets/backgrounds/palacio_infantado_patio_noche.webp',
     [FINAL_3_ID]: '/assets/backgrounds/mirador_guadalajara_noche.webp',
+    [VOLVER_NORMALIDAD_ID]: '/assets/backgrounds/casa_soledad_exterior_dia.webp',
   },
   soledad: {
     [SPECIAL_4_ID]: '/assets/backgrounds/piso_franco_dia.webp',
     [SPECIAL_29N_ID]: '/assets/backgrounds/comedor_soledad_dia.webp',
     [RUTA_APROBADO_ID]: '/assets/backgrounds/coche_interior_noche.webp',
+    [VOLVER_NORMALIDAD_ID]: '/assets/backgrounds/comisaria_tarde.webp',
   },
   ayla: {
     [SPECIAL_4_ID]: '/assets/backgrounds/piso_franco_noche.webp',
     [SPECIAL_29N_ID]: '/assets/backgrounds/residencia_habitacion_dia.webp',
+    [VOLVER_NORMALIDAD_ID]: '/assets/backgrounds/comisaria_tarde.webp',
   },
 }
