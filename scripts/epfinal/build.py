@@ -24,7 +24,12 @@ OUT = os.path.join(ROOT, 'src', 'data', 'scenes')
 
 PFX = {'sol': 'sol', 'ayl': 'ayl'}
 ANCHORS = {'sol': ['luna', 'ethan', 'frey'], 'ayl': ['xavier', 'lydia', 'ethan']}
-ANCHOR_NAMES = ['luna', 'ethan', 'frey', 'xavier', 'lydia']
+# Versión individual: anclas nuevas que solo llevan al final neutro
+NEW_ANCHORS = {'sol': ['ryan', 'dani'], 'ayl': ['frey', 'nico']}
+ANCHORS_IND = {p: ANCHORS[p] + NEW_ANCHORS[p] for p in ANCHORS}
+ANCHOR_NAMES = ['luna', 'ethan', 'frey', 'xavier', 'lydia', 'ryan', 'dani', 'nico']
+# La otra protagonista, como personaje, tiene un ancla fija
+OTHER_ANCHOR = {'sol': 'luna', 'ayl': 'xavier'}
 
 # Fondos que el guion nombra distinto a los del repo
 # CG de los finales: quién lo consigue y con qué ancla
@@ -51,13 +56,21 @@ CG_COND = {
     'final_malo_ayla_2': ('ayl', _anc('ayl', 'lydia')),
     'final_malo_ayla_3': ('ayl', _anc('ayl', 'ethan')),
     'final_malo_ayla_4': ('ayl', _anc('ayl', None)),
+    # versión individual: anclas nuevas (final neutro)
+    'final_neutro_soledad_2': ('sol', _anc('sol', 'ryan')),
+    'final_neutro_soledad_3': ('sol', _anc('sol', 'dani')),
+    'final_neutro_ayla_2': ('ayl', _anc('ayl', 'frey')),
+    'final_neutro_ayla_3': ('ayl', _anc('ayl', 'nico')),
 }
+GALLERY = os.path.join(ROOT, 'public', 'assets', 'gallery')
+
 
 BG_ALIAS = {
     'lotus_cafeteria': 'cafeteria_Lotus',
     'habitacion_soledad_noche': 'habitacion_Soledad_noche',
     'habitacion_soledad_dia': 'habitacion_Soledad_dia',
     'gimnasio_astraea': 'astraea_sala_entrenamiento',
+    'casa_ryan_dia': 'casa_Ryan_dia',
     'calle_residencial_dia': 'casa_ingrid_exterior_dia|casa_soledad_exterior_dia',
     'residencia_pasillo_dia': 'residencia_habitacion_dia',
 }
@@ -69,6 +82,8 @@ INITIAL_AF = {
     'ayl': {'xavier': 50, 'lydia': 50, 'ethan': 50, 'soledad': 45, 'estrella': 40, 'henrik': 40,
             'ingrid': 35, 'grace': 15, 'aurora': 10, 'nico': 10, 'frey': 5},
 }
+# Versión individual: lazos antiguos que vuelven (C5)
+INITIAL_AF_IND = {'sol': {'ryan': 50, 'dani': 45}, 'ayl': {'frey': 45, 'nico': 45}}
 
 WARN = []
 
@@ -187,16 +202,16 @@ def names_in(label):
 
 
 def anchor_owner(labels, ctx_p):
-    txt = ' '.join(labels).lower()
+    txt = ' '.join(l for l in labels if not re.match(r'^(Soledad|Ayla)\s*·', l)).lower()
     if 'soledad' in txt.split('·')[0] and re.search(r'\bsoledad\b', txt):
         pass
     found = set()
     for n in ANCHOR_NAMES:
         if re.search(r'\b' + n + r'\b', txt):
             found.add(n)
-    if found & {'luna', 'frey'}:
+    if found & {'luna', 'frey', 'ryan', 'dani'} and 'nico' not in found:
         return 'sol'
-    if found & {'xavier', 'lydia'}:
+    if found & {'xavier', 'lydia', 'nico'}:
         return 'ayl'
     return ctx_p
 
@@ -225,8 +240,8 @@ def anchor_cond(label, p):
 
 
 def letters_of(label):
-    m = re.match(r'^Rama\s+([A-E](?:\s*/\s*[A-E])*)', label)
-    return re.findall(r'[A-E]', m.group(1)) if m else []
+    m = re.match(r'^Rama\s+([A-F](?:\s*/\s*[A-F])*)', label)
+    return re.findall(r"[A-F]", m.group(1)) if m else []
 
 
 def flag_cond(label):
@@ -268,13 +283,28 @@ def num_cond(c):
 
 
 # ── compilador ───────────────────────────────────────────────────────────
+def base(track):
+    """Pista sin la marca de modalidad («ind:sol» → «sol»)."""
+    return re.sub(r'^(ind|multi):', '', track or '')
+
+
+def canon(options):
+    """La opción canon de una lista (la marcada ✅ CANON, o la A)."""
+    for o in options:
+        if 'CANON' in (o.get('origin') or ''):
+            return o
+    return next((o for o in options if o['letter'] == 'A'), options[0])
+
+
 class Ctx(dict):
     def __getattr__(self, k):
         return self.get(k)
 
 
 class Builder:
-    def __init__(self, me, chapter, file_key, scene_id):
+    def __init__(self, me, chapter, file_key, scene_id, ind=False):
+        self.ind = ind                  # versión individual (una jugadora)
+        self.anchors = (ANCHORS_IND if ind else ANCHORS)[me]
         self.me = me                    # 'sol' | 'ayl'
         self.other = OTHER[me]
         self.chapter = chapter
@@ -306,6 +336,10 @@ class Builder:
 
     # visibilidad
     def visible(self, track):
+        if track.startswith('ind:'):
+            return self.ind and self.visible(track[4:])
+        if track.startswith('multi:'):
+            return not self.ind and self.visible(track[6:])
         return track in ('shared', self.me)
 
     # ── elementos ──
@@ -313,7 +347,9 @@ class Builder:
         """Compila hacia atrás. ctx: track, scene_track, owner (de la decisión), joint."""
         # pasada hacia delante: pista de cada elemento y decisión a la que pertenece cada grupo
         plan = []
-        track = ctx.track
+        track = base(ctx.track or 'shared')
+        wrap = ctx.wrap
+        eff = lambda t: f'{wrap}:{t}' if wrap else t
         last_dec = ctx.anchor
         last_joint = ctx.joint
         last_by = dict(ctx.last_by or {})
@@ -326,14 +362,17 @@ class Builder:
                 apart = it.get('apart')
             aparts[id(it)] = apart
             if k == 'trackmark':
-                track = it['track']
+                if 'wrap' in it:
+                    wrap = it['wrap']
+                else:
+                    track = it['track']
                 continue
             if k == 'sub':
-                track = it.get('track') or ctx.scene_track
-                plan.append((it, track, last_dec, last_joint, False, last_by))
+                track = it.get('track') or base(ctx.scene_track)
+                plan.append((it, eff(track), last_dec, last_joint, False, last_by, wrap))
                 continue
             if k == 'note':
-                plan.append((it, track, last_dec, last_joint, False, last_by))
+                plan.append((it, eff(track), last_dec, last_joint, False, last_by, wrap))
                 continue
             after_joint = prev_joint and k == 'group'
             prev_joint = False
@@ -343,11 +382,11 @@ class Builder:
             if k == 'joint':
                 last_joint = it['id']
                 prev_joint = True
-            plan.append((it, track, last_dec, last_joint, after_joint, last_by))
+            plan.append((it, eff(track), last_dec, last_joint, after_joint, last_by, wrap))
         entry = cont
         i = len(plan) - 1
         while i >= 0:
-            it, track, dec, joint, after_joint, lb = plan[i]
+            it, track, dec, joint, after_joint, lb, w = plan[i]
             k = it['kind']
             # viñetas condicionales seguidas: un solo bloque
             if k == 'cvar':
@@ -358,10 +397,13 @@ class Builder:
                     entry = self.cvars([p[0] for p in plan[j:i + 1]], entry)
                 i = j - 1
                 continue
-            sub = Ctx(ctx, track=track, anchor=dec, joint=joint, last_by=lb, apart=aparts.get(id(it)))
+            sub = Ctx(ctx, track=track, anchor=dec, joint=joint, last_by=lb, apart=aparts.get(id(it)), wrap=w)
             if k == 'sync':
-                vis = track in ('shared', 'ayl') or self.me == 'sol'
-                if vis:
+                vis = base(track) in ('shared', 'ayl') or self.me == 'sol'
+                if self.ind:
+                    if self.visible(track):
+                        entry = self.upkeep(entry)
+                elif vis:
                     entry = self.sync(it, entry)
             elif k == 'joint':
                 entry = self.joint(it, entry)
@@ -381,7 +423,8 @@ class Builder:
         if k == 'dlg':
             return self.seq([self.dialogue(it)], cont)
         if k == 'thought':
-            owner = it['owner'] or (ctx.track if ctx.track != 'shared' else self.me)
+            bt = base(ctx.track)
+            owner = it['owner'] or (bt if bt != 'shared' else self.me)
             if owner != self.me:
                 return cont
             nd = {'type': 'thought', 'character': None, 'text': it['text']}
@@ -439,7 +482,7 @@ class Builder:
             label = 'Videollamada' if it.get('video') else ('Llamando…' if mine else 'Llamada entrante')
             if other == '{ancla}':
                 cases = []
-                for a in ANCHORS[self.me]:
+                for a in self.anchors:
                     nd = self.add({'type': 'phone', 'character': NAME_ID[a], 'speakerName': a.capitalize(),
                                    'text': None, 'callLabel': label, 'next': cont})
                     cases.append({'if': f"{anc(self.me)} === '{a}'", 'next': nd})
@@ -483,6 +526,9 @@ class Builder:
                 continue
             who, cond = CG_COND[cid]
             if who != self.me:
+                continue
+            if not os.path.exists(os.path.join(GALLERY, f'gallery_{PID[who]}', cid + '.webp')):
+                warn(f'CG sin imagen (no se desbloquea hasta que exista): {cid}')
                 continue
             nd = self.add({'type': 'narration', 'character': None, 'plain': True,
                            'text': '✦ Has desbloqueado una imagen para la galería ✦',
@@ -562,6 +608,23 @@ class Builder:
     def said(self, label, who):
         return self.remote(self._said(label, who), who)
 
+    def other_said(self, label, expr=None):
+        """Versión individual: lo que dice o hace la otra, como un personaje más."""
+        o = self.other
+        t = label.strip()
+        key = re.sub(r'^\((.*)\)$', r'\1', t).strip()
+        if key in IND_SAID:
+            return {'type': 'narration', 'character': None, 'text': IND_SAID[key].replace('{o}', PNAME[o])}
+        nd = self._said(t, o)
+        if nd['type'] == 'narration':
+            body = t.strip('() ')
+            warn(f'acción de {PNAME[o]} sin pasar a tercera persona: {body}')
+            nd = {'type': 'narration', 'character': None, 'text': f'{PNAME[o]}: {body[0].lower() + body[1:]}' if body else ''}
+        elif expr:
+            nd['expression'] = expr
+            nd['lookChanges'] = {PID[o]: 'arc2'}
+        return self.remote(nd, o)
+
     def _said(self, label, who):
         """Nodo con la frase elegida: diálogo si va entre «», narración si es una acción."""
         t = label.strip()
@@ -594,6 +657,10 @@ class Builder:
             if it.get('expr'):
                 nd['protagonistExpression'] = it['expr']
             return self.add(nd)
+        if self.ind:
+            # La otra es un personaje más: dice su réplica canon
+            o = canon(it['options'])
+            return self.seq([{'type': 'set', 'set': {rid: o['letter']}}, self.other_said(o['label'], it.get('expr'))], cont)
         branches = {o['letter']: self.seq([self.said(o['label'], owner)], cont) for o in it['options']}
         return self.add({'type': 'partner', 'pick': rid, 'owner': PID[owner], 'kind': 'reply', 'pos': it['line'],
                          'branches': branches, 'next': branches.get('A', cont)})
@@ -602,6 +669,13 @@ class Builder:
         owner = it['owner']
         did = it['id']
         hook = HOOKS.get(did, {})
+        if owner != self.me and self.ind:
+            o = canon(it['options'])
+            st, inc, _ = effects(o['effect'], owner)
+            nd = {'type': 'set', 'set': {did: o['letter'], **st}}
+            if inc:
+                nd['increment'] = inc
+            return self.seq([nd, self.other_said(o['label'])], cont)
         if owner != self.me:
             branches = {}
             for o in it['options']:
@@ -612,17 +686,25 @@ class Builder:
         if hook.get('after'):
             after = hook['after'](self, cont)
         choices = []
+        as_reply = self.ind and did in IND_REPLY
         for o in it['options']:
+            if '🔷' in (o.get('origin') or '') and not self.ind:
+                continue          # opción solo de la versión individual
             st, inc, _ = effects(o['effect'], owner)
             st = {did: o['letter'], **st}
             ch = {'label': o['label'], 'set': st, 'next': after}
-            if inc:
+            if inc and not as_reply:
                 ch['increment'] = inc
             choices.append(ch)
         if hook.get('choices'):
             hook['choices'](self, choices)
         nd = {'type': 'choice', 'text': it['question'], 'choices': choices, 'pos': it['line']}
+        if as_reply:
+            nd = {'type': 'choice', 'heading': '¿QUÉ DICES?', 'text': None, 'choices': choices, 'pos': it['line']}
         entry = self.add(nd)
+        if it.get('cond'):
+            # Decisión que solo sale si se cumple algo (escenas nuevas de la versión individual)
+            entry = self.add({'type': 'cond', 'cases': [{'if': it['cond'], 'next': entry}], 'else': cont})
         if hook.get('before'):
             entry = hook['before'](self, entry, cont)
         return entry
@@ -630,7 +712,7 @@ class Builder:
     def group(self, g, cont, ctx):
         cases = g['cases']
         kinds = [label_kind(c['label']) for c in cases]
-        p = ctx.track if ctx.track in ('sol', 'ayl') else self.me
+        p = base(ctx.track) if base(ctx.track) in ('sol', 'ayl') else self.me
         dec_owner = None
         if g.get('anchor') and not g['anchor'].startswith('mp_'):
             ctx = Ctx(ctx, anchor=g['anchor'])
@@ -661,8 +743,8 @@ class Builder:
                         expr = 'true'
                     else:
                         expr = '(' + ' || '.join(f'f[{js(ctx.anchor)}] === {js(x)}' for x in ls) + ')'
-                    rest = re.sub(r'^Rama\s+[A-E](?:\s*/\s*[A-E])*\s*·?\s*', '', lab)
-                    if re.match(r'(variante|versión)\b', rest, re.I):
+                    rest = re.sub(r'^Rama\s+[A-F](?:\s*/\s*[A-F])*\s*·?\s*', '', lab)
+                    if re.match(r'((Soledad|Ayla)\s*·\s*)?(variante|versión)\b', rest, re.I):
                         expr = f'{expr} && {anchor_cond(rest, dec_owner or anchor_p)}'
             elif k == 'anchor':
                 expr = anchor_cond(lab, anchor_p)
@@ -736,7 +818,54 @@ class Builder:
             entry = self.group({**g, 'cases': parts[self.me]}, entry, Ctx(ctx, track=self.me, in_joint=True))
         return entry
 
+    def joint_ind(self, it, cont):
+        """Versión individual: decisión propia; la otra elige la canon si tu afinidad con ella llega a 60."""
+        me, o = self.me, self.other
+        jid = it['id']
+        rule_t = it['rule'].lower()
+        rule = 'none' if 'ningún caso' in rule_t else 'bothA' if 'las dos eligen a' in rule_t else 'match'
+        cracks = rule != 'none' and 'final malo no hay grieta' not in rule_t
+        theirs_opts = it['options'][o]
+        T = f"((f.{me}_af_{PID[o]} ?? 0) >= 60 ? 'A' : 'B')"
+        on_match = {}
+        for x in theirs_opts:
+            on_match.update(effects(x['effect'], o)[2])
+        # lo que elige la otra y si se abre grieta
+        reveal_cases = []
+        crack_line = self.seq([{'type': 'narration', 'character': None, 'plain': True,
+                                'text': 'Se abre una grieta entre las dos.'}], cont)
+        calm_line = self.seq([{'type': 'narration', 'character': None, 'plain': True,
+                               'text': 'Sin grieta: seguís a la par.'}], cont)
+        after = self.add({'type': 'cond', 'cases': [{'if': f'f[{js(jid + "_grieta")}] === true', 'next': crack_line}],
+                          'else': calm_line}) if cracks else cont
+        for x in theirs_opts:
+            if x['letter'] not in ('A', 'B'):
+                continue
+            reveal_cases.append({'if': f"f[{js(jid + '_' + o)}] === '{x['letter']}'",
+                                 'next': self.seq([self.other_said(x['label'])], after)})
+        reveal = self.add({'type': 'cond', 'cases': reveal_cases, 'else': after})
+        choices = []
+        for x in it['options'][me]:
+            st, inc, om = effects(x['effect'], me)
+            on_match.update(om)
+            X = x['letter']
+            crack = 'false'
+            if cracks:
+                crack = f"!('{X}' === 'A' && {T} === 'A')" if rule == 'bothA' else f"'{X}' !== {T}"
+            ex = {f'{jid}_{o}': T, f'{jid}_grieta': f'({crack})',
+                  'mp_grietas': f'(f.mp_grietas ?? 0) + (({crack}) ? 1 : 0)'}
+            for k, v in on_match.items():
+                ex[k] = f"({T} === '{X}') ? {js(v)} : (f[{js(k)}] ?? null)"
+            ch = {'label': x['label'], 'set': {f'{me}_{jid}': X, f'{jid}_{me}': X, **st}, 'expr': ex, 'next': reveal}
+            if inc:
+                ch['increment'] = inc
+            choices.append(ch)
+        return self.add({'type': 'choice', 'heading': 'DECISIÓN CLAVE', 'text': it['questions'][me],
+                         'choices': choices, 'pos': it['line']})
+
     def joint(self, it, cont):
+        if self.ind:
+            return self.joint_ind(it, cont)
         jid = it['id']
         mine = it['options'][self.me]
         theirs = it['options'][self.other]
@@ -774,6 +903,12 @@ class Builder:
     def upkeep(self, cont):
         """Tras cada espera: rama según grietas y quién se queda con Ethan."""
         me = self.me
+        if self.ind:
+            exprs = {'mp_rama': "(f.mp_grietas ?? 0) >= 3 ? 'malo' : (f.mp_grietas ?? 0) >= 1 ? 'neutro' : 'bueno'",
+                     'mp_ethan_con': f"f.{me}_compromiso === 'ethan' ? '{PID[me]}' : '{PID[self.other]}'"}
+            if self.chapter < 3:
+                exprs['mp_musica'] = "(f.mp_grietas ?? 0) >= 3 ? 'malo' : (f.mp_musica ?? null)"
+            return self.seq([{'type': 'set', 'expr': exprs}], cont)
         exprs = {
             'mp_rama': "(f.mp_grietas ?? 0) >= 3 ? 'malo' : (f.mp_grietas ?? 0) >= 1 ? 'neutro' : 'bueno'",
             'mp_ethan_con': ("(f.sol_compromiso === 'ethan' && f.ayl_compromiso === 'ethan')"
@@ -866,6 +1001,8 @@ class Builder:
 # ── reglas especiales por decisión ───────────────────────────────────────
 def ethan_gray(me):
     def f(b, choices):
+        if b.ind:
+            return        # en la versión individual Ethan puede ser ancla en las dos rutas
         for ch in choices:
             if ch['set'].get(f'{me}_compromiso') == 'ethan':
                 o = OTHER[me]
@@ -875,7 +1012,6 @@ def ethan_gray(me):
 
 
 def midnight(me):
-    valid = ANCHORS[me]
     ok_expr = f"(f[`{me}_af_${{anc('{me}')}}`] ?? 0) >= 80"
     if me == 'sol':
         ok_expr += " && (anc('sol') !== 'luna' || f.sol_perdona_luna !== false)"
@@ -891,7 +1027,7 @@ def midnight(me):
     def before(b, entry, cont):
         alone = b.seq([{'type': 'narration', 'character': None, 'text': no_hand},
                        {'type': 'set', 'set': {f'{me}_version': 'sin_ancla'}}], cont)
-        has = ' || '.join(f"f.{me}_compromiso === '{v}'" for v in valid)
+        has = ' || '.join(f"f.{me}_compromiso === '{v}'" for v in b.anchors)
         return b.add({'type': 'cond', 'cases': [{'if': has, 'next': entry}], 'else': alone})
     return {'choices': choices, 'before': before}
 
@@ -903,7 +1039,7 @@ def luna_forgive_after(b, cont):
 def promise_after(me):
     """Con tu ancla: si había que volver a pedirlo, acepta aquí con 70."""
     def after(b, cont):
-        valid = ANCHORS[me]
+        valid = b.anchors
         has = ' || '.join(f"f.{me}_compromiso === '{v}'" for v in valid)
         lazo = f'f.{me}_lazo'
         yes = b.seq([{'type': 'dialogue', 'characterFlag': f'{me}_lazo', 'character': None, 'text': 'Vale. Ahora sí. Te sujeto.'},
@@ -930,14 +1066,14 @@ HOOKS = {
 def reask_hook(me):
     """Capítulo 2, «Con tu ancla»: se fija el lazo de la escena (y se vuelve a pedir si hace falta)."""
     def hook(b, entry):
-        valid = ANCHORS[me]
+        valid = b.anchors
         has = ' || '.join(f"f.{me}_compromiso === '{v}'" for v in valid)
         keep = b.seq([{'type': 'set', 'expr': {f'{me}_lazo': f'f.{me}_compromiso'}}], entry)
         o = OTHER[me]
         choices = []
         for v in valid:
             ch = {'label': f'({NAME_ID[v].capitalize() if v != "ethan" else "Ethan"}.)', 'set': {f'{me}_lazo': v}, 'next': entry}
-            if v == 'ethan':
+            if v == 'ethan' and not b.ind:
                 ch['disabledIf'] = f"f.mp_ethan_con === '{PID[o]}' || f.{o}_compromiso === 'ethan'"
                 ch['disabledLabel'] = f'Ethan ya se lo ha prometido a {PNAME[o]}'
             choices.append(ch)
@@ -947,6 +1083,8 @@ def reask_hook(me):
 
 
 def patio_hook(b, entry):
+    if b.ind:
+        return entry      # lo fija upkeep
     return b.seq([{'type': 'set', 'expr': {'mp_ethan_con': "f.mp_ethan_con ?? ((f.sol_af_ethan ?? 0) >= (f.ayl_af_ethan ?? 0) ? 'soledad' : 'ayla')"}}], entry)
 
 
@@ -958,12 +1096,68 @@ SCENE_HOOKS = {
 
 
 # ── capítulos ────────────────────────────────────────────────────────────
-def defaults():
+def defaults(me=None, ind=False):
     d = {'mp_grietas': 0, 'mp_rama': 'bueno'}
     for p, tab in INITIAL_AF.items():
         for k, v in tab.items():
             d[f'{p}_af_{k}'] = v
+    if ind:
+        for k, v in INITIAL_AF_IND[me].items():
+            d[f'{me}_af_{k}'] = v
+        # B2: la otra protagonista llega con su ancla fija
+        o = OTHER[me]
+        a = OTHER_ANCHOR[o]
+        d.update({f'{o}_compromiso': a, f'{o}_lazo': a, f'{o}_af_{a}': 90, f'{o}_ancla_ok': 'si'})
+        if o == 'sol':
+            d['sol_perdona_luna'] = True
     return d
+
+
+# Versión individual: decisiones señuelo antiguas que pasan a réplica (máximo 30 decisiones por capítulo)
+IND_REPLY = {'sol_epfinalc1_d14', 'sol_epfinalc1_d16', 'ayl_epfinalc1_d12', 'ayl_epfinalc1_d24'}
+# Versión individual: cómo se cuenta una acción de la otra (opción en segunda persona → narración)
+IND_SAID = {
+    # Soledad, vista desde la ruta de Ayla
+    'Te lo pones.': 'Soledad se pone el auricular.',
+    'Te pones en el centro, al lado de Luna, con los brazos a la vista.': 'Soledad se pone en el centro, al lado de Luna, con los brazos a la vista.',
+    'Le sujetas tú la taza, delante de todos.': 'Soledad le sujeta la taza a Ethan, delante de todos.',
+    'Bailas. Fatal. Delante de todo el Lotus.': 'Soledad baila. Fatal. Delante de todo el Lotus.',
+    'Lo coges y te lo quedas.': '{o} coge el ramo y se lo queda.',
+    'Lo coges y se lo das a Ayla.': 'Soledad coge el ramo y te lo da.',
+    'Con tu ancla.': 'Soledad baila con su ancla.',
+    'La bañera de bolas de Grace.': 'Soledad guarda la viñeta de la bañera de bolas de Grace.',
+    'Pones tu mano contra la suya, a través del agua.': 'Soledad pone su mano contra la tuya, a través del agua.',
+    'La empapas en tinta y la empujas hacia arriba, a través del agua.': 'Soledad empapa su carta en tinta y la empuja hacia arriba, a través del agua.',
+    'Le dices adiós con la mano. No adiós: hasta luego.': 'Soledad te dice adiós con la mano. No adiós: hasta luego.',
+    'Te acuerdas más fuerte. De Ayla, de Xavier, de todos. Uno a uno.': 'Soledad se acuerda más fuerte. De ti, de Xavier, de todos. Uno a uno.',
+    'Al final de la carta, debajo de tu firma: tu nombre en griego, que ahora sí sabes leer.': 'Soledad deja caer la última gota al final de su carta, debajo de la firma: su nombre en griego, que ahora sí sabe leer.',
+    'Le calientas la piedra donde está sentada. Un poco. Lo justo.': 'Soledad le calienta a Luna la piedra donde está sentada. Un poco. Lo justo.',
+    'Que no estás tan sola como Ona quería.': 'Soledad siente que no está tan sola como Ona quería.',
+    'Las miras una a una y dices sus nombres en voz alta, para que no se te olviden.': 'Soledad mira las viñetas una a una y dice sus nombres en voz alta, para que no se le olviden.',
+    'Lo quemáis juntas en el fregadero de la cocina.': 'Soledad y Grace queman el expediente juntas en el fregadero de la cocina.',
+    'La puerta, con todos en el umbral.': 'Soledad dibuja la puerta de la sede, con todos en el umbral.',
+    '«Todos están. Con algo de menos. Pero están.»': 'Soledad escribe en la página: «Todos están. Con algo de menos. Pero están.»',
+    # Ayla, vista desde la ruta de Soledad
+    'Le aprietas la mano a Soledad por debajo de la mesa.': 'Ayla te aprieta la mano por debajo de la mesa.',
+    'Pones el temporizador y corres a ponerte con todos.': 'Ayla pone el temporizador y corre a ponerse con todos.',
+    'La canción de la furgoneta. La que cantabais fatal.': 'Ayla pone la canción de la furgoneta. La que cantabais fatal.',
+    'Le coges la mano. No dices nada.': 'Ayla te coge la mano. No dice nada.',
+    'Te levantas y sacas a Soledad a bailar entre las mesas.': 'Ayla se levanta y te saca a bailar entre las mesas.',
+    'A quien te sujetó, sin avisar.': 'Ayla le hace una foto a quien la sujetó, sin avisar.',
+    'Lo coges y se lo das a Soledad.': 'Ayla coge el ramo y te lo da.',
+    'Bailas con tu ancla.': 'Ayla baila con su ancla.',
+    'La exposición de Xavier, con tu cara en todas las paredes.': 'Ayla guarda la foto de la exposición de Xavier, con su cara en todas las paredes.',
+    'Pones la mano abierta sobre el agua.': 'Ayla pone la mano abierta sobre el agua.',
+    'La sueltas al segundo exacto, para que se escape del tiempo.': 'Ayla suelta su foto al segundo exacto, para que se escape del tiempo.',
+    'Le dices hasta luego. Con la boca, sin voz, para que lo lea.': 'Ayla te dice hasta luego. Con la boca, sin voz, para que lo leas.',
+    'Le pones la mano en la espalda. Un segundo exacto.': 'Ayla le pone a Lydia la mano en la espalda. Un segundo exacto.',
+    'Paras el tiempo un segundo para que tu madre se ría. Le pones la radio, en la emisora noruega.': 'Ayla para el tiempo un segundo para que su madre se ría. Le pone la radio, en la emisora noruega.',
+    'Le apoyas la cabeza en el hombro. Un segundo.': 'Ayla le apoya a Xavier la cabeza en el hombro. Un segundo.',
+    'Que estás fuera de foco. Pero no fuera de la foto.': 'Ayla siente que está fuera de foco. Pero no fuera de la foto.',
+    'Les haces una foto a cada uno, con el truco de tu padre, para que algo de ellos se quede contigo.': 'Ayla les hace una foto a cada uno, con el truco de su padre, para que algo de ellos se quede con ella.',
+    'A todos en la puerta. Con temporizador, para salir tú también.': 'Ayla fotografía a todos en la puerta. Con temporizador, para salir ella también.',
+    'La revelas igual. Lo velado también es una foto.': 'Ayla la revela igual. Lo velado también es una foto.',
+}
 
 
 CH_META = {
@@ -974,6 +1168,11 @@ CH_META = {
     'm': {'file': 'cap3_malo', 'title': 'Final malo'},
 }
 SID = {'sol': 'sol', 'ayl': 'ayla'}
+ENDING_KEY = {'b': 'bueno', 'n': 'neutro', 'm': 'malo'}
+
+
+def sid_of(me, chapter, key='', ind=False):
+    return f'{"epi" if ind else "epf"}_c{chapter}{key}_{SID[me]}'
 
 
 def scenes_of(file):
@@ -989,18 +1188,22 @@ def chapter_end(b, texts, cont, endline):
     return b.add({'type': 'cond', 'cases': cases, 'else': cont})
 
 
-def build_chapter(me, key):
+def build_chapter(me, key, ind=False):
     meta = CH_META[key]
     chapter = key if isinstance(key, int) else 3
-    sid = f'epf_c{chapter}{"" if chapter < 3 else key}_{SID[me]}'
-    b = Builder(me, chapter, meta['file'], sid)
+    sid = sid_of(me, chapter, '' if chapter < 3 else key, ind)
+    b = Builder(me, chapter, meta['file'], sid, ind)
+    slot = {'slot': 'ind'} if ind else {}
     scenes = scenes_of(meta['file'])
     end_pos = 10 ** 6
 
     # final del capítulo
     final = b.add({'type': 'narration', 'character': None, 'text': f'Fin del capítulo {chapter} — «{meta["title"]}»' if chapter < 3 else 'Fin del episodio final',
                    'next': None, 'endEpisode': True})
-    save = b.add({'type': 'state', 'op': 'save', 'next': final})
+    save = b.add({'type': 'state', 'op': 'save', **slot, 'next': final})
+    if chapter == 3:
+        # Galería de finales: se marca este final (con el ancla de la protagonista)
+        save = b.add({'type': 'state', 'op': 'ending', 'final': ENDING_KEY[key], 'next': save})
     tail = save
     if chapter == 1:
         tail = chapter_end(b, [
@@ -1008,7 +1211,7 @@ def build_chapter(me, key):
             ('mp_rama', 'neutro', 'Se oye la pluma y se oye el reloj. Pero no van al mismo compás.'),
             ('mp_rama', 'malo', 'Solo se oye el reloj. La pluma se ha callado.'),
         ], save, end_pos)
-        tail = b.add({'type': 'sync', 'pos': end_pos, 'next': b.upkeep(tail)})
+        tail = b.upkeep(tail) if ind else b.add({'type': 'sync', 'pos': end_pos, 'next': b.upkeep(tail)})
     if chapter == 2:
         tail = chapter_end(b, [
             ('mp_final', 'bueno', 'En el blanco, dos manos agarradas. Ninguna suelta.'),
@@ -1021,35 +1224,48 @@ def build_chapter(me, key):
                              " : (f.mp_grietas ?? 0) >= 3 ? 'malo' : (f.mp_grietas ?? 0) >= 1 ? 'neutro'"
                              " : (f.sol_ancla_ok === 'si' && f.ayl_ancla_ok === 'si') ? 'bueno' : 'neutro'"),
             }}
+        if ind:
+            # C2: sin ancla → malo; ancla nueva → neutro; luego grietas y el ancla a medianoche
+            new = ' || '.join(f"anc('{me}') === '{a}'" for a in NEW_ANCHORS[me])
+            resol = {'type': 'set', 'expr': {
+                'mp_final': (f"f.{me}_version === 'sin_ancla' || anc('{me}') === null ? 'malo'"
+                             f" : ({new}) ? 'neutro'"
+                             " : (f.mp_grietas ?? 0) >= 3 ? 'malo' : (f.mp_grietas ?? 0) >= 1 ? 'neutro'"
+                             f" : f.{me}_ancla_ok === 'si' ? 'bueno' : 'neutro'"),
+            }}
         ver = {'type': 'set', 'expr': {f'{me}_version': f"f.{me}_version === 'sin_ancla' ? 'sin_ancla' : (anc('{me}') ?? 'sin_ancla')"}}
         mus = {'type': 'set', 'expr': {'mp_musica': 'f.mp_final'}}
-        tail = b.seq([ver, {'type': 'sync', 'pos': end_pos}, resol, mus], tail)
+        tail = b.seq([ver] + ([] if ind else [{'type': 'sync', 'pos': end_pos}]) + [resol, mus], tail)
     if chapter == 3:
-        tail = b.add({'type': 'sync', 'pos': end_pos, 'next': save})
+        tail = save if ind else b.add({'type': 'sync', 'pos': end_pos, 'next': save})
 
     entry = tail
     for sc in reversed(scenes):
         entry = b.scene(sc, entry, None)
         # Final bueno: tras la conjunta «Volver a por alguien», una grieta salta al neutro
         if key == 'b' and sc['meta']['num'] == '3' and sc['meta']['track'] == 'shared':
-            first_neutral = f'epf_c3n_{SID[me]}'
+            first_neutral = sid_of(me, 3, 'n', ind)
             jump = b.seq([{'type': 'set', 'set': {'mp_final': 'neutro', 'mp_musica': 'neutro'}},
                           {'type': 'goto', 'scene': first_neutral, 'node': 'scene_3', 'next': None}], None)
             entry = b.add({'type': 'cond', 'cases': [{'if': "f['mp_epfinalc3b_j01_grieta'] === true", 'next': jump}],
-                           'else': b.add({'type': 'sync', 'pos': sc['meta']['line'] - 1, 'next': entry})})
+                           'else': entry if ind else b.add({'type': 'sync', 'pos': sc['meta']['line'] - 1, 'next': entry})})
     # comienzo
     start = []
+    dft = defaults(me, ind)
     if chapter == 1:
-        start.append({'type': 'state', 'op': 'init', 'defaults': defaults()})
+        start.append({'type': 'state', 'op': 'init', **slot, 'defaults': dft})
     elif chapter in (2,) :
-        start.append({'type': 'state', 'op': 'load', 'defaults': defaults()})
+        start.append({'type': 'state', 'op': 'load', **slot, 'defaults': dft})
     else:
-        start.append({'type': 'state', 'op': 'load', 'defaults': {**defaults(), 'mp_final': {'b': 'bueno', 'n': 'neutro', 'm': 'malo'}[key]}})
+        start.append({'type': 'state', 'op': 'load', **slot, 'defaults': {**dft, 'mp_final': {'b': 'bueno', 'n': 'neutro', 'm': 'malo'}[key]}})
     if chapter > 1:
-        notice = b.seq([{'type': 'narration', 'character': None,
-                         'text': 'No hay partida guardada del capítulo anterior: se empieza con los valores iniciales. Para que vuestras decisiones cuenten, jugad los tres capítulos seguidos.'}], None)
+        txt = ('No hay partida guardada del capítulo anterior: se empieza con los valores iniciales. Para que tus decisiones cuenten, juega los tres capítulos seguidos.'
+               if ind else
+               'No hay partida guardada del capítulo anterior: se empieza con los valores iniciales. Para que vuestras decisiones cuenten, jugad los tres capítulos seguidos.')
+        notice = b.seq([{'type': 'narration', 'character': None, 'text': txt}], None)
         start.append({'type': 'cond', 'cases': [{'if': 'f._nosave === true', 'next': '@notice'}]})
-    start.append({'type': 'sync', 'pos': 0})
+    if not ind:
+        start.append({'type': 'sync', 'pos': 0})
     first = b.seq(start, entry)
     if chapter > 1:
         for n in b.nodes.values():
@@ -1061,10 +1277,11 @@ def build_chapter(me, key):
     nodes = list(reversed(list(b.nodes.values())))
     nodes.sort(key=lambda n: n['id'] != first)
     title = f'Episodio final · Capítulo {chapter}' + ('' if chapter < 3 else f' · {meta["title"]}')
-    sc = {'id': sid, 'title': title, 'background': None,
-          'multiFile': f'c{chapter}{"" if chapter < 3 else key}', 'nodes': nodes}
+    sc = {'id': sid, 'title': title, 'background': None, 'nodes': nodes}
+    if not ind:
+        sc['multiFile'] = f'c{chapter}{"" if chapter < 3 else key}'
     fix_backgrounds(sc, chapter if chapter < 3 else f'3{key}', me)
-    fix_texts(sc, me, f'c{chapter}' if chapter < 3 else f'c3{key}')
+    fix_texts(sc, me, f'c{chapter}' if chapter < 3 else f'c3{key}', b.anchors)
     return sid, sc
 
 
@@ -1239,7 +1456,7 @@ HUECOS = {
 }
 
 
-def fix_ancla(sc, me):
+def fix_ancla(sc, me, anchors):
     """«{ancla}» → nombre del ancla de la protagonista (nunca se ve entre llaves)."""
     nodes = sc['nodes']
     extra = []
@@ -1248,7 +1465,7 @@ def fix_ancla(sc, me):
         if '{ancla}' not in raw:
             continue
         cases, other = [], None
-        for a in ANCHORS[me] + [None]:
+        for a in anchors + [None]:
             name = a.capitalize() if a else 'su lazo'
             txt = re.sub(r'(^|(?<=[«"(¿¡*])|(?<=[.!?]\s))\{ancla\}', lambda m: m.group(1) + name[0].upper() + name[1:], raw)
             txt = txt.replace('{ancla}', name)
@@ -1300,7 +1517,7 @@ VARIANTS = {
          [('Grace sale de la UCI andando, con un bastón que odia.', 'Grace sale de la UCI andando al tercer día, sin el bastón que le querían poner.')]),
         # B5: con Ethan de ancla de Ayla, Ethan está en casa
         ('Ethan ha mandado un audio desde el gimnasio', "anc('ayl') === 'ethan'",
-         [('Ethan ha mandado un audio desde el gimnasio, con los brazos vendados, gritando que guarden croquetas.',
+         [('Ethan ha mandado un audio desde el gimnasio, con los brazos vendados, gritando que le guarden torrijas.',
            'Ethan llega del gimnasio con el pelo mojado y se deja caer en el sofá.')]),
         # D9: el mensaje habla del dibujo que eligió Soledad
         ('Una con una nariz torcida', "f.sol_primer_dibujo === 'manos'",
@@ -1400,8 +1617,8 @@ def fix_variants(sc, key, me):
             warn(f'{key}/{me}: variante sin nodo: {mark}')
 
 
-def fix_texts(sc, me, key=None):
-    fix_ancla(sc, me)
+def fix_texts(sc, me, key=None, anchors=None):
+    fix_ancla(sc, me, anchors or ANCHORS[me])
     fix_variants(sc, key, me)
     nodes = sc['nodes']
     by = {n['id']: n for n in nodes}
@@ -1463,19 +1680,21 @@ def fix_texts(sc, me, key=None):
         n['text'] = t
 
 
-def build_router(me):
-    sid = f'epf_c3_{SID[me]}'
+def build_router(me, ind=False):
+    sid = sid_of(me, 3, '', ind)
     nodes = [
-        {'id': 'r1', 'type': 'state', 'op': 'load', 'defaults': defaults(), 'next': 'r2'},
+        {'id': 'r1', 'type': 'state', 'op': 'load', **({'slot': 'ind'} if ind else {}), 'defaults': defaults(me, ind), 'next': 'r2'},
         {'id': 'r2', 'type': 'cond', 'cases': [
             {'if': "f.mp_final === 'bueno'", 'next': 'rb'},
             {'if': "f.mp_final === 'neutro'", 'next': 'rn'}], 'else': 'rm'},
-        {'id': 'rb', 'type': 'goto', 'scene': f'epf_c3b_{SID[me]}', 'next': None},
-        {'id': 'rn', 'type': 'goto', 'scene': f'epf_c3n_{SID[me]}', 'next': None},
-        {'id': 'rm', 'type': 'goto', 'scene': f'epf_c3m_{SID[me]}', 'next': None},
+        {'id': 'rb', 'type': 'goto', 'scene': sid_of(me, 3, 'b', ind), 'next': None},
+        {'id': 'rn', 'type': 'goto', 'scene': sid_of(me, 3, 'n', ind), 'next': None},
+        {'id': 'rm', 'type': 'goto', 'scene': sid_of(me, 3, 'm', ind), 'next': None},
     ]
-    return sid, {'id': sid, 'title': 'Episodio final · Capítulo 3', 'background': None,
-                 'multiFile': 'c3', 'nodes': nodes}
+    sc = {'id': sid, 'title': 'Episodio final · Capítulo 3', 'background': None, 'nodes': nodes}
+    if not ind:
+        sc['multiFile'] = 'c3'
+    return sid, sc
 
 
 def check(scene):
@@ -1528,12 +1747,13 @@ def refs_of(scene):
 
 def main():
     out = {}
-    for me in ('sol', 'ayl'):
-        for key in (1, 2, 'b', 'n', 'm'):
-            sid, sc = build_chapter(me, key)
+    for ind in (False, True):
+        for me in ('sol', 'ayl'):
+            for key in (1, 2, 'b', 'n', 'm'):
+                sid, sc = build_chapter(me, key, ind)
+                out[sid] = sc
+            sid, sc = build_router(me, ind)
             out[sid] = sc
-        sid, sc = build_router(me)
-        out[sid] = sc
     for sid, sc in out.items():
         bad = check(sc)
         if bad:
@@ -1544,6 +1764,8 @@ def main():
     # Qué manda cada una en cada fichero: lo suyo que lee la escena de la otra
     sync = {}
     for sid, sc in out.items():
+        if sid.startswith('epi_'):
+            continue
         m = re.match(r'epf_(c\w+)_(sol|ayla)$', sid)
         f, who = m.group(1), m.group(2)
         reader = 'sol' if who == 'sol' else 'ayl'

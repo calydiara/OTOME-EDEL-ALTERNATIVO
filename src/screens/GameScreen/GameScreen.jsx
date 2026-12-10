@@ -81,8 +81,10 @@ export default function GameScreen() {
 
   // Aviso propio del episodio (p. ej. «Domingo 29N»): solo antes de la primera escena
   // (puede ser uno para las dos o uno por protagonista: { soledad, ayla })
-  const rawNotice = EPISODES[selectedEpisode]?.notice
-  const episodeNotice = rawNotice && sceneId === getFirstScene(selectedEpisode, protagonistId)
+  const gameMode = useGameStore((s) => s.gameMode)
+  const soloNotice = gameMode === 'solo' ? EPISODES[selectedEpisode]?.soloNotice : null
+  const rawNotice = soloNotice ?? EPISODES[selectedEpisode]?.notice
+  const episodeNotice = rawNotice && sceneId === getFirstScene(selectedEpisode, protagonistId, gameMode)
     ? (rawNotice.paragraphs ? rawNotice : rawNotice[protagonistId] ?? null) : null
 
   // Aviso previo (especial privado o POV de NPC): se enseña cada vez que se entra en la partida
@@ -156,7 +158,7 @@ export default function GameScreen() {
     try { played.current = JSON.parse(localStorage.getItem(partsKey) || '{}') } catch { played.current = {} }
   }, [partsKey])
   // El capítulo 3 del final sale de una escena que salta a la de su final: se sigue la escena actual
-  const partsFrom = sceneId?.startsWith('epf_') ? sceneId : null
+  const partsFrom = /^ep[fi]_/.test(sceneId ?? '') ? sceneId : null
   useEffect(() => {
     let off = false
     loadParts(selectedEpisode, protagonistId, partsFrom).then((l) => { if (!off) setParts(l) })
@@ -275,7 +277,7 @@ export default function GameScreen() {
   function handleConfirmNav() {
     if (confirmMenu === 'switch') {
       const other = protagonistId === 'ayla' ? 'soledad' : 'ayla'
-      const first = getFirstScene(selectedEpisode, other)
+      const first = getFirstScene(selectedEpisode, other, useGameStore.getState().gameMode)
       endReplay()
       clearImageReveal()
       const s = useGameStore.getState()

@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { useGameStore } from '../../store/gameStore'
 import { galleryEpisodesOf, getEpisodeLabel, isMultiOnly } from '../../constants/episodes'
 import { GALLERY_IMAGES } from '../../constants/galleryImages'
+import { ENDINGS, ENDINGS_REWARD } from '../../constants/endings'
 import { routeOf } from '../../constants/theme'
 import { LockIcon, Spark } from '../../components/Edel/Edel'
 import { RouteScreen, RouteTabs, usePlayEpisode, useRouteId } from '../../components/RouteScreen'
@@ -18,6 +19,10 @@ export default function GalleryScreen() {
   const counts = useGameStore((s) => s.episodePlayCounts[id]) ?? {}
   const [viewing, setViewing] = useState(null)
   const [locked, setLocked] = useState(false)
+  const seen = useGameStore((s) => s.seenEndings?.[id]) ?? []
+  const endings = ENDINGS[id] ?? []
+  const seenCount = endings.filter(([k]) => seen.includes(k)).length
+  const reward = endings.length > 0 && seenCount === endings.length ? ENDINGS_REWARD[id] : null
 
   return (
     <>
@@ -26,6 +31,34 @@ export default function GalleryScreen() {
           <h2 className="alt-h2" style={{ fontSize: P ? 30 : 42, textShadow: '0 0 22px rgba(var(--acc-rgb),.45)' }}>Mis imágenes <span style={{ fontFamily: "'Caveat', cursive", fontSize: 30, color: 'var(--acc-t)', textShadow: 'none' }}>· Ruta de {routeOf(id).player}</span></h2>
           <RouteTabs />
         </div>
+        {endings.length > 0 && (
+          <section style={{ marginTop: 28 }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
+              <span className="alt-pill" style={{ fontSize: 24, padding: '10px 22px' }}>Finales</span>
+              <span style={ui({ padding: '8px 14px', border: `1.5px solid ${seenCount ? '#cfb2ff' : 'rgba(var(--acc-rgb),.45)'}`, color: seenCount ? '#cfb2ff' : '#8f8bb8', fontSize: 14 })}>{seenCount} / {endings.length}</span>
+            </div>
+            <div style={{ display: 'grid', gridTemplateColumns: P ? 'repeat(2, 1fr)' : 'repeat(4, 1fr)', gap: P ? 10 : 14, marginTop: 20 }}>
+              {endings.map(([k, label]) => {
+                const ok = seen.includes(k)
+                return (
+                  <div key={k} style={ui({ padding: '14px 12px', textAlign: 'center', fontSize: 15, border: `1.5px solid ${ok ? '#cfb2ff' : 'rgba(143,139,184,.35)'}`, background: ok ? 'rgba(207,178,255,.12)' : 'rgba(30,30,72,.6)', color: ok ? '#f4efff' : '#6f6b94' })}>
+                    {ok ? label : '???'}
+                  </div>
+                )
+              })}
+            </div>
+            {reward ? (
+              <div className="edel-panel" style={{ marginTop: 20, padding: P ? '16px 18px' : '22px 30px' }}>
+                <div style={{ fontFamily: "'Cormorant Garamond', serif", fontWeight: 700, fontSize: 24, color: 'var(--acc-t)' }}>{reward.title}</div>
+                {reward.lines.map((l, i) => (
+                  <p key={i} style={{ margin: '10px 0 0', fontStyle: 'italic', fontSize: i ? 20 : 16, lineHeight: 1.5, color: i ? '#f4efff' : '#c9c3e6', fontFamily: i ? "'Caveat', cursive" : undefined }}>{l}</p>
+                ))}
+              </div>
+            ) : (
+              <div style={ui({ marginTop: 14, fontSize: 14, color: '#8f8bb8' })}>Se marcan al terminar el capítulo 3 del episodio final. Si los ves todos, hay una recompensa.</div>
+            )}
+          </section>
+        )}
         {galleryEpisodesOf(id).filter((ep) => GALLERY_IMAGES.some((g) => g.episode === ep && g.routes.includes(id))).map((ep) => {
           const items = GALLERY_IMAGES.filter((g) => g.episode === ep && g.routes.includes(id))
           const got = items.filter((g) => unlocked.includes(g.id)).length

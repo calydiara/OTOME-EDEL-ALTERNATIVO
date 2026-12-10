@@ -193,6 +193,13 @@ class Parser:
             if s.startswith('>'):
                 items.extend(self.quote())
                 continue
+            mw = re.match(r'^\*\*(🔷|🔶)\s*(FIN )?(INDIVIDUAL|MULTIJUGADOR)\*\*\s*$', s)
+            if mw:
+                # Contenido solo de una modalidad: «**🔷 INDIVIDUAL**» … «**🔷 FIN INDIVIDUAL**»
+                wrap = None if mw.group(2) else ('ind' if mw.group(3) == 'INDIVIDUAL' else 'multi')
+                items.append(item('trackmark', wrap=wrap, line=self.i))
+                self.i += 1
+                continue
             mt = re.match(r'^\*\*(🟠|🟢|🟣)\s*(Soledad|Ayla|Las dos)?\*\*\s*·?\s*(.*)$', s)
             if mt:
                 items.append(item('trackmark', track={'🟣': 'shared', '🟠': 'sol', '🟢': 'ayl'}[mt.group(1)], line=self.i))
@@ -208,7 +215,7 @@ class Parser:
                 items.append(item('narr', text=strip_md(s), line=self.i))
                 self.i += 1
                 continue
-            if s.startswith('**') and ('**Pregunta' in s or '**Contexto' in s or '**Regla' in s):
+            if s.startswith('**') and ('**Pregunta' in s or '**Contexto' in s or '**Regla' in s or '**Condición' in s):
                 self.i += 1
                 continue
             self.warn(f'línea sin tratar: {s[:90]}')
@@ -447,6 +454,10 @@ class Parser:
             letter = strip_md(r[0])
             opts.append({'letter': letter, 'label': strip_md(r[1]), 'effect': r[2], 'origin': strip_md(r[3]) if len(r) > 3 else ''})
         it = item('decision', id=did, owner=owner, question=q, context=ctx, options=opts, line=line)
+        cond = f.get(('Condición', None))
+        if cond:
+            # «**Condición:** `expresión`»: la decisión solo sale si se cumple
+            it['cond'] = re.search(r'`([^`]+)`', cond).group(1)
         return [it] + self.branches(it)
 
     def joint(self, h):
@@ -482,7 +493,7 @@ class Parser:
             s = self.lines[j].strip()
             if s.startswith('**→'):
                 break
-            if s.startswith('**⇄') or re.match(r'^#{1,4} ', self.lines[j]):
+            if s.startswith('**⇄') or re.match(r'^#{1,4} ', self.lines[j]) or s.startswith(('**🔷', '**🔶')):
                 break
             j += 1
         if j >= len(self.lines) or not self.lines[j].strip().startswith('**→'):
@@ -590,7 +601,7 @@ def label_kind(label):
         return 'aff'
     if re.match(r'^(Rama|Todas las ramas)', l):
         return 'dec'
-    if re.match(r'^(Versión|Variante|Soledad · versión|Ayla · versión|Si el ancla|Solo si .* ancla)', l):
+    if re.match(r'^(Versión|Variante|(?:Soledad|Ayla) · (?:versión|variante)|Si el ancla|Solo si .* ancla)', l):
         return 'anchor'
     if re.match(r'^(A \+ A|B \+ B|No coinciden|Coinciden|Las dos A|Cualquier otra|Soledad [AB]|Ayla [AB])', l):
         return 'joint'

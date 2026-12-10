@@ -7,7 +7,7 @@ const ACT_RE = /^Acto \d+ · «?(.+?)»?$/
 /** Escenas de un episodio en esa ruta, en orden (siguiendo nextScene). */
 async function scenesOf(ep, protagonistId, current = null) {
   const list = []
-  let id = EPISODES[ep]?.firstScene?.[protagonistId]
+  let id = (current?.startsWith('epi_') ? EPISODES[ep]?.soloScene : EPISODES[ep]?.firstScene)?.[protagonistId]
   while (id && list.length < 40) {
     const scene = await loadScene(id)
     list.push({ id, scene })
@@ -37,7 +37,7 @@ export async function loadParts(ep, protagonistId, current = null) {
       const m = TIME_RE.exec(line) ?? ACT_RE.exec(line)
       if (m) parts.push({ scene: id, node: n.id, title: m[1] })
       // Episodio final: cada escena abre con su cartel, lleve hora o no («Semanas después · …»)
-      else if (id.startsWith('epf_') && /^scene_/.test(n.id)) parts.push({ scene: id, node: n.id, title: line.split(' · ').pop() })
+      else if (/^ep[fi]_/.test(id) && /^scene_/.test(n.id)) parts.push({ scene: id, node: n.id, title: line.split(' · ').pop() })
     }
     // Si la escena no abre con un momento titulado, su comienzo cuenta como parte
     const first = scene.nodes[0]

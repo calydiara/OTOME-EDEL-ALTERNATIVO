@@ -51,7 +51,7 @@ export function usePlayEpisode() {
     s.setGameMode('solo')
     s.selectProtagonist(id)
     s.setSelectedEpisode(ep)
-    s.setScene(getFirstScene(ep, id))
+    s.setScene(getFirstScene(ep, id, 'solo'))
     s.newRun()
     s.setScreen('game')
   }

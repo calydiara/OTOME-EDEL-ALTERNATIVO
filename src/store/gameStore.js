@@ -89,6 +89,7 @@ export const useGameStore = create((set, get) => ({
       userName: LOCAL_USERNAME,
       completedEpisodes: migrateEpisodeList(save?.completedEpisodes),
       unlockedImages:    migrateEpisodeList(save?.unlockedImages),
+      seenEndings:       migrateEpisodeList(save?.seenEndings),
       episodePlayCounts: migratePlayCounts(save?.episodePlayCounts),
       affinities:      migrateAffinities(save?.affinities),
       encounteredNPCs: migrateEncountered(save?.encounteredNPCs),
@@ -136,6 +137,7 @@ export const useGameStore = create((set, get) => ({
       completedEpisodes: state.completedEpisodes,
       episodePlayCounts: state.episodePlayCounts,
       unlockedImages: state.unlockedImages,
+      seenEndings: state.seenEndings,
       affinities: state.affinities,
       encounteredNPCs: state.encounteredNPCs,
     })
@@ -344,6 +346,19 @@ export const useGameStore = create((set, get) => ({
       const routeList = state.unlockedImages[pid] ?? []
       if (routeList.includes(imageId)) return state
       return { unlockedImages: { ...state.unlockedImages, [pid]: [...routeList, imageId] } }
+    })
+    get().saveProgress()
+  },
+
+  // ── Finales vistos del episodio final (por ruta: «bueno:luna», «malo:sin»…) ──
+  seenEndings: buildRouteEpisodes(),
+  markEnding: (key) => {
+    const pid = get().protagonistId
+    if (!pid) return
+    set((state) => {
+      const list = state.seenEndings[pid] ?? []
+      if (list.includes(key)) return state
+      return { seenEndings: { ...state.seenEndings, [pid]: [...list, key] } }
     })
     get().saveProgress()
   },

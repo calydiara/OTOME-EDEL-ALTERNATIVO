@@ -11,7 +11,8 @@ import { setProgress, useRoom } from './room'
 import SYNC from '../data/epfinal_sync.json'
 
 export const PREFIX = { soledad: 'sol', ayla: 'ayl' }
-const VALID = { sol: ['luna', 'ethan', 'frey'], ayl: ['xavier', 'lydia', 'ethan'] }
+// Ryan, Dani (Soledad), Frey y Nico (Ayla): anclas nuevas de la versión individual
+const VALID = { sol: ['luna', 'ethan', 'frey', 'ryan', 'dani'], ayl: ['xavier', 'lydia', 'ethan', 'frey', 'nico'] }
 const STORE = 'edelalt:final:'
 
 /** Ancla (o lazo de la escena) de una protagonista: 'luna', 'ethan'…, o null. */

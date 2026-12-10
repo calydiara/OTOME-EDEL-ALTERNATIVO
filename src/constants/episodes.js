@@ -93,8 +93,8 @@ export const EPISODES = {
     special: true,
     tag: 'Episodio final',
     published: '04/12/2026',
-    modes: ['multi'],
-    note: 'Episodio final multijugador · capítulo 1 de 3',
+    modes: ['solo', 'multi'],
+    note: 'Episodio final · en solitario o multijugador · capítulo 1 de 3',
     endSubtitle: 'Continúa en el capítulo 2',
     finalAffinity: true,
     synopsis: {
@@ -102,6 +102,33 @@ export const EPISODES = {
       ayla: 'Cinco años después, cada vez que paro el tiempo me cuesta un mechón, y mi padre sigue atrapado en una hora que no existe. Esta noche tengo que pedirle a alguien que sea mi ancla.',
     },
     firstScene: { soledad: 'epf_c1_sol', ayla: 'epf_c1_ayla' },
+    soloScene: { soledad: 'epi_c1_sol', ayla: 'epi_c1_ayla' },
+    soloNotice: {
+      soledad: {
+        kicker: '✦ Antes de empezar ✦',
+        title: 'El ancla (en solitario)',
+        paragraphs: [
+          'Juegas sola: **Ayla** también está, pero sus decisiones ya están tomadas. En las decisiones clave decides tú; Ayla elegirá lo mismo que tú si tu **afinidad con ella es 60 o más**. Si no coincidís, se abre una **grieta**.',
+          'Al final de este capítulo («¿Serás mi ancla?») le pides a alguien que sea tu **ancla**. Necesita **afinidad 70 o más**; para **sujetarte a medianoche** (capítulo 2), **80**. **Sin ancla, el final es el malo.**',
+          'Puedes pedírselo a **Luna**, **Ethan** o **Frey** (empiezan en 50). Y también hay dos anclas escondidas: **Ryan** (empieza en 50) y **Dani** (empieza en 45). Con ellos el final es siempre el **neutro**, a su manera. A Dani solo llegas a 70 eligiendo lo mejor en sus dos escenas.',
+          'Ethan puede ser tu ancla: Ayla ya tiene la suya.',
+          'Para que tus decisiones cuenten, **juega los tres capítulos seguidos** en este navegador.',
+        ],
+        button: 'Entendido',
+      },
+      ayla: {
+        kicker: '✦ Antes de empezar ✦',
+        title: 'El ancla (en solitario)',
+        paragraphs: [
+          'Juegas sola: **Soledad** también está, pero sus decisiones ya están tomadas. En las decisiones clave decides tú; Soledad elegirá lo mismo que tú si tu **afinidad con ella es 60 o más**. Si no coincidís, se abre una **grieta**.',
+          'Al final de este capítulo («¿Serás mi ancla?») le pides a alguien que sea tu **ancla**. Necesita **afinidad 70 o más**; para **sujetarte a medianoche** (capítulo 2), **80**. **Sin ancla, el final es el malo.**',
+          'Puedes pedírselo a **Xavier**, **Lydia** o **Ethan** (empiezan en 50). Y también hay dos anclas escondidas: **Frey** y **Nico** (empiezan en 45). Con ellos el final es siempre el **neutro**, a su manera. Solo llegas a 70 eligiendo lo mejor en sus dos escenas.',
+          'Ethan puede ser tu ancla: Soledad ya tiene la suya.',
+          'Para que tus decisiones cuenten, **juega los tres capítulos seguidos** en este navegador.',
+        ],
+        button: 'Entendido',
+      },
+    },
     // Aviso del ancla antes de la primera escena (texto de cada jugadora)
     notice: {
       soledad: {
@@ -134,8 +161,8 @@ export const EPISODES = {
     special: true,
     tag: 'Episodio final',
     published: '04/12/2026',
-    modes: ['multi'],
-    note: 'Episodio final multijugador · capítulo 2 de 3',
+    modes: ['solo', 'multi'],
+    note: 'Episodio final · en solitario o multijugador · capítulo 2 de 3',
     endSubtitle: 'Continúa en el capítulo 3',
     finalAffinity: true,
     synopsis: {
@@ -143,6 +170,17 @@ export const EPISODES = {
       ayla: 'Halloween. A medianoche la hora se rompe y alguien tiene que tirar de mí desde fuera del tiempo. Si no me quiere lo bastante, la hora se lo cobra.',
     },
     firstScene: { soledad: 'epf_c2_sol', ayla: 'epf_c2_ayla' },
+    soloScene: { soledad: 'epi_c2_sol', ayla: 'epi_c2_ayla' },
+    soloNotice: {
+      kicker: '✦ Antes de empezar ✦',
+      title: 'El ancla (en solitario)',
+      paragraphs: [
+        'La afinidad viene del capítulo 1. **Si ya tienes ancla**, tiene que llegar a **80 a medianoche** para sujetarte. Si no tienes, en **«Con tu ancla»** puedes volver a pedirlo con **70**: es la última oportunidad.',
+        'Las anclas escondidas (**Ryan** y **Dani** con Soledad, **Frey** y **Nico** con Ayla) tienen aquí escenas nuevas para subir. Con ellas el final es el **neutro**.',
+        'En las decisiones clave, la otra elige lo mismo que tú si tu afinidad con ella es **60 o más**. Con **3 grietas** o más, el final es el malo.',
+      ],
+      button: 'Entendido',
+    },
     // Aviso del ancla antes de la primera escena (texto de cada jugadora)
     notice: {
       soledad: {
@@ -175,8 +213,8 @@ export const EPISODES = {
     special: true,
     tag: 'Episodio final',
     published: '04/12/2026',
-    modes: ['multi'],
-    note: 'Episodio final multijugador · capítulo 3 de 3 (final bueno, neutro o malo)',
+    modes: ['solo', 'multi'],
+    note: 'Episodio final · en solitario o multijugador · capítulo 3 de 3 (final bueno, neutro o malo)',
     endSubtitle: 'Fin',
     finalAffinity: true,
     synopsis: {
@@ -184,6 +222,17 @@ export const EPISODES = {
       ayla: 'Lo que pasó a medianoche ya no se puede cambiar. Ahora toca volver, o no volver, y ver qué queda de cada uno.',
     },
     firstScene: { soledad: 'epf_c3_sol', ayla: 'epf_c3_ayla' },
+    soloScene: { soledad: 'epi_c3_sol', ayla: 'epi_c3_ayla' },
+    soloNotice: {
+      kicker: '✦ Antes de empezar ✦',
+      title: 'El final (en solitario)',
+      paragraphs: [
+        'El final ya está decidido: **sin ancla**, malo; con un **ancla escondida**, neutro; con **3 grietas** o más, malo; con **1 o 2**, neutro; sin grietas y con tu ancla sujetándote a medianoche, **bueno**.',
+        'Cada final que veas se guarda en **Finales**, en la galería. Hay **12 por ruta**. Si los ves todos, hay una recompensa.',
+        '⚠️ **En el final bueno**, todavía puede abrirse una grieta en «Volver a por alguien». Si se abre, el mundo baja al final neutro.',
+      ],
+      button: 'Entendido',
+    },
     // Aviso del ancla antes de la primera escena
     notice: {
       kicker: '✦ Antes de empezar ✦',
@@ -232,8 +281,10 @@ export const EPISODES = {
   },
 }
 
-export function getFirstScene(epNum, protagonistId) {
-  return EPISODES[epNum]?.firstScene?.[protagonistId] ?? null
+/** Primera escena; en solitario, la versión individual si el episodio la tiene. */
+export function getFirstScene(epNum, protagonistId, mode = 'multi') {
+  const ep = EPISODES[epNum]
+  return (mode === 'solo' && ep?.soloScene?.[protagonistId]) || ep?.firstScene?.[protagonistId] || null
 }
 
 export function getSynopsis(epNum, protagonistId) {

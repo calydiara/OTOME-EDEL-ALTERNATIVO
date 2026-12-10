@@ -64,7 +64,7 @@ export default function App() {
   const trackRef = useRef(null)
   const sceneId = useGameStore((s) => s.sceneId)
   // Episodio final: en cuanto el final queda fijado suena su música (si el archivo existe)
-  const finalMusic = useGameStore((s) => (s.sceneId?.startsWith('epf_') ? s.runFlags.mp_musica ?? null : null))
+  const finalMusic = useGameStore((s) => (/^ep[fi]_/.test(s.sceneId ?? '') ? s.runFlags.mp_musica ?? null : null))
   const missingRef = useRef(new Set())
   const [missingTick, setMissingTick] = useState(0)
   // Móvil en vertical: el lienzo es horizontal (16:10), así que se sugiere girar el teléfono

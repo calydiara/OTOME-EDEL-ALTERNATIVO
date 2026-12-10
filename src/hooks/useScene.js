@@ -4,7 +4,7 @@ import { loadScene, findNode } from '../utils/sceneLoader'
 import { resolveJumpState } from '../utils/sceneJump'
 import { resolveRoute, resolveVariant, runSetup, scoringEffects, tokenValues } from '../utils/routeResolvers'
 import { NPC_CHARACTERS, PROTAGONISTS } from '../constants/characters'
-import { evalExpr, loadState, mergePartner, resolveKey, saveState } from '../multi/final'
+import { PREFIX, anchorOf, evalExpr, loadState, mergePartner, resolveKey, saveState } from '../multi/final'
 
 /** Nombre corto de un personaje para los textos con marcadores ({llamante}…). */
 const SHORT_NAME = { xavier: 'Xavier' }
@@ -98,9 +98,15 @@ function runFinalNode(node, protagonistId) {
     return node.next
   }
   if (node.type === 'state') {
-    if (node.op === 'save') saveState(protagonistId, g.runFlags)
-    else {
-      const saved = node.op === 'load' ? loadState(protagonistId) : null
+    // La versión individual guarda aparte de la multijugador (slot «ind»)
+    const slot = node.slot ? `${protagonistId}:${node.slot}` : protagonistId
+    if (node.op === 'save') saveState(slot, g.runFlags)
+    else if (node.op === 'ending') {
+      // Galería de finales: final + ancla de la protagonista («bueno:luna», «malo:sin»)
+      const p = PREFIX[protagonistId]
+      g.markEnding(`${node.final}:${anchorOf(g.runFlags, p) ?? 'sin'}`)
+    } else {
+      const saved = node.op === 'load' ? loadState(slot) : null
       useGameStore.setState({ runFlags: saved ? { ...saved, _nosave: false } : { ...(node.defaults ?? {}), _nosave: node.op === 'load' } })
       mergePartner()
     }

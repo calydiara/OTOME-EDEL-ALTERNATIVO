@@ -24,7 +24,7 @@ function usePulse(id) {
  */
 export default function LoveMeter({ characterId }) {
   // Episodio final: afinidad de 0 a 100 por protagonista (sol_af_<id> / ayl_af_<id>)
-  const finalKey = useGameStore((s) => (s.sceneId?.startsWith('epf_') && characterId
+  const finalKey = useGameStore((s) => (/^ep[fi]_/.test(s.sceneId ?? '') && characterId
     ? `${s.protagonistId === 'ayla' ? 'ayl' : 'sol'}_af_${characterId === 'noa' ? 'noah' : characterId}` : null))
   const finalValue = useGameStore((s) => (finalKey ? s.runFlags[finalKey] : undefined))
   const value = useGameStore((s) => shownAffinity(s.runFlags[`af_${characterId}`]))
