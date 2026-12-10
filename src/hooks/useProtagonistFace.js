@@ -64,7 +64,7 @@ function objectPositionX({ cx, ratio }) {
 }
 
 /**
- * Resuelve la ruta del retrato arc1_<expr> de la protagonista activa con una
+ * Resuelve la ruta del retrato <look>_<expr> de la protagonista activa con una
  * cadena de fallback en 3 pasos:
  *   1. arc1.webp (si expr === 'neutral') o arc1_<expr>.webp
  *   2. si faltaba una emoción concreta: arc1.webp (el retrato neutro/serio);
@@ -78,10 +78,9 @@ export function useProtagonistFace(realProtagonistId, expr, avatarFallback) {
   const [pos, setPos] = useState(null)
   // En los episodios especiales el retrato puede pasar a la persona real (isa, sara…)
   const portraitOverride = useGameStore((s) => s.portraitOverride)
-  const storedLook = useGameStore((s) => s.characterLooks?.[realProtagonistId])
   const protagonistId = portraitOverride ?? realProtagonistId
-  // Solo el cambio de pelo (arc2) cambia el retrato; otras variantes (p. ej. de fiesta) no
-  const look = !portraitOverride && /^arc2/.test(storedLook ?? '') ? 'arc2' : 'arc1'
+  // Soledad y Ayla salen siempre con su look arc2; las personas reales (isa, sara…) con arc1
+  const look = !portraitOverride && (protagonistId === 'soledad' || protagonistId === 'ayla') ? 'arc2' : 'arc1'
   const isNeutral = expr === 'neutral'
 
   useEffect(() => { setStage(0) }, [protagonistId, expr, look])

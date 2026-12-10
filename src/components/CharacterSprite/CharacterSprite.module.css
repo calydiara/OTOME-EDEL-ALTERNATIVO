@@ -36,9 +36,10 @@
   vertical-align: bottom;
 }
 
-/* Chicas (sprites de ~816 px de alto): un 10 % más grandes que la escala de
-   los chicos, para que no queden bajitas en la escena */
-.sprite[data-short] { transform: scale(0.73333); }
+/* Chicas y chicos a la misma escala: los sprites de chico miden 1020 px y los
+   de chica 816, así que ellos salen más altos (680 px frente a 544).
+   Sara e Isa tienen sprites de 1000 px: se reducen a la altura de las chicas. */
+.sprite[data-mid] { transform: scale(0.544); }
 
 /* Apolo y criaturas pequeñas: se anclan por la izquierda y mantienen su tamaño */
 .small .sprite { transform: scale(0.74); transform-origin: 0 100%; }
@@ -52,8 +53,9 @@
 /* ── Móvil en vertical ── */
 :global([data-portrait]) .wrapper { bottom: calc(var(--portrait-canvas-h, 780px) * 0.14); }
 :global([data-portrait]) .sprite { transform: scale(var(--portrait-sprite-scale, 0.45)); }
+:global([data-portrait]) .sprite[data-mid] { transform: scale(calc(var(--portrait-sprite-scale, 0.45) * 0.816)); }
 :global([data-portrait]) .small { bottom: calc(var(--portrait-canvas-h, 780px) * 0.3); left: 55%; }
 
 /* ── Escritorio agrandado: personajes un 15 % más grandes ── */
 :global([data-expanded]) .sprite { transform: scale(0.76667); }
-:global([data-expanded]) .sprite[data-short] { transform: scale(0.84333); }
+:global([data-expanded]) .sprite[data-mid] { transform: scale(0.62560); }

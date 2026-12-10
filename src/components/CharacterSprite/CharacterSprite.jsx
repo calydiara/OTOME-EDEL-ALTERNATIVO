@@ -29,7 +29,9 @@ export default function CharacterSprite({ characterId, visible = true }) {
   const expressionOverride = useGameStore((s) => s.characterExpressions?.[characterId] ?? null)
   const expression = expressionOverride ?? affinityExpression
   const protagonistId = useGameStore((s) => s.protagonistId)
-  const look = useGameStore((s) => s.characterLooks[characterId] ?? 'arc1')
+  const storedLook = useGameStore((s) => s.characterLooks[characterId] ?? 'arc1')
+  // Soledad y Ayla salen siempre con su look arc2
+  const look = characterId === 'soledad' || characterId === 'ayla' ? 'arc2' : storedLook
   const spriteOpacity = useGameStore((s) => s.spriteOpacity)
   const [stage, setStage] = useState(0)
 
@@ -72,8 +74,8 @@ export default function CharacterSprite({ characterId, visible = true }) {
         alt={characterId}
         draggable={false}
         onError={() => setStage((s) => s + 1)}
-        // Chicas (sprites de ~816 px): se marcan para mostrarlas algo más grandes
-        onLoad={(e) => e.currentTarget.toggleAttribute('data-short', e.currentTarget.naturalHeight <= 900)}
+        // Sprites de 1000 px (Sara, Isa): se marcan para bajarlos a la altura de las chicas
+        onLoad={(e) => { const h = e.currentTarget.naturalHeight; e.currentTarget.toggleAttribute('data-mid', h > 900 && h < 1010) }}
       />
     </div>
   )

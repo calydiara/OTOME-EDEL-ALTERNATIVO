@@ -32,7 +32,7 @@ export default function ProtagonistSelect() {
                 style={{ transform: `rotate(${i ? 1.2 : -1.2}deg)` }} onClick={() => setPick(p.id)}>
                 <span className="alt-tape" aria-hidden="true" style={i ? { right: 40, transform: 'rotate(5deg)' } : { left: 40, transform: 'rotate(-4deg)' }} />
                 <span style={{ position: 'relative', flexShrink: 0, width: P ? 140 : 200, alignSelf: 'stretch', overflow: 'hidden', background: r.light, borderRight: `2px solid ${r.card}` }}>
-                  <img src={`/assets/sprites/${p.id}/arc1.webp`} alt={r.name} style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', objectPosition: '50% 0' }} />
+                  <img src={`/assets/sprites/${p.id}/${p.id === 'soledad' || p.id === 'ayla' ? 'arc2' : 'arc1'}.webp`} alt={r.name} style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', objectPosition: '50% 0' }} />
                 </span>
                 <span style={{ flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column', padding: P ? '18px 16px 14px' : '26px 24px 22px' }}>
                   <span style={ui({ fontSize: 11, letterSpacing: '0.2em', color: '#ff8fdc' })}>RUTA ALTERNATIVA</span>

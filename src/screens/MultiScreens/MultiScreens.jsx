@@ -123,7 +123,7 @@ export function MultiRoomScreen() {
             return (
               <button key={p.id} aria-pressed={on} disabled={taken || playing} onClick={() => choose(p.id)}
                 style={{ width: P ? '100%' : 300, boxSizing: 'border-box', flexShrink: 0, display: 'flex', gap: 16, alignItems: 'center', padding: 10, textAlign: 'left', background: 'rgba(30,30,72,.62)', border: `1.5px solid ${on ? '#ff5fd0' : 'rgba(255,95,208,.45)'}`, boxShadow: on ? '0 0 24px rgba(255,95,208,.4)' : 'none' }}>
-                <span style={{ flexShrink: 0, width: P ? 72 : 96, height: P ? 72 : 96, overflow: 'hidden', background: r.light, border: `2px solid ${r.card}` }}><img src={`/assets/sprites/${p.id}/arc1.webp`} alt="" style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: '50% 0', display: 'block' }} /></span>
+                <span style={{ flexShrink: 0, width: P ? 72 : 96, height: P ? 72 : 96, overflow: 'hidden', background: r.light, border: `2px solid ${r.card}` }}><img src={`/assets/sprites/${p.id}/${p.id === 'soledad' || p.id === 'ayla' ? 'arc2' : 'arc1'}.webp`} alt="" style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: '50% 0', display: 'block' }} /></span>
                 <span>
                   <span style={{ display: 'block', fontFamily: "'Cormorant Garamond', serif", fontWeight: 700, fontSize: 26, color: '#f4efff' }}>{r.name}</span>
                   <span style={ui({ display: 'block', marginTop: 2, fontSize: 11, letterSpacing: '0.1em', textTransform: 'uppercase', color: r.cardText })}>{p.age} · {p.nationality}</span>

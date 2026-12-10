@@ -7,7 +7,7 @@ export const PROTAGONISTS = [
     description: 'Joven de apariencia tranquila que retoma sus estudios en la Universidad Somnia. Observa más de lo que deja ver.',
     landingBio: 'He vuelto a la Universidad Somnia para terminar lo que dejé a medias. Dicen que soy tranquila, pero es solo que prefiero observar antes de hablar. Hay caras conocidas por aquí... y no todas me alegran igual.',
     creator: 'saramarillo',
-    avatar: '/assets/sprites/soledad/arc1_happy.webp',
+    avatar: '/assets/sprites/soledad/arc2_happy.webp',
     color: 'var(--color-soledad)',
     available: true,
     looks: [
@@ -23,7 +23,7 @@ export const PROTAGONISTS = [
     description: 'Estudiante de arte y arqueología. Porte elegante, mirada serena y un ligero acento nórdico.',
     landingBio: 'Estudio arte y arqueología, aunque a veces siento que investigo más a las personas que a las piedras. Vengo de lejos, pero esta ciudad empieza a sentirse menos extraña de lo que esperaba.',
     creator: 'isaweakness',
-    avatar: '/assets/sprites/ayla/arc1_happy.webp',
+    avatar: '/assets/sprites/ayla/arc2_happy.webp',
     color: 'var(--color-ayla)',
     available: true,
   },
