@@ -253,7 +253,7 @@ export const EPISODES = {
     tag: 'Epílogo +18',
     published: '10/12/2026',
     modes: ['solo'],
-    note: 'Epílogo del final bueno · solo en solitario · contenido sensual',
+    note: 'Epílogo del final bueno · solo en solitario · contenido erótico +18',
     endSubtitle: 'Fin del epílogo',
     // Se desbloquea al ver algún final bueno en esta ruta
     requiresEnding: 'bueno',
@@ -267,7 +267,8 @@ export const EPISODES = {
       kicker: '✦ Antes de empezar ✦',
       title: 'Solo nosotros',
       paragraphs: [
-        '🔞 **Contenido sensual para mayores de 18 años.** Hay besos, ropa que sobra y noches que se cuentan con fundido a negro. Nada explícito.',
+        '🔞 **Contenido erótico para mayores de 18 años.** Hay deseo, desnudos y sexo entre adultos que se lo piden y se lo consienten, contado con lenguaje literario.',
+        'Cada noche romántica está escrita **a la manera de** un clásico de la novela erótica: Marguerite Duras, Anaïs Nin, Pauline Réage y Almudena Grandes, D. H. Lawrence. Es un homenaje al tono, con texto original.',
         'Al principio **eliges tu ancla** para esta noche y vives su episodio. Cada ancla tiene el suyo: puedes volver a jugar para ver los demás.',
         'El medidor **Calor** sube con lo que te atreves a hacer. No hay respuestas malas: todas las ramas llegan al amanecer.',
         'Con tu familia y tus amigas la noche es tierna, no romántica.',

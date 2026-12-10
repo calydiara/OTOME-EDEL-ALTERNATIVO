@@ -5,45 +5,44 @@
  "resetFlags": true,
  "nodes": [
   {
-   "id": "eayl_091",
+   "id": "eayl_107",
    "type": "narration",
    "character": null,
    "text": "Una semana después.",
-   "next": "eayl_092",
+   "next": "eayl_108",
    "background": "azotea_ciudad_noche"
   },
   {
    "id": "eayl_001",
    "type": "narration",
    "character": null,
-   "text": "La azotea está iluminada con guirnaldas. Hay una mesa para dos, mantel blanco y, en el centro, dos bocadillos de calamares en una bandeja de plata.",
+   "text": "✦ A la manera de Pauline Réage y Almudena Grandes ✦",
    "next": "eayl_002",
    "background": "azotea_ciudad_noche"
   },
   {
    "id": "eayl_002",
-   "type": "dialogue",
-   "character": "xavier",
-   "expression": "happy",
-   "text": "He pedido el mejor restaurante de la ciudad. Y luego he mandado al chef a por calamares. Sé lo que te gusta.",
-   "lookChanges": {
-    "xavier": "arc1"
-   },
+   "type": "narration",
+   "character": null,
+   "text": "La azotea está iluminada con guirnaldas. Mesa para dos, mantel blanco y, en el centro, dos bocadillos de calamares en bandeja de plata.",
    "next": "eayl_003"
   },
   {
    "id": "eayl_003",
    "type": "dialogue",
-   "character": null,
-   "text": "Estás ridículo. Y guapísimo.",
-   "protagonistExpression": "happy",
+   "character": "xavier",
+   "expression": "happy",
+   "text": "He reservado el mejor restaurante de la ciudad. Luego he mandado al chef a por calamares. Sé lo que te gusta.",
+   "lookChanges": {
+    "xavier": "arc1"
+   },
    "next": "eayl_004"
   },
   {
    "id": "eayl_004",
    "type": "narration",
    "character": null,
-   "text": "Camisa granate, tirantes, impecable. La cámara colgada del cuello, como siempre.",
+   "text": "Camisa granate, tirantes, impecable. La cámara colgada del cuello como una joya.",
    "next": "eayl_005"
   },
   {
@@ -51,96 +50,26 @@
    "type": "dialogue",
    "character": "xavier",
    "expression": "neutral",
-   "text": "Ridículo y guapísimo. Lo acepto. Siéntate, preciosa.",
+   "text": "Guardo la primera foto que te hice. La miro más de lo que un caballero debería admitir.",
    "lookChanges": {
     "xavier": "arc1"
    },
    "next": "eayl_006"
   },
   {
-   "id": "eayl_023",
-   "type": "dialogue",
-   "character": "xavier",
-   "expression": "surprised",
-   "text": "…Ya no me acuerdo de lo que te iba a decir.",
-   "lookChanges": {
-    "xavier": "arc1"
-   },
-   "next": "eayl_007"
-  },
-  {
-   "id": "eayl_024",
-   "type": "dialogue",
-   "character": "xavier",
-   "expression": "happy",
-   "text": "La señorita no respeta el protocolo. Me encanta.",
-   "lookChanges": {
-    "xavier": "arc1"
-   },
-   "next": "eayl_007"
-  },
-  {
-   "id": "eayl_025",
-   "type": "dialogue",
-   "character": "xavier",
-   "expression": "neutral",
-   "text": "Primero la foto. Luego, todo lo demás.",
-   "lookChanges": {
-    "xavier": "arc1"
-   },
-   "next": "eayl_026"
-  },
-  {
-   "id": "eayl_026",
-   "type": "narration",
-   "character": null,
-   "text": "Clic. La luz de las guirnaldas en tu pelo. Él mira la pantalla y se le borra la sonrisa elegante. Se le queda una más sincera.",
-   "next": "eayl_007"
-  },
-  {
    "id": "eayl_006",
-   "type": "choice",
-   "text": "Xavier te retira la silla. ¿Qué haces?",
-   "choices": [
-    {
-     "label": "(Te sientas, pero cruzas las piernas muy despacio, mirándolo.)",
-     "set": {
-      "eayl_d_eayl_006": "A"
-     },
-     "next": "eayl_023",
-     "increment": {
-      "calor": 35
-     }
-    },
-    {
-     "label": "(Pasas de la silla y te sientas en la mesa, delante de él.)",
-     "set": {
-      "eayl_d_eayl_006": "B"
-     },
-     "next": "eayl_024",
-     "increment": {
-      "calor": 35
-     }
-    },
-    {
-     "label": "«¿Me vas a hacer una foto o me vas a besar?»",
-     "set": {
-      "eayl_d_eayl_006": "C"
-     },
-     "next": "eayl_025",
-     "increment": {
-      "calor": 30
-     }
-    }
-   ],
-   "next": null
+   "type": "dialogue",
+   "character": null,
+   "text": "¿Y qué haces cuando la miras?",
+   "protagonistExpression": "happy",
+   "next": "eayl_007"
   },
   {
    "id": "eayl_007",
    "type": "dialogue",
    "character": "xavier",
    "expression": "neutral",
-   "text": "Todavía guardo la primera foto que te hice. ¿Lo sabías? La miro más de lo que debería.",
+   "text": "Imaginar todas las que no me has dejado hacerte.",
    "lookChanges": {
     "xavier": "arc1"
    },
@@ -148,267 +77,184 @@
   },
   {
    "id": "eayl_008",
-   "type": "dialogue",
+   "type": "thought",
    "character": null,
-   "text": "¿Y qué haces cuando la miras?",
-   "protagonistExpression": "happy",
+   "text": "Lo dice sin bajar la voz, sin una sonrisa. Como quien propone un trato. Siento el calor subirme desde el estómago.",
+   "protagonistExpression": "surprised",
    "next": "eayl_009"
   },
   {
    "id": "eayl_009",
    "type": "dialogue",
    "character": "xavier",
-   "expression": "happy",
-   "text": "Pensar en esto.",
+   "expression": "neutral",
+   "text": "Tengo una suite en el casino. Te propongo un juego, Ayla. Tú decides las reglas. Yo solo miro, y hago fotos. Hasta donde tú digas.",
    "lookChanges": {
     "xavier": "arc1"
    },
    "next": "eayl_010"
   },
   {
-   "id": "eayl_010",
+   "id": "eayl_027",
+   "type": "dialogue",
+   "character": "xavier",
+   "expression": "happy",
+   "text": "Por supuesto. Dímela.",
+   "lookChanges": {
+    "xavier": "arc1"
+   },
+   "next": "eayl_028"
+  },
+  {
+   "id": "eayl_028",
+   "type": "dialogue",
+   "character": null,
+   "text": "«Calamares».",
+   "protagonistExpression": "happy",
+   "next": "eayl_029"
+  },
+  {
+   "id": "eayl_029",
+   "type": "dialogue",
+   "character": "xavier",
+   "expression": "surprised",
+   "text": "…Perfecta. Nadie la dirá por accidente.",
+   "lookChanges": {
+    "xavier": "arc1"
+   },
+   "next": "eayl_011"
+  },
+  {
+   "id": "eayl_030",
+   "type": "dialogue",
+   "character": "xavier",
+   "expression": "neutral",
+   "text": "Trato hecho. Aunque te advierto que no salgo bien en las fotos.",
+   "lookChanges": {
+    "xavier": "arc1"
+   },
+   "next": "eayl_031"
+  },
+  {
+   "id": "eayl_031",
+   "type": "dialogue",
+   "character": null,
+   "text": "Eso ya lo decidiré yo.",
+   "protagonistExpression": "happy",
+   "next": "eayl_011"
+  },
+  {
+   "id": "eayl_032",
    "type": "narration",
    "character": null,
-   "text": "Te besa. Huele a perfume caro y sabe a vino. Te coge de la nuca con una mano y con la otra te sujeta la cintura, como si bailarais.",
+   "text": "Te besa. Huele a perfume caro y a vino. Te sujeta la nuca con una mano y te muerde el labio con una delicadeza que es casi una amenaza.",
    "next": "eayl_011"
+  },
+  {
+   "id": "eayl_010",
+   "type": "choice",
+   "text": "¿Aceptas el juego?",
+   "choices": [
+    {
+     "label": "«Acepto. Pero la palabra para parar la elijo yo.»",
+     "set": {
+      "eayl_d_eayl_010": "A"
+     },
+     "next": "eayl_027",
+     "increment": {
+      "calor": 33
+     }
+    },
+    {
+     "label": "«Acepto. Y luego te toca a ti ponerte delante de la cámara.»",
+     "set": {
+      "eayl_d_eayl_010": "B"
+     },
+     "next": "eayl_030",
+     "increment": {
+      "calor": 33
+     }
+    },
+    {
+     "label": "«Primero bésame. Luego hablamos de reglas.»",
+     "set": {
+      "eayl_d_eayl_010": "C"
+     },
+     "next": "eayl_032",
+     "increment": {
+      "calor": 27
+     }
+    }
+   ],
+   "next": null
   },
   {
    "id": "eayl_011",
    "type": "narration",
    "character": null,
-   "text": "Los calamares se enfrían. A nadie le importa.",
-   "next": "eayl_012"
+   "text": "La suite está en penumbra. Abajo, la ciudad brilla como un tablero de juego. Xavier se sienta en un sillón de terciopelo, la cámara en las manos, las piernas cruzadas.",
+   "next": "eayl_012",
+   "background": "casino_xavier"
   },
   {
    "id": "eayl_012",
    "type": "dialogue",
    "character": "xavier",
    "expression": "neutral",
-   "text": "Tengo una suite en el casino. Con vistas. Con una bañera absurda. Si quieres.",
+   "text": "Las reglas, Ayla.",
    "lookChanges": {
     "xavier": "arc1"
    },
    "next": "eayl_013"
   },
   {
-   "id": "eayl_027",
-   "type": "narration",
-   "character": null,
-   "text": "No sueltas su mano en todo el camino.",
-   "next": "eayl_014",
-   "background": "casino_xavier"
-  },
-  {
-   "id": "eayl_028",
-   "type": "dialogue",
-   "character": "xavier",
-   "expression": "surprised",
-   "text": "¿A ti? ¿Mi cámara? …Hecho. Por ti, hecho.",
-   "lookChanges": {
-    "xavier": "arc1"
-   },
-   "next": "eayl_014"
-  },
-  {
-   "id": "eayl_029",
-   "type": "dialogue",
-   "character": "xavier",
-   "expression": "happy",
-   "text": "Yo. Sin tirantes. Si me dejas.",
-   "lookChanges": {
-    "xavier": "arc1"
-   },
-   "next": "eayl_014"
-  },
-  {
    "id": "eayl_013",
-   "type": "choice",
-   "text": "¿Vas?",
-   "choices": [
-    {
-     "label": "«Llévame.»",
-     "set": {
-      "eayl_d_eayl_013": "A"
-     },
-     "next": "eayl_027",
-     "increment": {
-      "calor": 30
-     }
-    },
-    {
-     "label": "«Solo si me dejas a mí la cámara.»",
-     "set": {
-      "eayl_d_eayl_013": "B"
-     },
-     "next": "eayl_028",
-     "increment": {
-      "calor": 30
-     }
-    },
-    {
-     "label": "(Le aflojas un tirante.) «Depende de lo que haya en la suite.»",
-     "set": {
-      "eayl_d_eayl_013": "C"
-     },
-     "next": "eayl_029",
-     "increment": {
-      "calor": 30
-     }
-    }
-   ],
-   "next": null
+   "type": "dialogue",
+   "character": null,
+   "text": "Regla uno: no me tocas hasta que yo te lo diga. Regla dos: lo que fotografíes, me lo enseñas. Regla tres: si digo la palabra, se acaba todo.",
+   "protagonistExpression": "neutral",
+   "next": "eayl_014"
   },
   {
    "id": "eayl_014",
-   "type": "narration",
-   "character": null,
-   "text": "La suite está en penumbra. Abajo, la ciudad brilla como un tablero de casino.",
-   "next": "eayl_015",
-   "background": "panoramica_crimson_noche"
+   "type": "dialogue",
+   "character": "xavier",
+   "expression": "happy",
+   "text": "Acepto las tres.",
+   "lookChanges": {
+    "xavier": "arc1"
+   },
+   "next": "eayl_015"
   },
   {
    "id": "eayl_015",
    "type": "narration",
    "character": null,
-   "text": "Le quitas los tirantes uno a uno. Él te baja la cremallera del vestido con una lentitud que es casi una tortura.",
+   "text": "Te bajas la cremallera del vestido. Despacio. Clic. El vestido cae a tus pies. Clic. Te quedas de pie, en ropa interior, a la luz de la ciudad. Clic.",
    "next": "eayl_016"
   },
   {
    "id": "eayl_016",
-   "type": "dialogue",
-   "character": "xavier",
-   "expression": "neutral",
-   "text": "Llevo semanas pensando en esto. Y aun así no estaba preparado.",
-   "lookChanges": {
-    "xavier": "arc1"
-   },
+   "type": "narration",
+   "character": null,
+   "text": "Él no se mueve del sillón. Pero ves cómo le cambia la respiración, cómo se le tensa la mandíbula, cómo los nudillos se le ponen blancos alrededor de la cámara.",
    "next": "eayl_017"
-  },
-  {
-   "id": "eayl_017",
-   "type": "dialogue",
-   "character": null,
-   "text": "Pues improvisa.",
-   "protagonistExpression": "happy",
-   "next": "eayl_018"
-  },
-  {
-   "id": "eayl_018",
-   "type": "narration",
-   "character": null,
-   "text": "Improvisa muy bien. La camisa granate acaba en el suelo, junto a tu vestido. La cámara, encima de la mesilla, apagada. Esta noche no hace falta guardar nada: te vas a acordar de todo.",
-   "next": "eayl_019"
-  },
-  {
-   "id": "eayl_019",
-   "type": "narration",
-   "character": null,
-   "text": "(…)",
-   "next": "eayl_020"
-  },
-  {
-   "id": "eayl_020",
-   "type": "narration",
-   "character": null,
-   "text": "De madrugada, envuelta en una sábana de seda, coges su cámara y le haces una foto a él. Despeinado, sin camisa, mirándote como si fueras la primera luz del día.",
-   "next": "eayl_021"
-  },
-  {
-   "id": "eayl_030",
-   "type": "dialogue",
-   "character": "xavier",
-   "expression": "happy",
-   "text": "Estamos en paz, entonces.",
-   "lookChanges": {
-    "xavier": "arc1"
-   },
-   "next": "eayl_022"
-  },
-  {
-   "id": "eayl_031",
-   "type": "dialogue",
-   "character": "xavier",
-   "expression": "surprised",
-   "text": "¿En el salón? ¿Para que la vea Lydia? …Bueno. Que la vea.",
-   "lookChanges": {
-    "xavier": "arc1"
-   },
-   "next": "eayl_022"
-  },
-  {
-   "id": "eayl_032",
-   "type": "dialogue",
-   "character": "xavier",
-   "expression": "neutral",
-   "text": "Mejor así. Prefiero el original.",
-   "lookChanges": {
-    "xavier": "arc1"
-   },
-   "next": "eayl_022"
-  },
-  {
-   "id": "eayl_021",
-   "type": "choice",
-   "text": "¿Qué haces con la foto?",
-   "choices": [
-    {
-     "label": "«Esta me la quedo yo. Mi primera foto tuya.»",
-     "set": {
-      "eayl_d_eayl_021": "A"
-     },
-     "next": "eayl_030",
-     "increment": {
-      "calor": 30
-     }
-    },
-    {
-     "label": "«La voy a enmarcar en el salón.»",
-     "set": {
-      "eayl_d_eayl_021": "B"
-     },
-     "next": "eayl_031",
-     "increment": {
-      "calor": 25
-     }
-    },
-    {
-     "label": "(Le das la cámara y vuelves a meterte entre sus brazos.)",
-     "set": {
-      "eayl_d_eayl_021": "C"
-     },
-     "next": "eayl_032",
-     "increment": {
-      "calor": 35
-     }
-    }
-   ],
-   "next": null
-  },
-  {
-   "id": "eayl_022",
-   "type": "narration",
-   "character": null,
-   "plain": true,
-   "text": "Epílogo · Xavier — Fin.\nLos calamares, de desayuno. Fríos. Perfectos.",
-   "endEpisode": true,
-   "next": null
   },
   {
    "id": "eayl_033",
    "type": "narration",
    "character": null,
-   "text": "La sala de entrenamiento de Astraea está vacía a estas horas. Solo hay colchonetas, luz baja y Ethan dando golpes a un saco.",
-   "next": "eayl_034",
-   "background": "astraea_sala_entrenamiento"
+   "text": "Le desabrochas la camisa botón a botón. Él sigue con las manos quietas sobre los brazos del sillón, como un hombre atado con cuerdas invisibles. Le cuesta. Mucho. Y le encanta que le cueste.",
+   "next": "eayl_018"
   },
   {
    "id": "eayl_034",
    "type": "dialogue",
-   "character": "ethan",
+   "character": "xavier",
    "expression": "surprised",
-   "text": "Ayla. Has venido de verdad.",
+   "text": "Eso no estaba en las reglas.",
    "lookChanges": {
-    "ethan": "arc2"
+    "xavier": "arc1"
    },
    "next": "eayl_035"
   },
@@ -416,7 +262,7 @@
    "id": "eayl_035",
    "type": "dialogue",
    "character": null,
-   "text": "Me dijiste que me enseñabas a caer bien. No pienso perdérmelo.",
+   "text": "Las reglas las pongo yo. Desabróchate la camisa. Despacio.",
    "protagonistExpression": "happy",
    "next": "eayl_036"
   },
@@ -424,330 +270,350 @@
    "id": "eayl_036",
    "type": "narration",
    "character": null,
-   "text": "Lleva una camiseta sin mangas empapada. En el antebrazo, el reloj de runas quemado en la piel, ya cicatrizado. Brilla un poco cuando te mira.",
-   "next": "eayl_037"
+   "text": "Lo hace. Clic. Nunca un hombre había parecido tan expuesto vestido todavía a medias.",
+   "next": "eayl_018"
   },
   {
    "id": "eayl_037",
-   "type": "dialogue",
-   "character": "ethan",
-   "expression": "neutral",
-   "text": "Vale. Primera lección. Agárrame.",
-   "lookChanges": {
-    "ethan": "arc2"
-   },
-   "next": "eayl_038"
-  },
-  {
-   "id": "eayl_056",
    "type": "narration",
    "character": null,
-   "text": "Caéis los dos sobre la colchoneta. Tú encima. Él no hace nada por levantarse.",
-   "next": "eayl_057"
+   "text": "Suelta el aire que llevaba conteniendo desde la azotea. Sus manos te encuentran la cintura, la espalda, el cierre del sujetador. Esta vez no hay prisa por hacer fotos.",
+   "next": "eayl_018"
   },
   {
-   "id": "eayl_057",
-   "type": "dialogue",
-   "character": "ethan",
-   "expression": "happy",
-   "text": "Técnicamente, eso es trampa. Técnicamente, me da igual.",
-   "lookChanges": {
-    "ethan": "arc2"
-   },
-   "next": "eayl_039"
-  },
-  {
-   "id": "eayl_058",
-   "type": "dialogue",
-   "character": "ethan",
-   "expression": "surprised",
-   "text": "Eso… no es una llave de combate.",
-   "lookChanges": {
-    "ethan": "arc2"
-   },
-   "next": "eayl_059"
-  },
-  {
-   "id": "eayl_059",
-   "type": "dialogue",
-   "character": null,
-   "text": "¿No? A mí me funciona.",
-   "protagonistExpression": "happy",
-   "next": "eayl_039"
-  },
-  {
-   "id": "eayl_060",
-   "type": "narration",
-   "character": null,
-   "text": "La runa se calienta bajo tu palma. Ethan se queda muy quieto.",
-   "next": "eayl_061"
-  },
-  {
-   "id": "eayl_061",
-   "type": "dialogue",
-   "character": "ethan",
-   "expression": "neutral",
-   "text": "Solo hace eso contigo. ¿Lo sabías?",
-   "lookChanges": {
-    "ethan": "arc2"
-   },
-   "next": "eayl_039"
-  },
-  {
-   "id": "eayl_038",
+   "id": "eayl_017",
    "type": "choice",
-   "text": "Ethan se pone en guardia. ¿Cómo lo agarras?",
+   "text": "Estás en el centro de la habitación y él te mira como si fueras lo único que existe. ¿Qué haces?",
    "choices": [
     {
-     "label": "(Te lanzas a por su cintura con todas tus fuerzas.)",
+     "label": "(Te acercas y le quitas los tirantes, uno a uno, sin dejarle tocarte.)",
      "set": {
-      "eayl_d_eayl_038": "A"
+      "eayl_d_eayl_017": "A"
      },
-     "next": "eayl_056",
+     "next": "eayl_033",
      "increment": {
-      "calor": 30
+      "calor": 33
      }
     },
     {
-     "label": "(Le coges de la camiseta y tiras hacia ti, muy despacio.)",
+     "label": "(Le quitas la cámara y le haces una foto a él.)",
      "set": {
-      "eayl_d_eayl_038": "B"
+      "eayl_d_eayl_017": "B"
      },
-     "next": "eayl_058",
+     "next": "eayl_034",
      "increment": {
-      "calor": 35
+      "calor": 33
      }
     },
     {
-     "label": "(Le pones la mano en el reloj de runas.)",
+     "label": "(Te sientas en su regazo.) «Regla cuatro: ya puedes tocarme.»",
      "set": {
-      "eayl_d_eayl_038": "C"
+      "eayl_d_eayl_017": "C"
      },
-     "next": "eayl_060",
+     "next": "eayl_037",
      "increment": {
-      "calor": 30
+      "calor": 33
      }
     }
    ],
    "next": null
   },
   {
-   "id": "eayl_039",
+   "id": "eayl_018",
    "type": "narration",
    "character": null,
-   "text": "Ya en la colchoneta, el entrenamiento se olvida. Ethan te aparta un rizo de la cara con dos dedos.",
+   "text": "La cámara acaba sobre la mesilla, todavía encendida, con la lucecita roja parpadeando como un ojo que ya no mira.",
+   "next": "eayl_019"
+  },
+  {
+   "id": "eayl_019",
+   "type": "narration",
+   "character": null,
+   "text": "Xavier hace el amor como lo hace todo: con una elegancia que se desmorona. Empieza siendo un caballero y en algún momento deja de serlo, y en ese momento es cuando más te gusta.",
+   "next": "eayl_020"
+  },
+  {
+   "id": "eayl_020",
+   "type": "narration",
+   "character": null,
+   "text": "Te dice cosas al oído. Algunas en español. Otras en idiomas que no conoces y que no hace falta traducir. Te pide permiso para cada cosa nueva, y tú dices que sí, que sí, que sí.",
+   "next": "eayl_021"
+  },
+  {
+   "id": "eayl_021",
+   "type": "narration",
+   "character": null,
+   "text": "Al final, eres tú quien lo sujeta contra la cama por las muñecas. Él se ríe, sin aliento, rendido.",
+   "next": "eayl_022"
+  },
+  {
+   "id": "eayl_022",
+   "type": "dialogue",
+   "character": "xavier",
+   "expression": "happy",
+   "text": "Ayla, me has ganado en mi propio casino.",
+   "lookChanges": {
+    "xavier": "arc1"
+   },
+   "next": "eayl_023"
+  },
+  {
+   "id": "eayl_023",
+   "type": "narration",
+   "character": null,
+   "text": "(…)",
+   "next": "eayl_024"
+  },
+  {
+   "id": "eayl_024",
+   "type": "narration",
+   "character": null,
+   "text": "De madrugada, envuelta en una sábana de seda, repasas las fotos en la pantalla. Él, a tu lado, sin camisa, despeinado.",
+   "next": "eayl_025"
+  },
+  {
+   "id": "eayl_038",
+   "type": "dialogue",
+   "character": "xavier",
+   "expression": "happy",
+   "text": "Estamos en paz. Aunque la tuya era más bonita.",
+   "lookChanges": {
+    "xavier": "arc1"
+   },
+   "next": "eayl_026"
+  },
+  {
+   "id": "eayl_039",
+   "type": "dialogue",
+   "character": "xavier",
+   "expression": "neutral",
+   "text": "¿Cuál has guardado?",
+   "lookChanges": {
+    "xavier": "arc1"
+   },
    "next": "eayl_040"
   },
   {
    "id": "eayl_040",
    "type": "dialogue",
-   "character": "ethan",
-   "expression": "neutral",
-   "text": "Ayla. Tengo que decirte una cosa. Llevo toda la semana sin dormir pensando en ti.",
-   "lookChanges": {
-    "ethan": "arc2"
-   },
-   "next": "eayl_041"
+   "character": null,
+   "text": "La que no te enseñaré nunca.",
+   "protagonistExpression": "happy",
+   "next": "eayl_026"
   },
   {
    "id": "eayl_041",
    "type": "dialogue",
-   "character": null,
-   "text": "Pues hoy tampoco vas a dormir.",
-   "protagonistExpression": "happy",
+   "character": "xavier",
+   "expression": "surprised",
+   "text": "¿Yo pongo las reglas?",
+   "lookChanges": {
+    "xavier": "arc1"
+   },
    "next": "eayl_042"
   },
   {
    "id": "eayl_042",
-   "type": "narration",
-   "character": null,
-   "text": "El beso es salado, de sudor y de prisa. Ethan te sujeta las muñecas contra la colchoneta, suave, y te mira para comprobar que te parece bien. Te parece muy bien.",
-   "next": "eayl_043"
-  },
-  {
-   "id": "eayl_062",
-   "type": "narration",
-   "character": null,
-   "text": "Los pasos se alejan. Ethan te muerde suavemente la palma de la mano. No te ríes más.",
-   "next": "eayl_044"
-  },
-  {
-   "id": "eayl_063",
-   "type": "narration",
-   "character": null,
-   "text": "Corréis por el pasillo a oscuras, de la mano, como dos críos escapándose.",
-   "next": "eayl_044",
-   "background": "astraea_piscina"
-  },
-  {
-   "id": "eayl_064",
-   "type": "dialogue",
-   "character": "ethan",
-   "expression": "surprised",
-   "text": "Ayla, como nos pillen me cambian de turno a Siberia.",
-   "lookChanges": {
-    "ethan": "arc2"
-   },
-   "next": "eayl_065"
-  },
-  {
-   "id": "eayl_065",
    "type": "dialogue",
    "character": null,
-   "text": "Pues te acompaño.",
+   "text": "No. Tú te quitas la ropa. Yo sigo poniendo las reglas.",
    "protagonistExpression": "happy",
-   "next": "eayl_044"
+   "next": "eayl_026"
   },
   {
-   "id": "eayl_043",
+   "id": "eayl_025",
    "type": "choice",
-   "text": "Se oye la puerta del pasillo. Alguien de guardia. ¿Qué hacéis?",
+   "text": "¿Qué haces con las fotos?",
    "choices": [
     {
-     "label": "(Le tapas la boca y aguantas la risa.)",
+     "label": "«Me quedo con esta. La tuya. Mi primera foto tuya.»",
      "set": {
-      "eayl_d_eayl_043": "A"
+      "eayl_d_eayl_025": "A"
      },
-     "next": "eayl_062",
+     "next": "eayl_038",
      "increment": {
-      "calor": 30
+      "calor": 33
      }
     },
     {
-     "label": "«La piscina. Ahora.»",
+     "label": "(Las borras todas menos una.) «Lo demás ya lo recuerdo.»",
      "set": {
-      "eayl_d_eayl_043": "B"
+      "eayl_d_eayl_025": "B"
      },
-     "next": "eayl_063",
+     "next": "eayl_039",
      "increment": {
-      "calor": 35
+      "calor": 27
      }
     },
     {
-     "label": "(Lo besas otra vez. Que entre quien quiera.)",
+     "label": "«Para la próxima, cambiamos los papeles.»",
      "set": {
-      "eayl_d_eayl_043": "C"
+      "eayl_d_eayl_025": "C"
      },
-     "next": "eayl_064",
+     "next": "eayl_041",
      "increment": {
-      "calor": 35
+      "calor": 33
      }
     }
    ],
    "next": null
   },
   {
+   "id": "eayl_026",
+   "type": "narration",
+   "character": null,
+   "plain": true,
+   "text": "Epílogo · Xavier — Fin.\nLa palabra nunca se dijo. Los calamares, de desayuno.",
+   "endEpisode": true,
+   "next": null
+  },
+  {
+   "id": "eayl_043",
+   "type": "narration",
+   "character": null,
+   "text": "✦ A la manera de D. H. Lawrence ✦",
+   "next": "eayl_044",
+   "background": "astraea_sala_entrenamiento"
+  },
+  {
    "id": "eayl_044",
    "type": "narration",
    "character": null,
-   "text": "La piscina está a oscuras. Solo las luces del fondo, azules, dibujan ondas en el techo.",
-   "next": "eayl_045",
-   "background": "astraea_piscina"
+   "text": "La sala de entrenamiento de Astraea huele a goma, a sudor y a madera vieja. A esas horas no hay nadie. Solo Ethan, golpeando un saco con la camiseta pegada a la espalda.",
+   "next": "eayl_045"
   },
   {
    "id": "eayl_045",
-   "type": "narration",
-   "character": null,
-   "text": "Ethan se quita la camiseta. Tú, todo lo demás. Él se queda mirando con la boca abierta hasta que le salpicas.",
+   "type": "dialogue",
+   "character": "ethan",
+   "expression": "surprised",
+   "text": "Ayla. Has venido de verdad.",
+   "lookChanges": {
+    "ethan": "arc2"
+   },
    "next": "eayl_046"
   },
   {
    "id": "eayl_046",
    "type": "dialogue",
-   "character": "ethan",
-   "expression": "happy",
-   "text": "Vale. Vale. Me rindo. Has ganado el entrenamiento.",
-   "lookChanges": {
-    "ethan": "arc2"
-   },
+   "character": null,
+   "text": "Me dijiste que me enseñabas a caer. No pienso perdérmelo.",
+   "protagonistExpression": "happy",
    "next": "eayl_047"
   },
   {
    "id": "eayl_047",
    "type": "narration",
    "character": null,
-   "text": "En el agua, pesas menos. Él te sostiene contra el borde y te besa el cuello, los hombros, la línea de la clavícula. El reloj de runas brilla bajo el agua como una pequeña estrella.",
+   "text": "En el antebrazo tiene el reloj de runas quemado en la piel. Late con un brillo tenue, como una brasa bajo la ceniza.",
    "next": "eayl_048"
   },
   {
-   "id": "eayl_066",
-   "type": "narration",
-   "character": null,
-   "text": "Te rodea con los brazos. No hacen falta más palabras.",
-   "next": "eayl_049"
-  },
-  {
-   "id": "eayl_067",
-   "type": "narration",
-   "character": null,
-   "text": "Ethan te envuelve en su toalla y te lleva en brazos por el pasillo.",
-   "next": "eayl_049",
-   "background": "residencia_habitacion_noche"
-  },
-  {
-   "id": "eayl_068",
-   "type": "narration",
-   "character": null,
-   "text": "Salís a la superficie riéndoos, sin aire, y sin ninguna intención de separaros.",
-   "next": "eayl_049"
-  },
-  {
    "id": "eayl_048",
+   "type": "thought",
+   "character": null,
+   "text": "Lo miro de una forma en la que nunca me había permitido mirar a nadie. Sus hombros, el cuello, las manos. Como se mira el pan cuando se tiene hambre.",
+   "protagonistExpression": "neutral",
+   "next": "eayl_049"
+  },
+  {
+   "id": "eayl_049",
+   "type": "dialogue",
+   "character": "ethan",
+   "expression": "neutral",
+   "text": "Primera lección. Agárrame.",
+   "lookChanges": {
+    "ethan": "arc2"
+   },
+   "next": "eayl_050"
+  },
+  {
+   "id": "eayl_069",
+   "type": "narration",
+   "character": null,
+   "text": "Caéis sobre la colchoneta. Tú encima, con las rodillas a los lados de sus caderas. Él no hace nada por levantarse. Nota tu peso. Tú notas lo mucho que le gusta.",
+   "next": "eayl_051"
+  },
+  {
+   "id": "eayl_070",
+   "type": "dialogue",
+   "character": "ethan",
+   "expression": "surprised",
+   "text": "Eso no es una llave de combate.",
+   "lookChanges": {
+    "ethan": "arc2"
+   },
+   "next": "eayl_071"
+  },
+  {
+   "id": "eayl_071",
+   "type": "dialogue",
+   "character": null,
+   "text": "¿No? A mí me funciona.",
+   "protagonistExpression": "happy",
+   "next": "eayl_051"
+  },
+  {
+   "id": "eayl_072",
+   "type": "narration",
+   "character": null,
+   "text": "La runa se calienta bajo tu palma. A Ethan se le eriza la piel de todo el brazo.",
+   "next": "eayl_073"
+  },
+  {
+   "id": "eayl_073",
+   "type": "dialogue",
+   "character": "ethan",
+   "expression": "neutral",
+   "text": "Solo hace eso contigo.",
+   "lookChanges": {
+    "ethan": "arc2"
+   },
+   "next": "eayl_051"
+  },
+  {
+   "id": "eayl_050",
    "type": "choice",
-   "text": "Ethan te mira, con el agua por la cintura y los ojos encendidos. «¿Aquí?»",
+   "text": "Ethan se pone en guardia. ¿Cómo lo agarras?",
    "choices": [
     {
-     "label": "«Aquí.»",
+     "label": "(Te lanzas a por su cintura con todas tus fuerzas.)",
      "set": {
-      "eayl_d_eayl_048": "A"
+      "eayl_d_eayl_050": "A"
      },
-     "next": "eayl_066",
+     "next": "eayl_069",
      "increment": {
-      "calor": 30
+      "calor": 25
      }
     },
     {
-     "label": "«En tu cuarto. Quiero una cama. Y que no nos vea nadie.»",
+     "label": "(Le coges de la camiseta y tiras hacia ti, muy despacio.)",
      "set": {
-      "eayl_d_eayl_048": "B"
+      "eayl_d_eayl_050": "B"
      },
-     "next": "eayl_067",
+     "next": "eayl_070",
      "increment": {
-      "calor": 30
+      "calor": 25
      }
     },
     {
-     "label": "(Lo hundes en el agua y lo besas debajo.)",
+     "label": "(Le pones la mano en el reloj de runas.)",
      "set": {
-      "eayl_d_eayl_048": "C"
+      "eayl_d_eayl_050": "C"
      },
-     "next": "eayl_068",
+     "next": "eayl_072",
      "increment": {
-      "calor": 30
+      "calor": 20
      }
     }
    ],
    "next": null
   },
   {
-   "id": "eayl_049",
-   "type": "narration",
-   "character": null,
-   "text": "Lo que pasa después no se cuenta en el acta de Astraea.",
-   "next": "eayl_050"
-  },
-  {
-   "id": "eayl_050",
-   "type": "narration",
-   "character": null,
-   "text": "(…)",
-   "next": "eayl_051"
-  },
-  {
    "id": "eayl_051",
    "type": "narration",
    "character": null,
-   "text": "Al amanecer, con el pelo todavía húmedo, te quedas dormida encima de su pecho. El reloj de runas late bajo tu mejilla, despacio, al ritmo de su corazón.",
+   "text": "En la colchoneta, el entrenamiento se olvida. Hay algo animal y sencillo en todo: el olor de su piel, el calor que desprende, su pecho subiendo y bajando bajo tus manos.",
    "next": "eayl_052"
   },
   {
@@ -755,7 +621,7 @@
    "type": "dialogue",
    "character": "ethan",
    "expression": "neutral",
-   "text": "Mañana, segunda lección.",
+   "text": "Ayla. No sé hacer esto bonito. No sé decir cosas. Solo sé que te quiero tocar desde el primer día.",
    "lookChanges": {
     "ethan": "arc2"
    },
@@ -765,12 +631,230 @@
    "id": "eayl_053",
    "type": "dialogue",
    "character": null,
-   "text": "¿Cómo caer bien?",
-   "protagonistExpression": "happy",
+   "text": "No quiero cosas bonitas. Quiero que me toques.",
+   "protagonistExpression": "neutral",
    "next": "eayl_054"
   },
   {
    "id": "eayl_054",
+   "type": "narration",
+   "character": null,
+   "text": "Te quita la sudadera. Luego la camiseta. Te mira como si no se creyera tener permiso. Pasa las manos ásperas por tus costados, por tu vientre, con una reverencia torpe y sincera.",
+   "next": "eayl_055"
+  },
+  {
+   "id": "eayl_055",
+   "type": "narration",
+   "character": null,
+   "text": "No hay vergüenza. Es lo que más te sorprende. Ninguna vergüenza. Solo dos cuerpos que se reconocen.",
+   "next": "eayl_056"
+  },
+  {
+   "id": "eayl_074",
+   "type": "narration",
+   "character": null,
+   "text": "Los pasos se alejan. Ethan te muerde suavemente la palma. Te miras y os entra una risa nerviosa que acaba en otro beso, más hondo.",
+   "next": "eayl_057"
+  },
+  {
+   "id": "eayl_075",
+   "type": "narration",
+   "character": null,
+   "text": "Corréis medio desnudos por el pasillo a oscuras, de la mano, con la ropa en los brazos, como dos críos que se escapan.",
+   "next": "eayl_057",
+   "background": "astraea_piscina"
+  },
+  {
+   "id": "eayl_076",
+   "type": "dialogue",
+   "character": "ethan",
+   "expression": "surprised",
+   "text": "Como nos pillen me mandan de guardia a Siberia.",
+   "lookChanges": {
+    "ethan": "arc2"
+   },
+   "next": "eayl_077"
+  },
+  {
+   "id": "eayl_077",
+   "type": "dialogue",
+   "character": null,
+   "text": "Pues allí hace frío. Ya me encargo yo de calentarte.",
+   "protagonistExpression": "happy",
+   "next": "eayl_057"
+  },
+  {
+   "id": "eayl_056",
+   "type": "choice",
+   "text": "Se oyen pasos en el pasillo. Alguien de guardia. ¿Qué hacéis?",
+   "choices": [
+    {
+     "label": "(Le tapas la boca y aguantas la respiración.)",
+     "set": {
+      "eayl_d_eayl_056": "A"
+     },
+     "next": "eayl_074",
+     "increment": {
+      "calor": 20
+     }
+    },
+    {
+     "label": "«La piscina. Ahora.»",
+     "set": {
+      "eayl_d_eayl_056": "B"
+     },
+     "next": "eayl_075",
+     "increment": {
+      "calor": 25
+     }
+    },
+    {
+     "label": "(Lo besas otra vez. Que entre quien quiera.)",
+     "set": {
+      "eayl_d_eayl_056": "C"
+     },
+     "next": "eayl_076",
+     "increment": {
+      "calor": 25
+     }
+    }
+   ],
+   "next": null
+  },
+  {
+   "id": "eayl_057",
+   "type": "narration",
+   "character": null,
+   "text": "La piscina está a oscuras. Las luces del fondo, azules, dibujan ondas que tiemblan en el techo.",
+   "next": "eayl_058",
+   "background": "astraea_piscina"
+  },
+  {
+   "id": "eayl_058",
+   "type": "narration",
+   "character": null,
+   "text": "Os quitáis lo que queda. Sin ceremonia. Él se queda mirándote de pie al borde del agua, desnuda, y tiene en la cara una expresión casi religiosa.",
+   "next": "eayl_059"
+  },
+  {
+   "id": "eayl_059",
+   "type": "dialogue",
+   "character": "ethan",
+   "expression": "neutral",
+   "text": "Eres… No tengo palabra. Ninguna me vale.",
+   "lookChanges": {
+    "ethan": "arc2"
+   },
+   "next": "eayl_060"
+  },
+  {
+   "id": "eayl_060",
+   "type": "narration",
+   "character": null,
+   "text": "Te tiras al agua. Él detrás. El agua está tibia y os envuelve. Te sostiene contra el borde, con tus piernas alrededor de su cintura, y el reloj de runas brilla bajo el agua como una estrella hundida.",
+   "next": "eayl_061"
+  },
+  {
+   "id": "eayl_078",
+   "type": "narration",
+   "character": null,
+   "text": "No para. El agua se mueve con vosotros, rompe contra el borde en olas pequeñas. Tú le muerdes el hombro para no gritar y aun así el eco de la piscina devuelve tu voz multiplicada.",
+   "next": "eayl_062"
+  },
+  {
+   "id": "eayl_079",
+   "type": "narration",
+   "character": null,
+   "text": "Te envuelve en su toalla y te lleva en brazos por el pasillo. Tardáis. Tardáis mucho. Hasta que los cristales del cuarto se empañan.",
+   "next": "eayl_062",
+   "background": "residencia_habitacion_noche"
+  },
+  {
+   "id": "eayl_080",
+   "type": "narration",
+   "character": null,
+   "text": "Bajo el agua no hay sonido. Solo vuestras bocas y vuestras manos. Salís a la superficie sin aire y sin ninguna intención de separaros.",
+   "next": "eayl_062"
+  },
+  {
+   "id": "eayl_061",
+   "type": "choice",
+   "text": "Ethan te mira, con el agua por el pecho y los ojos encendidos. «¿Aquí?»",
+   "choices": [
+    {
+     "label": "«Aquí. Ahora. No pares.»",
+     "set": {
+      "eayl_d_eayl_061": "A"
+     },
+     "next": "eayl_078",
+     "increment": {
+      "calor": 25
+     }
+    },
+    {
+     "label": "«En tu cuarto. Quiero una cama. Y quiero tardar.»",
+     "set": {
+      "eayl_d_eayl_061": "B"
+     },
+     "next": "eayl_079",
+     "increment": {
+      "calor": 25
+     }
+    },
+    {
+     "label": "(Lo hundes y lo besas debajo del agua.)",
+     "set": {
+      "eayl_d_eayl_061": "C"
+     },
+     "next": "eayl_080",
+     "increment": {
+      "calor": 20
+     }
+    }
+   ],
+   "next": null
+  },
+  {
+   "id": "eayl_062",
+   "type": "narration",
+   "character": null,
+   "text": "Es una cosa sencilla y enorme. Como el pan, como el fuego, como dormir cuando se está cansada. Su cuerpo y el tuyo, sin historias que contar ni runas que leer. Solo el ritmo, la respiración, el calor.",
+   "next": "eayl_063"
+  },
+  {
+   "id": "eayl_063",
+   "type": "narration",
+   "character": null,
+   "text": "Al final, él apoya la frente en la tuya y se queda así mucho tiempo, temblando, como si acabara de volver de muy lejos.",
+   "next": "eayl_064"
+  },
+  {
+   "id": "eayl_064",
+   "type": "narration",
+   "character": null,
+   "text": "(…)",
+   "next": "eayl_065"
+  },
+  {
+   "id": "eayl_065",
+   "type": "narration",
+   "character": null,
+   "text": "Al amanecer, te quedas dormida encima de su pecho. El reloj de runas late bajo tu mejilla, despacio, al ritmo de su corazón.",
+   "next": "eayl_066"
+  },
+  {
+   "id": "eayl_066",
+   "type": "dialogue",
+   "character": "ethan",
+   "expression": "neutral",
+   "text": "Mañana, segunda lección.",
+   "lookChanges": {
+    "ethan": "arc2"
+   },
+   "next": "eayl_067"
+  },
+  {
+   "id": "eayl_081",
    "type": "dialogue",
    "character": "ethan",
    "expression": "happy",
@@ -778,10 +862,74 @@
    "lookChanges": {
     "ethan": "arc2"
    },
-   "next": "eayl_055"
+   "next": "eayl_068"
   },
   {
-   "id": "eayl_055",
+   "id": "eayl_082",
+   "type": "dialogue",
+   "character": "ethan",
+   "expression": "surprised",
+   "text": "¿Y qué me vas a enseñar?",
+   "lookChanges": {
+    "ethan": "arc2"
+   },
+   "next": "eayl_083"
+  },
+  {
+   "id": "eayl_083",
+   "type": "dialogue",
+   "character": null,
+   "text": "A pedir lo que quieres. En voz alta.",
+   "protagonistExpression": "happy",
+   "next": "eayl_068"
+  },
+  {
+   "id": "eayl_084",
+   "type": "narration",
+   "character": null,
+   "text": "La runa brilla un segundo. Como si también hubiera aprendido tu nombre.",
+   "next": "eayl_068"
+  },
+  {
+   "id": "eayl_067",
+   "type": "choice",
+   "text": "¿Qué le respondes?",
+   "choices": [
+    {
+     "label": "«¿Cómo caer bien?»",
+     "set": {
+      "eayl_d_eayl_067": "A"
+     },
+     "next": "eayl_081",
+     "increment": {
+      "calor": 25
+     }
+    },
+    {
+     "label": "«Mañana la clase la doy yo.»",
+     "set": {
+      "eayl_d_eayl_067": "B"
+     },
+     "next": "eayl_082",
+     "increment": {
+      "calor": 25
+     }
+    },
+    {
+     "label": "(Le das un beso en el reloj de runas y cierras los ojos.)",
+     "set": {
+      "eayl_d_eayl_067": "C"
+     },
+     "next": "eayl_084",
+     "increment": {
+      "calor": 20
+     }
+    }
+   ],
+   "next": null
+  },
+  {
+   "id": "eayl_068",
    "type": "narration",
    "character": null,
    "plain": true,
@@ -790,15 +938,15 @@
    "next": null
   },
   {
-   "id": "eayl_069",
+   "id": "eayl_085",
    "type": "narration",
    "character": null,
    "text": "El salón del piso huele a pizza y a esmalte de uñas. Lydia ha puesto un fuerte de cojines y mantas en el suelo.",
-   "next": "eayl_070",
+   "next": "eayl_086",
    "background": "piso_ayla_salon_noche"
   },
   {
-   "id": "eayl_070",
+   "id": "eayl_086",
    "type": "dialogue",
    "character": "lydia",
    "expression": "happy",
@@ -806,18 +954,18 @@
    "lookChanges": {
     "lydia": "arc2"
    },
-   "next": "eayl_071"
+   "next": "eayl_087"
   },
   {
-   "id": "eayl_071",
+   "id": "eayl_087",
    "type": "dialogue",
    "character": null,
    "text": "¿Y de los hombres misteriosos se puede hablar?",
    "protagonistExpression": "happy",
-   "next": "eayl_072"
+   "next": "eayl_088"
   },
   {
-   "id": "eayl_072",
+   "id": "eayl_088",
    "type": "dialogue",
    "character": "lydia",
    "expression": "surprised",
@@ -825,18 +973,18 @@
    "lookChanges": {
     "lydia": "arc2"
    },
-   "next": "eayl_073"
+   "next": "eayl_089"
   },
   {
-   "id": "eayl_073",
+   "id": "eayl_089",
    "type": "thought",
    "character": null,
    "text": "Lydia estuvo ahí todo el tiempo. Esta noche es suya.",
    "protagonistExpression": "happy",
-   "next": "eayl_074"
+   "next": "eayl_090"
   },
   {
-   "id": "eayl_081",
+   "id": "eayl_097",
    "type": "dialogue",
    "character": "lydia",
    "expression": "happy",
@@ -844,10 +992,10 @@
    "lookChanges": {
     "lydia": "arc2"
    },
-   "next": "eayl_075"
+   "next": "eayl_091"
   },
   {
-   "id": "eayl_082",
+   "id": "eayl_098",
    "type": "dialogue",
    "character": "lydia",
    "expression": "neutral",
@@ -855,10 +1003,10 @@
    "lookChanges": {
     "lydia": "arc2"
    },
-   "next": "eayl_075"
+   "next": "eayl_091"
   },
   {
-   "id": "eayl_083",
+   "id": "eayl_099",
    "type": "dialogue",
    "character": "lydia",
    "expression": "sad",
@@ -866,19 +1014,19 @@
    "lookChanges": {
     "lydia": "arc2"
    },
-   "next": "eayl_075"
+   "next": "eayl_091"
   },
   {
-   "id": "eayl_074",
+   "id": "eayl_090",
    "type": "choice",
    "text": "Lydia te ofrece una porción de pizza y un bote de esmalte morado.",
    "choices": [
     {
      "label": "(Le pintas tú las uñas a ella primero.)",
      "set": {
-      "eayl_d_eayl_074": "A"
+      "eayl_d_eayl_090": "A"
      },
-     "next": "eayl_081",
+     "next": "eayl_097",
      "increment": {
       "calor": 35
      }
@@ -886,9 +1034,9 @@
     {
      "label": "(Atacas la pizza sin piedad.)",
      "set": {
-      "eayl_d_eayl_074": "B"
+      "eayl_d_eayl_090": "B"
      },
-     "next": "eayl_082",
+     "next": "eayl_098",
      "increment": {
       "calor": 25
      }
@@ -896,9 +1044,9 @@
     {
      "label": "«Primero, gracias. Por no soltarme.»",
      "set": {
-      "eayl_d_eayl_074": "C"
+      "eayl_d_eayl_090": "C"
      },
-     "next": "eayl_083",
+     "next": "eayl_099",
      "increment": {
       "calor": 35
      }
@@ -907,14 +1055,14 @@
    "next": null
   },
   {
-   "id": "eayl_075",
+   "id": "eayl_091",
    "type": "narration",
    "character": null,
    "text": "Las horas se van entre pizza, chismes y un karaoke horrible con el mando de la tele como micro.",
-   "next": "eayl_076"
+   "next": "eayl_092"
   },
   {
-   "id": "eayl_076",
+   "id": "eayl_092",
    "type": "dialogue",
    "character": "lydia",
    "expression": "neutral",
@@ -922,10 +1070,10 @@
    "lookChanges": {
     "lydia": "arc2"
    },
-   "next": "eayl_077"
+   "next": "eayl_093"
   },
   {
-   "id": "eayl_084",
+   "id": "eayl_100",
    "type": "dialogue",
    "character": "lydia",
    "expression": "happy",
@@ -933,10 +1081,10 @@
    "lookChanges": {
     "lydia": "arc2"
    },
-   "next": "eayl_078"
+   "next": "eayl_094"
   },
   {
-   "id": "eayl_085",
+   "id": "eayl_101",
    "type": "dialogue",
    "character": "lydia",
    "expression": "surprised",
@@ -944,10 +1092,10 @@
    "lookChanges": {
     "lydia": "arc2"
    },
-   "next": "eayl_078"
+   "next": "eayl_094"
   },
   {
-   "id": "eayl_086",
+   "id": "eayl_102",
    "type": "dialogue",
    "character": "lydia",
    "expression": "sad",
@@ -955,19 +1103,19 @@
    "lookChanges": {
     "lydia": "arc2"
    },
-   "next": "eayl_078"
+   "next": "eayl_094"
   },
   {
-   "id": "eayl_077",
+   "id": "eayl_093",
    "type": "choice",
    "text": "¿Qué le respondes?",
    "choices": [
     {
      "label": "«No lo sé. Pero me gusta no saberlo.»",
      "set": {
-      "eayl_d_eayl_077": "A"
+      "eayl_d_eayl_093": "A"
      },
-     "next": "eayl_084",
+     "next": "eayl_100",
      "increment": {
       "calor": 25
      }
@@ -975,9 +1123,9 @@
     {
      "label": "(Te pones roja y te escondes tras un cojín.)",
      "set": {
-      "eayl_d_eayl_077": "B"
+      "eayl_d_eayl_093": "B"
      },
-     "next": "eayl_085",
+     "next": "eayl_101",
      "increment": {
       "calor": 25
      }
@@ -985,9 +1133,9 @@
     {
      "label": "«Esta noche, ninguno. Esta noche eres tú.»",
      "set": {
-      "eayl_d_eayl_077": "C"
+      "eayl_d_eayl_093": "C"
      },
-     "next": "eayl_086",
+     "next": "eayl_102",
      "increment": {
       "calor": 35
      }
@@ -996,47 +1144,47 @@
    "next": null
   },
   {
-   "id": "eayl_078",
+   "id": "eayl_094",
    "type": "narration",
    "character": null,
    "text": "Os quedáis dormidas en el fuerte de cojines, con las uñas a medio secar y la pizza fría encima de la mesa.",
-   "next": "eayl_079"
+   "next": "eayl_095"
   },
   {
-   "id": "eayl_087",
+   "id": "eayl_103",
    "type": "dialogue",
    "character": null,
    "text": "Y yo a ti. Mucho más de lo que te digo.",
    "protagonistExpression": "happy",
-   "next": "eayl_080"
+   "next": "eayl_096"
   },
   {
-   "id": "eayl_088",
+   "id": "eayl_104",
    "type": "dialogue",
    "character": null,
    "text": "Tortitas. Si no, me voy.",
    "protagonistExpression": "happy",
-   "next": "eayl_080"
+   "next": "eayl_096"
   },
   {
-   "id": "eayl_089",
+   "id": "eayl_105",
    "type": "dialogue",
    "character": null,
    "text": "Hecho. Y que traiga a su hermana.",
    "protagonistExpression": "happy",
-   "next": "eayl_080"
+   "next": "eayl_096"
   },
   {
-   "id": "eayl_079",
+   "id": "eayl_095",
    "type": "choice",
    "text": "Antes de dormirte, Lydia te susurra algo.",
    "choices": [
     {
      "label": "«Te quiero, Ayla. Que lo sepas.»",
      "set": {
-      "eayl_d_eayl_079": "A"
+      "eayl_d_eayl_095": "A"
      },
-     "next": "eayl_087",
+     "next": "eayl_103",
      "increment": {
       "calor": 30
      }
@@ -1044,9 +1192,9 @@
     {
      "label": "«Mañana desayuno yo. Y no se aceptan quejas.»",
      "set": {
-      "eayl_d_eayl_079": "B"
+      "eayl_d_eayl_095": "B"
      },
-     "next": "eayl_088",
+     "next": "eayl_104",
      "increment": {
       "calor": 25
      }
@@ -1054,9 +1202,9 @@
     {
      "label": "«La próxima vez, invitamos a Soledad.»",
      "set": {
-      "eayl_d_eayl_079": "C"
+      "eayl_d_eayl_095": "C"
      },
-     "next": "eayl_089",
+     "next": "eayl_105",
      "increment": {
       "calor": 25
      }
@@ -1065,7 +1213,7 @@
    "next": null
   },
   {
-   "id": "eayl_080",
+   "id": "eayl_096",
    "type": "narration",
    "character": null,
    "plain": true,
@@ -1074,7 +1222,7 @@
    "next": null
   },
   {
-   "id": "eayl_090",
+   "id": "eayl_106",
    "type": "choice",
    "heading": "TU ANCLA",
    "text": "¿Con quién pasas esta noche?",
@@ -1091,40 +1239,40 @@
      "set": {
       "epilogo_ancla": "ethan"
      },
-     "next": "eayl_033"
+     "next": "eayl_043"
     },
     {
      "label": "Con Lydia.",
      "set": {
       "epilogo_ancla": "lydia"
      },
-     "next": "eayl_069"
+     "next": "eayl_085"
     }
    ],
    "next": null
   },
   {
-   "id": "eayl_092",
+   "id": "eayl_108",
    "type": "narration",
    "character": null,
    "text": "La ciudad se ha olvidado de la cueva. Ayla no. Pero esta noche no quiere pensar en la cueva.",
-   "next": "eayl_093"
+   "next": "eayl_109"
   },
   {
-   "id": "eayl_093",
+   "id": "eayl_109",
    "type": "thought",
    "character": null,
    "text": "Esta noche quiero algo que no tenga que ver con salvar a nadie. Algo mío.",
    "protagonistExpression": "neutral",
-   "next": "eayl_094"
+   "next": "eayl_110"
   },
   {
-   "id": "eayl_094",
+   "id": "eayl_110",
    "type": "thought",
    "character": null,
    "text": "Tres mensajes en el móvil. Tres planes muy distintos.",
    "protagonistExpression": "happy",
-   "next": "eayl_090"
+   "next": "eayl_106"
   }
  ]
 }
