@@ -3,7 +3,7 @@ from lib import Scene, n, card, me, th, say, voice, chat, opt
 
 PISO = 'piso_franco_habitacion'
 COMI = 'comisaria_interior|comisaria_tarde'   # comisaria_interior cuando se renombre
-BANO = 'bano_astraea'                         # si aún no existe, fondo morado
+BANO = 'astraea_aseos'
 COCHE = 'coche_interior_dia'
 CALLE = 'calle_residencial_dia|casa_soledad_exterior_dia'
 

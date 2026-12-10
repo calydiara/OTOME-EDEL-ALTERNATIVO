@@ -882,7 +882,7 @@
       "character": null,
       "plain": true,
       "text": "11:45 · El reflejo de Ayla",
-      "background": "bano_astraea",
+      "background": "astraea_aseos",
       "id": "s4_01",
       "spriteOpacity": 0.55,
       "next": "s4_02"
