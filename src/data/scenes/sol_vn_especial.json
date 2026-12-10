@@ -1,0 +1,1919 @@
+{
+  "id": "sol_vn_especial",
+  "title": "Intentando volver a la normalidad",
+  "background": "piso_franco_habitacion",
+  "resetFlags": true,
+  "nodes": [
+    {
+      "type": "narration",
+      "character": null,
+      "plain": true,
+      "text": "ACTO I · Partida",
+      "background": "piso_franco_habitacion",
+      "portrait": "default",
+      "lookChanges": {
+        "soledad": "arc1",
+        "ayla": "arc1",
+        "frey": "arc1",
+        "grace": "arc1"
+      },
+      "id": "s1_01",
+      "next": "s1_02"
+    },
+    {
+      "type": "narration",
+      "character": null,
+      "plain": true,
+      "text": "Martes, 08:45 · No es mi cuerpo",
+      "id": "s1_02",
+      "next": "s1_03"
+    },
+    {
+      "type": "narration",
+      "character": null,
+      "text": "La luz de invierno entra gris por la persiana del piso franco. Sara abre los ojos y lo primero que nota es el pelo: largo, castaño, ondulado. No es el suyo.",
+      "id": "s1_03",
+      "next": "s1_04"
+    },
+    {
+      "type": "narration",
+      "character": null,
+      "text": "Se mira las manos. Tampoco.",
+      "id": "s1_04",
+      "next": "s1_05"
+    },
+    {
+      "type": "thought",
+      "character": null,
+      "text": "No. No, no, no. Ayer nos abrazamos y desaparecimos. Se suponía que eso era el final.",
+      "protagonistExpression": "sad",
+      "id": "s1_05",
+      "next": "s1_06"
+    },
+    {
+      "type": "dialogue",
+      "character": "soledad",
+      "speakerName": "Soledad (voz)",
+      "text": "Buenos días… ¿Sara? ¿Otra vez tú?",
+      "id": "s1_06",
+      "hideSprite": true,
+      "next": "s1_07"
+    },
+    {
+      "type": "dialogue",
+      "character": null,
+      "text": "Eso mismo me pregunto yo.",
+      "protagonistExpression": "neutral",
+      "id": "s1_07",
+      "next": "s11_01"
+    },
+    {
+      "type": "narration",
+      "character": null,
+      "text": "Alguien llama a la puerta con los nudillos. Entra una chica pelirroja, con un jersey verde y cara de no haber dormido nada. Tiene el cuerpo de Ayla y la mirada de Isa.",
+      "activeCharacter": "ayla",
+      "expression": "sad",
+      "id": "s11_01",
+      "next": "s11_02"
+    },
+    {
+      "type": "dialogue",
+      "character": "ayla",
+      "expression": "sad",
+      "text": "Dime que tú también.",
+      "id": "s11_02",
+      "speakerName": "Isa",
+      "next": "s11_03"
+    },
+    {
+      "type": "dialogue",
+      "character": null,
+      "text": "Yo también.",
+      "protagonistExpression": "neutral",
+      "id": "s11_03",
+      "activeCharacter": "ayla",
+      "next": "s11_04"
+    },
+    {
+      "type": "narration",
+      "character": null,
+      "text": "Y entonces, dentro de las dos cabezas a la vez, empiezan las voces.",
+      "id": "s11_04",
+      "activeCharacter": "ayla",
+      "next": "s11_05"
+    },
+    {
+      "type": "dialogue",
+      "character": "ayla",
+      "speakerName": "Ayla (voz)",
+      "text": "Lo del libro policíaco lo dije yo. Que conste.",
+      "id": "s11_05",
+      "activeCharacter": "ayla",
+      "next": "s11_06"
+    },
+    {
+      "type": "dialogue",
+      "character": "soledad",
+      "speakerName": "Soledad (voz)",
+      "text": "No, eso lo dijo la máster. Tú dijiste lo del abogado.",
+      "id": "s11_06",
+      "activeCharacter": "ayla",
+      "next": "s11_07"
+    },
+    {
+      "type": "dialogue",
+      "character": "ayla",
+      "speakerName": "Ayla (voz)",
+      "text": "¿Y lo de «guárdalo tú, ya que lo encontraste»?",
+      "id": "s11_07",
+      "activeCharacter": "ayla",
+      "next": "s11_08"
+    },
+    {
+      "type": "dialogue",
+      "character": "soledad",
+      "speakerName": "Soledad (voz)",
+      "text": "Eso sí fuiste tú. Creo. La transcripción lo tenía mal…",
+      "id": "s11_08",
+      "activeCharacter": "ayla",
+      "next": "s11_09"
+    },
+    {
+      "type": "thought",
+      "character": null,
+      "text": "Llevo semanas así. Revisando quién dijo cada línea. Atribuciones. Rondas de preguntas.",
+      "protagonistExpression": "sad",
+      "id": "s11_09",
+      "activeCharacter": "ayla",
+      "next": "sar_vn_d01"
+    },
+    {
+      "id": "sar_vn_d01",
+      "type": "choice",
+      "character": null,
+      "text": "¿Qué le contestas a la voz?",
+      "shuffle": true,
+      "choices": [
+        {
+          "label": "«Me da igual quién lo dijo. Estoy cansada.»",
+          "set": {
+            "sar_vn_d01": "A"
+          },
+          "next": "d01a_01",
+          "increment": {
+            "normalidad": 10,
+            "af_soledad": 10
+          }
+        },
+        {
+          "label": "«Espera, que lo apunto y lo confirmamos.»",
+          "set": {
+            "sar_vn_d01": "B"
+          },
+          "next": "d01b_01",
+          "increment": {
+            "normalidad": -5
+          }
+        },
+        {
+          "label": "«Luego lo miramos, ¿vale?»",
+          "set": {
+            "sar_vn_d01": "C"
+          },
+          "next": "d01c_01"
+        }
+      ],
+      "activeCharacter": "ayla"
+    },
+    {
+      "type": "narration",
+      "character": null,
+      "text": "Las voces se callan de golpe.",
+      "id": "d01a_01",
+      "activeCharacter": "ayla",
+      "next": "d01a_02"
+    },
+    {
+      "type": "dialogue",
+      "character": "soledad",
+      "speakerName": "Soledad (voz)",
+      "text": "…Vale. Perdona.",
+      "id": "d01a_02",
+      "activeCharacter": "ayla",
+      "next": "d01a_03"
+    },
+    {
+      "type": "dialogue",
+      "character": null,
+      "text": "No es culpa tuya. Es que ya no puedo más con esto.",
+      "protagonistExpression": "sad",
+      "id": "d01a_03",
+      "activeCharacter": "ayla",
+      "next": "s13_01"
+    },
+    {
+      "type": "dialogue",
+      "character": "ayla",
+      "expression": "neutral",
+      "text": "Sara. Son las nueve menos cuarto y estás haciendo inventario de diálogos.",
+      "id": "d01b_01",
+      "speakerName": "Isa",
+      "next": "d01b_02"
+    },
+    {
+      "type": "dialogue",
+      "character": null,
+      "text": "…Ya. Lo sé.",
+      "protagonistExpression": "sad",
+      "id": "d01b_02",
+      "activeCharacter": "ayla",
+      "next": "s13_01"
+    },
+    {
+      "type": "narration",
+      "character": null,
+      "text": "Las voces bajan el volumen, pero no se van del todo.",
+      "id": "d01c_01",
+      "activeCharacter": "ayla",
+      "next": "s13_01"
+    },
+    {
+      "type": "dialogue",
+      "character": "silueta_hombre",
+      "expression": "neutral",
+      "text": "En una hora vienen a recogeros. Haced la maleta: no volvéis al piso.",
+      "speakerName": "Jackson",
+      "id": "s13_01",
+      "next": "s13_02"
+    },
+    {
+      "type": "narration",
+      "character": null,
+      "text": "Jackson cierra la puerta. Isa se sienta en el borde de la cama.",
+      "activeCharacter": "ayla",
+      "expression": "neutral",
+      "id": "s13_02",
+      "next": "s13_03"
+    },
+    {
+      "type": "dialogue",
+      "character": "ayla",
+      "expression": "neutral",
+      "text": "He leído el libro policíaco de Ayla. Dice que es mejor no llamar a un abogado. Declaramos normal, con lo que sabemos, y acabamos antes.",
+      "id": "s13_03",
+      "speakerName": "Isa",
+      "next": "s13_04"
+    },
+    {
+      "type": "dialogue",
+      "character": null,
+      "text": "Con lo que sabemos…",
+      "protagonistExpression": "neutral",
+      "id": "s13_04",
+      "activeCharacter": "ayla",
+      "next": "s13_05"
+    },
+    {
+      "type": "dialogue",
+      "character": "ayla",
+      "expression": "neutral",
+      "text": "Lo que sabemos de verdad. No lo que saben ellas.",
+      "id": "s13_05",
+      "speakerName": "Isa",
+      "next": "sar_vn_d02"
+    },
+    {
+      "id": "sar_vn_d02",
+      "type": "choice",
+      "character": null,
+      "text": "¿Cómo declaráis?",
+      "shuffle": true,
+      "choices": [
+        {
+          "label": "«Vale. Decimos la verdad, y que sea la nuestra.»",
+          "set": {
+            "sar_vn_d02": "A"
+          },
+          "next": "d02a_01",
+          "increment": {
+            "normalidad": 10,
+            "af_ayla": 10
+          }
+        },
+        {
+          "label": "«Hacemos de Soledad y Ayla. Es más fácil.»",
+          "set": {
+            "sar_vn_d02": "B"
+          },
+          "next": "d02b_01",
+          "increment": {
+            "normalidad": -5
+          }
+        },
+        {
+          "label": "«Espero que no nos pongamos nerviosas.»",
+          "set": {
+            "sar_vn_d02": "C"
+          },
+          "next": "d02b_01"
+        }
+      ],
+      "activeCharacter": "ayla"
+    },
+    {
+      "type": "dialogue",
+      "character": "ayla",
+      "expression": "happy",
+      "text": "Trato.",
+      "id": "d02a_01",
+      "speakerName": "Isa",
+      "next": "s14_01"
+    },
+    {
+      "type": "dialogue",
+      "character": "ayla",
+      "expression": "neutral",
+      "text": "Eso va a ser difícil.",
+      "id": "d02b_01",
+      "speakerName": "Isa",
+      "next": "s14_01"
+    },
+    {
+      "type": "narration",
+      "character": null,
+      "text": "Hacen la maleta. Sara deja en la mesa de la cocina una bolsa de galletas para Jackson.",
+      "id": "s14_01",
+      "next": "s14_02"
+    },
+    {
+      "type": "narration",
+      "character": null,
+      "text": "En el bolsillo del abrigo de Soledad hay una cajita: el colgante de Grace, con la estrella y la «A».",
+      "id": "s14_02",
+      "next": "s2_01"
+    },
+    {
+      "type": "narration",
+      "character": null,
+      "plain": true,
+      "text": "10:00 · La declaración",
+      "background": "comisaria_interior|comisaria_tarde",
+      "id": "s2_01",
+      "activeCharacter": "silueta_mujer",
+      "next": "s2_02"
+    },
+    {
+      "type": "narration",
+      "character": null,
+      "text": "Las separan en dos salas. Mesa, dos sillas, una grabadora con la luz roja encendida. A Isa le toca el inspector Frey Solaris. A Sara, la policía García.",
+      "id": "s2_02",
+      "activeCharacter": "silueta_mujer",
+      "next": "s2_03"
+    },
+    {
+      "type": "dialogue",
+      "character": "silueta_mujer",
+      "expression": "neutral",
+      "text": "Buenos días. Esto se graba. Conteste con calma. ¿Nombre?",
+      "id": "s2_03",
+      "speakerName": "Policía García",
+      "next": "s2_04"
+    },
+    {
+      "type": "narration",
+      "character": null,
+      "text": "Abre la boca para decir «Soledad Ramírez». Sale otra cosa.",
+      "id": "s2_04",
+      "activeCharacter": "silueta_mujer",
+      "next": "s2_05"
+    },
+    {
+      "type": "dialogue",
+      "character": null,
+      "text": "Sara.",
+      "protagonistExpression": "neutral",
+      "id": "s2_05",
+      "activeCharacter": "silueta_mujer",
+      "next": "s2_06"
+    },
+    {
+      "type": "dialogue",
+      "character": "silueta_mujer",
+      "expression": "neutral",
+      "text": "Aquí pone Soledad Ramírez.",
+      "id": "s2_06",
+      "speakerName": "Policía García",
+      "next": "s2_07"
+    },
+    {
+      "type": "dialogue",
+      "character": null,
+      "text": "Ya. Es complicado.",
+      "protagonistExpression": "sad",
+      "id": "s2_07",
+      "activeCharacter": "silueta_mujer",
+      "next": "s2_08"
+    },
+    {
+      "type": "narration",
+      "character": null,
+      "text": "La sensación es nítida, como un dado que cae en doble nueve: si quisiera, podría mentir y nadie lo notaría. Soledad siempre ha tenido ese control.",
+      "id": "s2_08",
+      "activeCharacter": "silueta_mujer",
+      "next": "s2_09"
+    },
+    {
+      "type": "dialogue",
+      "character": "silueta_mujer",
+      "expression": "neutral",
+      "text": "¿Quién eligió el lugar de la fiesta?",
+      "id": "s2_09",
+      "speakerName": "Policía García",
+      "next": "sar_vn_d03"
+    },
+    {
+      "id": "sar_vn_d03",
+      "type": "choice",
+      "character": null,
+      "text": "¿Mientes?",
+      "shuffle": true,
+      "choices": [
+        {
+          "label": "«Claudia. La máster. Era una partida.»",
+          "set": {
+            "sar_vn_d03": "A"
+          },
+          "next": "d03a_01",
+          "increment": {
+            "normalidad": 10
+          }
+        },
+        {
+          "label": "«No lo sé. Nos invitaron.»",
+          "set": {
+            "sar_vn_d03": "B"
+          },
+          "next": "d03b_01"
+        },
+        {
+          "label": "«Lo elegimos todas. Era buena idea.»",
+          "set": {
+            "sar_vn_d03": "C"
+          },
+          "next": "d03b_01",
+          "increment": {
+            "normalidad": -5
+          }
+        }
+      ],
+      "activeCharacter": "silueta_mujer"
+    },
+    {
+      "type": "dialogue",
+      "character": "silueta_mujer",
+      "expression": "neutral",
+      "text": "¿Una partida?",
+      "id": "d03a_01",
+      "speakerName": "Policía García",
+      "next": "d03a_02"
+    },
+    {
+      "type": "dialogue",
+      "character": null,
+      "text": "De rol. Con mis amigas. Empezó en noviembre de 2025 y se suponía que iba a ser ocio.",
+      "protagonistExpression": "neutral",
+      "id": "d03a_02",
+      "activeCharacter": "silueta_mujer",
+      "next": "s23_01"
+    },
+    {
+      "type": "narration",
+      "character": null,
+      "text": "García anota algo. La luz roja sigue encendida. Sara siente que la respuesta no era suya.",
+      "id": "d03b_01",
+      "activeCharacter": "silueta_mujer",
+      "next": "s23_01"
+    },
+    {
+      "type": "dialogue",
+      "character": "silueta_mujer",
+      "expression": "neutral",
+      "text": "¿Notó algo extraño antes del apagón? Un olor. Una sustancia.",
+      "id": "s23_01",
+      "speakerName": "Policía García",
+      "next": "sar_vn_d04"
+    },
+    {
+      "id": "sar_vn_d04",
+      "type": "choice",
+      "character": null,
+      "text": "¿Notaste algo raro?",
+      "shuffle": true,
+      "choices": [
+        {
+          "label": "«Ansiedad. Y darle vueltas a la historia mucho después de acabar.»",
+          "set": {
+            "sar_vn_d04": "A"
+          },
+          "next": "d04a_01",
+          "increment": {
+            "normalidad": 10,
+            "af_soledad": 10
+          }
+        },
+        {
+          "label": "«Un olor putrefacto. Algo verde.»",
+          "set": {
+            "sar_vn_d04": "B"
+          },
+          "next": "d04b_01"
+        },
+        {
+          "label": "«Nada. Todo era normal.»",
+          "set": {
+            "sar_vn_d04": "C"
+          },
+          "next": "d04c_01",
+          "increment": {
+            "normalidad": -5
+          }
+        }
+      ],
+      "activeCharacter": "silueta_mujer"
+    },
+    {
+      "type": "dialogue",
+      "character": null,
+      "text": "Y el cuerpo. Después de una partida intensa me entraban náuseas. A veces vomitaba. Yo misma lo relacioné con los nervios.",
+      "protagonistExpression": "sad",
+      "id": "d04a_01",
+      "activeCharacter": "silueta_mujer",
+      "next": "d04a_02"
+    },
+    {
+      "type": "dialogue",
+      "character": "silueta_mujer",
+      "expression": "neutral",
+      "text": "¿Incluso cuando no pasaba nada en la historia?",
+      "id": "d04a_02",
+      "speakerName": "Policía García",
+      "next": "d04a_03"
+    },
+    {
+      "type": "dialogue",
+      "character": null,
+      "text": "Incluso entonces.",
+      "protagonistExpression": "sad",
+      "id": "d04a_03",
+      "activeCharacter": "silueta_mujer",
+      "next": "s24_01"
+    },
+    {
+      "type": "dialogue",
+      "character": "silueta_mujer",
+      "expression": "neutral",
+      "text": "Eso ya nos lo dijo su compañera. Le preguntaba por usted.",
+      "id": "d04b_01",
+      "speakerName": "Policía García",
+      "next": "s24_01"
+    },
+    {
+      "type": "dialogue",
+      "character": "soledad",
+      "speakerName": "Soledad (voz)",
+      "text": "Eso no es verdad, Sara.",
+      "id": "d04c_01",
+      "activeCharacter": "silueta_mujer",
+      "next": "s24_01"
+    },
+    {
+      "type": "dialogue",
+      "character": "silueta_mujer",
+      "expression": "neutral",
+      "text": "¿Se acercaron a los cuerpos?",
+      "id": "s24_01",
+      "speakerName": "Policía García",
+      "next": "s24_02"
+    },
+    {
+      "type": "dialogue",
+      "character": null,
+      "text": "Demasiado. A los personajes, quiero decir. Y al grupo.",
+      "protagonistExpression": "neutral",
+      "id": "s24_02",
+      "activeCharacter": "silueta_mujer",
+      "next": "s24_03"
+    },
+    {
+      "type": "dialogue",
+      "character": "silueta_mujer",
+      "expression": "neutral",
+      "text": "Última. ¿Cómo lograron salir?",
+      "id": "s24_03",
+      "speakerName": "Policía García",
+      "next": "sar_vn_d05"
+    },
+    {
+      "id": "sar_vn_d05",
+      "type": "choice",
+      "character": null,
+      "text": "¿Cómo lograsteis salir?",
+      "shuffle": true,
+      "choices": [
+        {
+          "label": "«Todavía estoy saliendo. Me puse un límite el 7 de septiembre.»",
+          "set": {
+            "sar_vn_d05": "A"
+          },
+          "next": "d05a_01",
+          "increment": {
+            "normalidad": 15
+          }
+        },
+        {
+          "label": "«Alguien nos abrió la puerta.»",
+          "set": {
+            "sar_vn_d05": "B"
+          },
+          "next": "s25_01"
+        },
+        {
+          "label": "«Ya he salido. No pienso en ello.»",
+          "set": {
+            "sar_vn_d05": "C"
+          },
+          "next": "d05c_01",
+          "increment": {
+            "normalidad": -10
+          }
+        }
+      ],
+      "activeCharacter": "silueta_mujer"
+    },
+    {
+      "type": "dialogue",
+      "character": null,
+      "text": "Y recaí. Con el otome, sobre todo. Por eso estoy aquí.",
+      "protagonistExpression": "sad",
+      "id": "d05a_01",
+      "activeCharacter": "silueta_mujer",
+      "next": "s25_01"
+    },
+    {
+      "type": "dialogue",
+      "character": "soledad",
+      "speakerName": "Soledad (voz)",
+      "text": "Si hubieras salido, no estarías en mi cuerpo.",
+      "id": "d05c_01",
+      "activeCharacter": "silueta_mujer",
+      "next": "s25_01"
+    },
+    {
+      "type": "narration",
+      "character": null,
+      "text": "García apaga la grabadora.",
+      "id": "s25_01",
+      "activeCharacter": "silueta_mujer",
+      "next": "s25_02"
+    },
+    {
+      "type": "dialogue",
+      "character": "silueta_mujer",
+      "expression": "neutral",
+      "text": "Gracias por la información. Ya puede retomar su vida con normalidad.",
+      "id": "s25_02",
+      "speakerName": "Policía García",
+      "next": "s25_03"
+    },
+    {
+      "type": "thought",
+      "character": null,
+      "text": "«Con normalidad.» Como si fuera tan fácil.",
+      "protagonistExpression": "neutral",
+      "id": "s25_03",
+      "activeCharacter": "silueta_mujer",
+      "next": "s3_01"
+    },
+    {
+      "type": "narration",
+      "character": null,
+      "plain": true,
+      "text": "ACTO II · Iniciación",
+      "id": "s3_01",
+      "activeCharacter": "grace",
+      "next": "s3_02"
+    },
+    {
+      "type": "narration",
+      "character": null,
+      "plain": true,
+      "text": "11:30 · Grace en el hall",
+      "background": "comisaria_interior|comisaria_tarde",
+      "id": "s3_02",
+      "activeCharacter": "grace",
+      "next": "s3_03"
+    },
+    {
+      "type": "narration",
+      "character": null,
+      "text": "En el hall están las tres: Grace, y dos chicas que llevan cuerpos que no son suyos. Grace no nota nada.",
+      "id": "s3_03",
+      "activeCharacter": "grace",
+      "next": "s3_04"
+    },
+    {
+      "type": "dialogue",
+      "character": "grace",
+      "expression": "neutral",
+      "text": "¿Cómo ha ido la declaración?",
+      "id": "s3_04",
+      "next": "s3_05"
+    },
+    {
+      "type": "dialogue",
+      "character": "ayla",
+      "expression": "sad",
+      "text": "Bien. Aunque había cosas que no sabía contestar.",
+      "id": "s3_05",
+      "speakerName": "Isa",
+      "next": "s3_06"
+    },
+    {
+      "type": "dialogue",
+      "character": "grace",
+      "expression": "neutral",
+      "text": "A mí igual. La mayor parte no la recordaba.",
+      "id": "s3_06",
+      "next": "s3_07"
+    },
+    {
+      "type": "narration",
+      "character": null,
+      "text": "Sara saca la cajita del abrigo y se la da a Isa con un gesto: dásela tú.",
+      "activeCharacter": "ayla",
+      "id": "s3_07",
+      "next": "s3_08"
+    },
+    {
+      "type": "narration",
+      "character": null,
+      "text": "Isa le devuelve el colgante. Grace lo aprieta en la mano, aliviada.",
+      "id": "s3_08",
+      "activeCharacter": "grace",
+      "next": "s3_09"
+    },
+    {
+      "type": "dialogue",
+      "character": "grace",
+      "expression": "neutral",
+      "text": "A veces mi cerebro borra fragmentos de las experiencias traumáticas. Tengo episodios de amnesia.",
+      "id": "s3_09",
+      "next": "sar_vn_d06"
+    },
+    {
+      "id": "sar_vn_d06",
+      "type": "choice",
+      "character": null,
+      "text": "¿Qué le preguntas a Grace?",
+      "shuffle": true,
+      "choices": [
+        {
+          "label": "«¿Y te ayuda? Olvidar.»",
+          "set": {
+            "sar_vn_d06": "A"
+          },
+          "next": "d06a_01",
+          "increment": {
+            "normalidad": 5
+          }
+        },
+        {
+          "label": "«¿Qué tipo de prueba ganaste con el colgante?»",
+          "set": {
+            "sar_vn_d06": "B"
+          },
+          "next": "d06b_01",
+          "increment": {
+            "normalidad": -5
+          }
+        },
+        {
+          "label": "«Me alegro de que lo hayas recuperado.»",
+          "set": {
+            "sar_vn_d06": "C"
+          },
+          "next": "d06c_01"
+        }
+      ],
+      "activeCharacter": "grace"
+    },
+    {
+      "type": "dialogue",
+      "character": "grace",
+      "expression": "neutral",
+      "text": "Mi cerebro omite fragmentos. Olvidar también protege.",
+      "id": "d06a_01",
+      "next": "d06a_02"
+    },
+    {
+      "type": "dialogue",
+      "character": "ayla",
+      "expression": "sad",
+      "text": "¿Y si yo quiero olvidar?",
+      "id": "d06a_02",
+      "speakerName": "Isa",
+      "next": "d06a_03"
+    },
+    {
+      "type": "dialogue",
+      "character": "grace",
+      "expression": "neutral",
+      "text": "Entonces no vuelvas al sitio donde te hiciste daño.",
+      "id": "d06a_03",
+      "next": "s33_01"
+    },
+    {
+      "type": "dialogue",
+      "character": "grace",
+      "expression": "neutral",
+      "text": "Una competición. Un reconocimiento. Nada más.",
+      "id": "d06b_01",
+      "next": "d06b_02"
+    },
+    {
+      "type": "thought",
+      "character": null,
+      "text": "Otro hilo abierto. Justo lo que no necesito.",
+      "protagonistExpression": "sad",
+      "id": "d06b_02",
+      "activeCharacter": "grace",
+      "next": "s33_01"
+    },
+    {
+      "type": "dialogue",
+      "character": "grace",
+      "expression": "happy",
+      "text": "Gracias. Es de mucho valor para mí.",
+      "id": "d06c_01",
+      "next": "s33_01"
+    },
+    {
+      "type": "narration",
+      "character": null,
+      "text": "Grace se despide con la mano. Sara siente un mareo, el mismo de después de las partidas.",
+      "activeCharacter": "ayla",
+      "id": "s33_01",
+      "next": "s33_02"
+    },
+    {
+      "type": "dialogue",
+      "character": null,
+      "text": "Isa, necesito el baño.",
+      "protagonistExpression": "sad",
+      "activeCharacter": "ayla",
+      "id": "s33_02",
+      "next": "s4_01"
+    },
+    {
+      "type": "narration",
+      "character": null,
+      "plain": true,
+      "text": "11:45 · El cambio de gemelas",
+      "background": "bano_astraea",
+      "id": "s4_01",
+      "spriteOpacity": 0.55,
+      "next": "s4_02"
+    },
+    {
+      "type": "narration",
+      "character": null,
+      "text": "Agua fría en la cara. Sara levanta la vista hacia el espejo.",
+      "id": "s4_02",
+      "spriteOpacity": 0.55,
+      "next": "s4_03"
+    },
+    {
+      "type": "narration",
+      "character": null,
+      "text": "Su reflejo tiene el pelo de Soledad. Pero no se está mojando la cara: la está mirando.",
+      "activeCharacter": "soledad",
+      "expression": "neutral",
+      "id": "s4_03",
+      "spriteOpacity": 0.55,
+      "next": "s4_04"
+    },
+    {
+      "type": "dialogue",
+      "character": null,
+      "text": "Oye… ¿eres tú?",
+      "protagonistExpression": "sad",
+      "activeCharacter": "soledad",
+      "id": "s4_04",
+      "spriteOpacity": 0.55,
+      "next": "s4_05"
+    },
+    {
+      "type": "dialogue",
+      "character": "soledad",
+      "expression": "neutral",
+      "text": "Siempre he sido tu sombra. Bueno: tú la mía. Ya no lo tengo claro.",
+      "speakerName": "Soledad (espejo)",
+      "id": "s4_05",
+      "spriteOpacity": 0.55,
+      "next": "sar_vn_d07"
+    },
+    {
+      "id": "sar_vn_d07",
+      "type": "choice",
+      "character": null,
+      "text": "El reflejo no te imita.",
+      "shuffle": true,
+      "choices": [
+        {
+          "label": "Apoyar la mano en el cristal.",
+          "set": {
+            "sar_vn_d07": "A"
+          },
+          "next": "d07a_01",
+          "increment": {
+            "normalidad": 5,
+            "af_soledad": 20
+          }
+        },
+        {
+          "label": "Cerrar los ojos y contar hasta diez.",
+          "set": {
+            "sar_vn_d07": "B"
+          },
+          "next": "d07b_01"
+        },
+        {
+          "label": "Apartar la vista y salir del baño.",
+          "set": {
+            "sar_vn_d07": "C"
+          },
+          "next": "d07c_01",
+          "increment": {
+            "normalidad": -5,
+            "af_soledad": -10
+          }
+        }
+      ],
+      "activeCharacter": "soledad"
+    },
+    {
+      "type": "narration",
+      "character": null,
+      "text": "Soledad pone la suya al otro lado. El cristal está tibio.",
+      "activeCharacter": "soledad",
+      "id": "d07a_01",
+      "spriteOpacity": 0.55,
+      "next": "s42_01"
+    },
+    {
+      "type": "narration",
+      "character": null,
+      "text": "Al abrir los ojos, Soledad sigue ahí. Con paciencia.",
+      "activeCharacter": "soledad",
+      "id": "d07b_01",
+      "spriteOpacity": 0.55,
+      "next": "s42_01"
+    },
+    {
+      "type": "narration",
+      "character": null,
+      "text": "La puerta no se abre. Sara vuelve al espejo.",
+      "activeCharacter": "soledad",
+      "id": "d07c_01",
+      "spriteOpacity": 0.55,
+      "next": "d07c_02"
+    },
+    {
+      "type": "dialogue",
+      "character": "soledad",
+      "expression": "neutral",
+      "text": "No pasa nada. Pero de aquí no se sale huyendo.",
+      "speakerName": "Soledad (espejo)",
+      "id": "d07c_02",
+      "spriteOpacity": 0.55,
+      "next": "s42_01"
+    },
+    {
+      "type": "dialogue",
+      "character": "soledad",
+      "expression": "neutral",
+      "text": "Cuando Luna vino, le pedí que fuera ella a ver a Ryan. Que se pusiera en mi sitio. ¿Te acuerdas?",
+      "speakerName": "Soledad (espejo)",
+      "id": "s42_01",
+      "spriteOpacity": 0.55,
+      "next": "s42_02"
+    },
+    {
+      "type": "dialogue",
+      "character": null,
+      "text": "Lo escribí yo. Claro que me acuerdo.",
+      "protagonistExpression": "neutral",
+      "activeCharacter": "soledad",
+      "id": "s42_02",
+      "spriteOpacity": 0.55,
+      "next": "s42_03"
+    },
+    {
+      "type": "dialogue",
+      "character": "soledad",
+      "expression": "neutral",
+      "text": "Pues ahora te toca a ti.",
+      "speakerName": "Soledad (espejo)",
+      "id": "s42_03",
+      "spriteOpacity": 0.55,
+      "next": "sar_vn_d08"
+    },
+    {
+      "id": "sar_vn_d08",
+      "type": "choice",
+      "character": null,
+      "text": "¿A quién le toca esta historia?",
+      "shuffle": true,
+      "choices": [
+        {
+          "label": "«Tú eres la persona indicada para vivir esta historia. Yo no.»",
+          "set": {
+            "sar_vn_d08": "A"
+          },
+          "next": "d08a_01",
+          "increment": {
+            "normalidad": 15,
+            "af_soledad": 30
+          }
+        },
+        {
+          "label": "«Déjame un poco más. Solo un poco.»",
+          "set": {
+            "sar_vn_d08": "B"
+          },
+          "next": "d08b_01",
+          "increment": {
+            "normalidad": -10
+          }
+        },
+        {
+          "label": "«No sé si sabré vivir sin ella.»",
+          "set": {
+            "sar_vn_d08": "C"
+          },
+          "next": "d08c_01",
+          "increment": {
+            "af_soledad": 10
+          }
+        }
+      ],
+      "activeCharacter": "soledad"
+    },
+    {
+      "type": "dialogue",
+      "character": null,
+      "text": "Tú eres la persona indicada para vivir esta historia. Yo no.",
+      "protagonistExpression": "sad",
+      "activeCharacter": "soledad",
+      "id": "d08a_01",
+      "spriteOpacity": 0.55,
+      "next": "cg1_check"
+    },
+    {
+      "id": "cg1_check",
+      "type": "check",
+      "character": null,
+      "conditions": {
+        "sar_vn_d07": "A"
+      },
+      "next": "cg1_ok_01",
+      "else": "cg1_ko_01"
+    },
+    {
+      "type": "narration",
+      "character": null,
+      "text": "Las dos manos, una a cada lado del cristal. Por primera vez en mucho tiempo, Sara no sabe cuál de las dos es el reflejo, y no le importa.",
+      "activeCharacter": "soledad",
+      "unlockImage": "sara_soledad_espejo",
+      "id": "cg1_ok_01",
+      "spriteOpacity": 0.55,
+      "next": "d08a2_01"
+    },
+    {
+      "type": "narration",
+      "character": null,
+      "text": "No has conseguido la imagen.",
+      "activeCharacter": "soledad",
+      "revealImage": "cg_bloqueado",
+      "id": "cg1_ko_01",
+      "spriteOpacity": 0.55,
+      "next": "d08a2_01"
+    },
+    {
+      "type": "dialogue",
+      "character": "soledad",
+      "expression": "happy",
+      "text": "Pues dame mi cuerpo, anda.",
+      "speakerName": "Soledad (espejo)",
+      "id": "d08a2_01",
+      "spriteOpacity": 0.55,
+      "next": "s43_01"
+    },
+    {
+      "type": "dialogue",
+      "character": "soledad",
+      "expression": "neutral",
+      "text": "«Un poco más» fue mayo. Y el 19 de julio. Y el 2 de agosto.",
+      "speakerName": "Soledad (espejo)",
+      "id": "d08b_01",
+      "spriteOpacity": 0.55,
+      "next": "d08b_02"
+    },
+    {
+      "type": "dialogue",
+      "character": null,
+      "text": "…Ya.",
+      "protagonistExpression": "sad",
+      "activeCharacter": "soledad",
+      "id": "d08b_02",
+      "spriteOpacity": 0.55,
+      "next": "d08b_03"
+    },
+    {
+      "type": "narration",
+      "character": null,
+      "text": "No has conseguido la imagen.",
+      "activeCharacter": "soledad",
+      "revealImage": "cg_bloqueado",
+      "id": "d08b_03",
+      "spriteOpacity": 0.55,
+      "next": "s43_01"
+    },
+    {
+      "type": "dialogue",
+      "character": "soledad",
+      "expression": "neutral",
+      "text": "Sabías vivir antes de mí. Vas a saber después.",
+      "speakerName": "Soledad (espejo)",
+      "id": "d08c_01",
+      "spriteOpacity": 0.55,
+      "next": "d08c_02"
+    },
+    {
+      "type": "narration",
+      "character": null,
+      "text": "No has conseguido la imagen.",
+      "activeCharacter": "soledad",
+      "revealImage": "cg_bloqueado",
+      "id": "d08c_02",
+      "spriteOpacity": 0.55,
+      "next": "s43_01"
+    },
+    {
+      "type": "dialogue",
+      "character": "soledad",
+      "expression": "neutral",
+      "text": "Antes de cambiarnos. Hay algo que no me has contado.",
+      "speakerName": "Soledad (espejo)",
+      "id": "s43_01",
+      "spriteOpacity": 0.55,
+      "next": "sar_vn_d09"
+    },
+    {
+      "id": "sar_vn_d09",
+      "type": "choice",
+      "character": null,
+      "text": "¿Le cuentas lo de Claudia?",
+      "shuffle": true,
+      "choices": [
+        {
+          "label": "«Te lo cuento todo.»",
+          "set": {
+            "sar_vn_d09": "A"
+          },
+          "next": "d09a_01",
+          "increment": {
+            "normalidad": 10,
+            "af_soledad": 20
+          }
+        },
+        {
+          "label": "«Solo un poco. Es mi amiga.»",
+          "set": {
+            "sar_vn_d09": "B"
+          },
+          "next": "d09b_01",
+          "increment": {
+            "normalidad": 5
+          }
+        },
+        {
+          "label": "«No. Eso no es de aquí.»",
+          "set": {
+            "sar_vn_d09": "C"
+          },
+          "next": "d09c_01",
+          "increment": {
+            "normalidad": -5,
+            "af_soledad": -10
+          }
+        }
+      ],
+      "activeCharacter": "soledad"
+    },
+    {
+      "type": "dialogue",
+      "character": null,
+      "text": "Cuando Isa o yo estábamos mal, la partida seguía. Cuando la que estaba mal era Claudia, se paraba.",
+      "protagonistExpression": "sad",
+      "activeCharacter": "soledad",
+      "id": "d09a_01",
+      "spriteOpacity": 0.55,
+      "next": "d09a_02"
+    },
+    {
+      "type": "dialogue",
+      "character": null,
+      "text": "Pusimos mucho esfuerzo. Y a veces nos sentimos jugadas.",
+      "protagonistExpression": "sad",
+      "activeCharacter": "soledad",
+      "id": "d09a_02",
+      "spriteOpacity": 0.55,
+      "next": "d09a_03"
+    },
+    {
+      "type": "dialogue",
+      "character": "soledad",
+      "expression": "neutral",
+      "text": "¿Y ella lo sabe?",
+      "speakerName": "Soledad (espejo)",
+      "id": "d09a_03",
+      "spriteOpacity": 0.55,
+      "next": "d09a_04"
+    },
+    {
+      "type": "dialogue",
+      "character": null,
+      "text": "A veces siento que nos juzga. Aunque sé que no es así. Y ahora quiere meter a Siro en la próxima partida, y a Isa y a mí nos da pereza.",
+      "protagonistExpression": "neutral",
+      "activeCharacter": "soledad",
+      "id": "d09a_04",
+      "spriteOpacity": 0.55,
+      "next": "d09a_05"
+    },
+    {
+      "type": "dialogue",
+      "character": null,
+      "text": "Ya no es una prioridad para nosotras. Y cuanto más tiempo pasa, más se aleja. Si volvemos, la herida va a ser más grande.",
+      "protagonistExpression": "sad",
+      "activeCharacter": "soledad",
+      "id": "d09a_05",
+      "spriteOpacity": 0.55,
+      "next": "d09a_06"
+    },
+    {
+      "type": "dialogue",
+      "character": "soledad",
+      "expression": "neutral",
+      "text": "Entonces no vuelvas para arreglarlo. Las amistades no se arreglan volviendo a EDEL.",
+      "speakerName": "Soledad (espejo)",
+      "id": "d09a_06",
+      "spriteOpacity": 0.55,
+      "next": "d09a_07"
+    },
+    {
+      "type": "dialogue",
+      "character": null,
+      "text": "Eso lo tengo apuntado. Literal.",
+      "protagonistExpression": "happy",
+      "activeCharacter": "soledad",
+      "id": "d09a_07",
+      "spriteOpacity": 0.55,
+      "next": "s44_01"
+    },
+    {
+      "type": "dialogue",
+      "character": null,
+      "text": "Las cosas con Claudia no están muy bien. Y no sé si volver a jugar lo arreglaría o lo rompería más.",
+      "protagonistExpression": "sad",
+      "activeCharacter": "soledad",
+      "id": "d09b_01",
+      "spriteOpacity": 0.55,
+      "next": "d09b_02"
+    },
+    {
+      "type": "dialogue",
+      "character": "soledad",
+      "expression": "neutral",
+      "text": "Ninguna de las dos cosas. EDEL no es el sitio donde se arregla eso.",
+      "speakerName": "Soledad (espejo)",
+      "id": "d09b_02",
+      "spriteOpacity": 0.55,
+      "next": "s44_01"
+    },
+    {
+      "type": "dialogue",
+      "character": "soledad",
+      "expression": "neutral",
+      "text": "Vale. Pero que no sea de aquí no quiere decir que no pese.",
+      "speakerName": "Soledad (espejo)",
+      "id": "d09c_01",
+      "spriteOpacity": 0.55,
+      "next": "s44_01"
+    },
+    {
+      "type": "narration",
+      "character": null,
+      "text": "Sara cierra los ojos. Un parpadeo de pantalla, como un glitch.",
+      "activeCharacter": "soledad",
+      "spriteOpacity": 0.55,
+      "id": "s44_01",
+      "next": "s44_02"
+    },
+    {
+      "type": "narration",
+      "character": null,
+      "text": "Cuando los abre, el pelo que le cae sobre los hombros es el suyo. Soledad está a su lado, fuera del espejo.",
+      "glitch": true,
+      "portrait": "sara",
+      "activeCharacter": "soledad",
+      "expression": "happy",
+      "id": "s44_02",
+      "next": "s44_03"
+    },
+    {
+      "type": "dialogue",
+      "character": "soledad",
+      "expression": "happy",
+      "text": "Hola.",
+      "id": "s44_03",
+      "next": "s44_04"
+    },
+    {
+      "type": "dialogue",
+      "character": null,
+      "text": "Hola.",
+      "protagonistExpression": "happy",
+      "activeCharacter": "soledad",
+      "id": "s44_04",
+      "next": "s44_05"
+    },
+    {
+      "type": "narration",
+      "character": null,
+      "text": "Desde el lavabo de al lado se oye a Isa: «¡Ay! ¡Que estoy en mi cuerpo!», y a Ayla: «Y yo en el mío, por fin».",
+      "activeCharacter": "soledad",
+      "id": "s44_05",
+      "next": "s5_01"
+    },
+    {
+      "type": "narration",
+      "character": null,
+      "plain": true,
+      "text": "ACTO III · Regreso",
+      "id": "s5_01",
+      "next": "s5_02"
+    },
+    {
+      "type": "narration",
+      "character": null,
+      "plain": true,
+      "text": "12:15 · Cobertura",
+      "background": "coche_interior_dia",
+      "id": "s5_02",
+      "next": "s5_03"
+    },
+    {
+      "type": "narration",
+      "character": null,
+      "text": "Frey les abre el coche. Solo ve a Soledad y a Ayla. Sara e Isa se sientan detrás, entre las dos.",
+      "activeCharacter": "frey",
+      "expression": "neutral",
+      "id": "s5_03",
+      "next": "s5_04"
+    },
+    {
+      "type": "dialogue",
+      "character": "frey",
+      "expression": "neutral",
+      "text": "¿Por qué dejáis hueco en medio?",
+      "id": "s5_04",
+      "next": "s5_05"
+    },
+    {
+      "type": "dialogue",
+      "character": "ayla",
+      "expression": "happy",
+      "text": "Manías.",
+      "id": "s5_05",
+      "next": "s5_06"
+    },
+    {
+      "type": "narration",
+      "character": null,
+      "text": "En el bolsillo de Sara vibra un móvil. No es el de Soledad. Es el suyo. En la pantalla: 10 de diciembre de 2026.",
+      "activeCharacter": "isa",
+      "expression": "neutral",
+      "id": "s5_06",
+      "next": "s5_07"
+    },
+    {
+      "type": "narration",
+      "character": null,
+      "text": "Al recuperar cobertura, le llegan de golpe todos los mensajes.",
+      "activeCharacter": "isa",
+      "id": "s5_07",
+      "next": "s5_08"
+    },
+    {
+      "type": "chat",
+      "character": null,
+      "speakerName": "Mamá",
+      "text": "¿Has salido ya? Avisa.",
+      "id": "s5_08",
+      "next": "s5_09"
+    },
+    {
+      "type": "chat",
+      "character": null,
+      "speakerName": "Recordatorio",
+      "text": "Gimnasio · 19:00",
+      "id": "s5_09",
+      "next": "s5_10"
+    },
+    {
+      "type": "chat",
+      "character": null,
+      "speakerName": "Recordatorio",
+      "text": "Portfolio: subir el proyecto nuevo",
+      "id": "s5_10",
+      "next": "s5_11"
+    },
+    {
+      "type": "chat",
+      "character": null,
+      "speakerName": "Recordatorio",
+      "text": "Agencia: revisar propuesta",
+      "id": "s5_11",
+      "next": "s5_12"
+    },
+    {
+      "type": "thought",
+      "character": null,
+      "text": "La vida real, esperándome en la bandeja de entrada. Como los mensajes de Ryan y de Luna después del piso franco.",
+      "protagonistExpression": "neutral",
+      "activeCharacter": "isa",
+      "id": "s5_12",
+      "next": "s5_13"
+    },
+    {
+      "type": "chat",
+      "character": null,
+      "speakerName": "Tú → Claude · anoche",
+      "text": "Te tengo cansada con los guiones, ¿no?",
+      "id": "s5_13",
+      "next": "s5_14"
+    },
+    {
+      "type": "chat",
+      "character": null,
+      "speakerName": "Claude",
+      "text": "No me cansas tú. Cada chat empiezo de cero: los guiones no se me acumulan.",
+      "id": "s5_14",
+      "next": "s5_15"
+    },
+    {
+      "type": "chat",
+      "character": null,
+      "speakerName": "Claude",
+      "text": "Quien se cansa eres tú. Y eso es lo que importa.",
+      "id": "s5_15",
+      "next": "s5_16"
+    },
+    {
+      "type": "chat",
+      "character": null,
+      "speakerName": "Claude",
+      "text": "Lo que sí veo es el patrón: límite, recaída con el otome, otro límite. Este episodio puede ser el último eslabón si tú decides que lo sea.",
+      "id": "s5_16",
+      "next": "s5_17"
+    },
+    {
+      "type": "thought",
+      "character": null,
+      "text": "A ver si así, con los episodios finales que me ha ayudado a hacer Claude, consigo olvidarme de EDEL.",
+      "protagonistExpression": "sad",
+      "activeCharacter": "isa",
+      "id": "s5_17",
+      "next": "s5_18"
+    },
+    {
+      "type": "narration",
+      "character": null,
+      "text": "Isa está leyendo por encima de su hombro.",
+      "activeCharacter": "isa",
+      "id": "s5_18",
+      "next": "sar_vn_d10"
+    },
+    {
+      "id": "sar_vn_d10",
+      "type": "choice",
+      "character": null,
+      "text": "¿Qué le contestas a Claude?",
+      "shuffle": true,
+      "choices": [
+        {
+          "label": "«Lo decido yo. Este es el último.»",
+          "set": {
+            "sar_vn_d10": "A"
+          },
+          "next": "d10a_01",
+          "increment": {
+            "normalidad": 15
+          }
+        },
+        {
+          "label": "«Bueno… igual hago algún especial más.»",
+          "set": {
+            "sar_vn_d10": "B"
+          },
+          "next": "d10b_01",
+          "increment": {
+            "normalidad": -10
+          }
+        },
+        {
+          "label": "No contestar todavía.",
+          "set": {
+            "sar_vn_d10": "C"
+          },
+          "next": "d10c_01"
+        }
+      ],
+      "activeCharacter": "isa"
+    },
+    {
+      "type": "chat",
+      "character": null,
+      "speakerName": "Tú → Claude",
+      "text": "Lo decido yo. Este es el último.",
+      "id": "d10a_01",
+      "next": "d10a_02"
+    },
+    {
+      "type": "dialogue",
+      "character": "isa",
+      "expression": "happy",
+      "text": "Lo he visto. Que conste.",
+      "id": "d10a_02",
+      "next": "s52_01"
+    },
+    {
+      "type": "dialogue",
+      "character": "isa",
+      "expression": "neutral",
+      "text": "Sara.",
+      "id": "d10b_01",
+      "next": "d10b_02"
+    },
+    {
+      "type": "dialogue",
+      "character": null,
+      "text": "Ya. Ya sé.",
+      "protagonistExpression": "sad",
+      "activeCharacter": "isa",
+      "id": "d10b_02",
+      "next": "s52_01"
+    },
+    {
+      "type": "narration",
+      "character": null,
+      "text": "Sara bloquea la pantalla. El mensaje se queda ahí, esperando.",
+      "activeCharacter": "isa",
+      "id": "d10c_01",
+      "next": "s52_01"
+    },
+    {
+      "type": "narration",
+      "character": null,
+      "text": "Frey aparca delante de la casa de Soledad.",
+      "activeCharacter": "frey",
+      "id": "s52_01",
+      "next": "s6_01"
+    },
+    {
+      "type": "narration",
+      "character": null,
+      "plain": true,
+      "text": "12:40 · Esto es fuera",
+      "background": "calle_residencial_dia|casa_soledad_exterior_dia",
+      "id": "s6_01",
+      "next": "s6_02"
+    },
+    {
+      "type": "narration",
+      "character": null,
+      "text": "Soledad y Ayla se quedan en el escalón de la verja de la casa. Sara e Isa, en la acera. Entre ellas, el bordillo: una línea gris de nada.",
+      "activeCharacter": "soledad",
+      "expression": "neutral",
+      "id": "s6_02",
+      "next": "s6_03"
+    },
+    {
+      "type": "dialogue",
+      "character": null,
+      "text": "¿Y ahora qué?",
+      "protagonistExpression": "neutral",
+      "activeCharacter": "ayla",
+      "id": "s6_03",
+      "next": "s6_04"
+    },
+    {
+      "type": "dialogue",
+      "character": "ayla",
+      "expression": "neutral",
+      "text": "Ahora os vais.",
+      "id": "s6_04",
+      "next": "s6_05"
+    },
+    {
+      "type": "dialogue",
+      "character": "isa",
+      "expression": "sad",
+      "text": "¿Así, sin más?",
+      "id": "s6_05",
+      "next": "s6_06"
+    },
+    {
+      "type": "dialogue",
+      "character": "ayla",
+      "expression": "happy",
+      "text": "Así. Fuera. Las dos.",
+      "id": "s6_06",
+      "next": "s6_07"
+    },
+    {
+      "type": "dialogue",
+      "character": "soledad",
+      "expression": "neutral",
+      "text": "Tenéis la agencia. El portfolio. El gimnasio. La calma.",
+      "id": "s6_07",
+      "next": "s6_08"
+    },
+    {
+      "type": "dialogue",
+      "character": "soledad",
+      "expression": "neutral",
+      "text": "Y si vuelve el tirón, o te proponen partida, no lo decidas desde la emoción del momento.",
+      "id": "s6_08",
+      "next": "s6_09"
+    },
+    {
+      "type": "dialogue",
+      "character": null,
+      "text": "Primero me acuerdo del límite. Luego miro cómo estoy de verdad. Después también, no solo durante.",
+      "protagonistExpression": "sad",
+      "activeCharacter": "soledad",
+      "id": "s6_09",
+      "next": "s6_10"
+    },
+    {
+      "type": "dialogue",
+      "character": "soledad",
+      "expression": "happy",
+      "text": "Lo tienes.",
+      "id": "s6_10",
+      "next": "s6_11"
+    },
+    {
+      "type": "narration",
+      "character": null,
+      "text": "Soledad señala el bordillo: de su lado, la casa; del de Sara, la calle.",
+      "activeCharacter": "soledad",
+      "expression": "neutral",
+      "id": "s6_11",
+      "next": "sar_vn_d11"
+    },
+    {
+      "id": "sar_vn_d11",
+      "type": "choice",
+      "character": null,
+      "text": "Soledad te señala la acera.",
+      "shuffle": true,
+      "choices": [
+        {
+          "label": "Dar un paso atrás, hacia la calle.",
+          "set": {
+            "sar_vn_d11": "A"
+          },
+          "next": "d11a_01",
+          "increment": {
+            "normalidad": 10,
+            "af_soledad": 10,
+            "af_ayla": 10
+          }
+        },
+        {
+          "label": "«Una última foto. Para el recuerdo.»",
+          "set": {
+            "sar_vn_d11": "B"
+          },
+          "next": "d11b_01",
+          "increment": {
+            "af_ayla": 10
+          }
+        },
+        {
+          "label": "Subir al escalón con ellas.",
+          "set": {
+            "sar_vn_d11": "C"
+          },
+          "next": "d11c_01",
+          "increment": {
+            "normalidad": -10
+          }
+        }
+      ],
+      "activeCharacter": "soledad"
+    },
+    {
+      "type": "dialogue",
+      "character": "soledad",
+      "expression": "neutral",
+      "text": "Esto es EDEL. Esto es fuera.",
+      "id": "d11a_01",
+      "next": "cg2_check"
+    },
+    {
+      "id": "cg2_check",
+      "type": "check",
+      "character": null,
+      "conditions": {
+        "sar_vn_d10": "A"
+      },
+      "next": "cg2_ok_01",
+      "else": "cg2_ko_01"
+    },
+    {
+      "type": "narration",
+      "character": null,
+      "text": "Un paso. La acera aguanta. Detrás, la verja; delante, un martes cualquiera.",
+      "activeCharacter": "soledad",
+      "unlockImage": "cuatro_puerta_edel",
+      "id": "cg2_ok_01",
+      "next": "s63_01"
+    },
+    {
+      "type": "narration",
+      "character": null,
+      "text": "No has conseguido la imagen.",
+      "activeCharacter": "soledad",
+      "revealImage": "cg_bloqueado",
+      "id": "cg2_ko_01",
+      "next": "s63_01"
+    },
+    {
+      "type": "dialogue",
+      "character": "ayla",
+      "expression": "happy",
+      "text": "Las fotos las hago yo. Y esta me la quedo. Vosotras, fuera.",
+      "id": "d11b_01",
+      "next": "d11b_02"
+    },
+    {
+      "type": "dialogue",
+      "character": "soledad",
+      "expression": "neutral",
+      "text": "Esto es EDEL. Esto es fuera.",
+      "id": "d11b_02",
+      "next": "d11b_03"
+    },
+    {
+      "type": "narration",
+      "character": null,
+      "text": "No has conseguido la imagen.",
+      "activeCharacter": "soledad",
+      "revealImage": "cg_bloqueado",
+      "id": "d11b_03",
+      "next": "s63_01"
+    },
+    {
+      "type": "narration",
+      "character": null,
+      "text": "Ayla le pone la mano en el pecho, con cariño, y la devuelve a la acera.",
+      "activeCharacter": "ayla",
+      "expression": "neutral",
+      "id": "d11c_01",
+      "next": "d11c_02"
+    },
+    {
+      "type": "dialogue",
+      "character": "ayla",
+      "expression": "neutral",
+      "text": "No. Tu sitio es ese.",
+      "id": "d11c_02",
+      "next": "d11c_03"
+    },
+    {
+      "type": "dialogue",
+      "character": "soledad",
+      "expression": "neutral",
+      "text": "Esto es EDEL. Esto es fuera.",
+      "id": "d11c_03",
+      "next": "d11c_04"
+    },
+    {
+      "type": "narration",
+      "character": null,
+      "text": "No has conseguido la imagen.",
+      "activeCharacter": "soledad",
+      "revealImage": "cg_bloqueado",
+      "id": "d11c_04",
+      "next": "s63_01"
+    },
+    {
+      "type": "dialogue",
+      "character": null,
+      "text": "¿Y vosotras?",
+      "protagonistExpression": "sad",
+      "activeCharacter": "soledad",
+      "id": "s63_01",
+      "next": "s63_02"
+    },
+    {
+      "type": "dialogue",
+      "character": "soledad",
+      "expression": "happy",
+      "text": "Nosotras estamos bien aquí. Somos de tinta.",
+      "id": "s63_02",
+      "next": "s63_03"
+    },
+    {
+      "type": "dialogue",
+      "character": "ayla",
+      "expression": "happy",
+      "text": "Y de fotos.",
+      "id": "s63_03",
+      "next": "s63_04"
+    },
+    {
+      "type": "dialogue",
+      "character": "soledad",
+      "expression": "neutral",
+      "text": "Implicarte en algo que te importaba no fue un error, Sara. El problema era lo que te costaba.",
+      "id": "s63_04",
+      "next": "s63_05"
+    },
+    {
+      "type": "narration",
+      "character": null,
+      "text": "La verja se cierra con un clic suave. Sara e Isa se quedan en la acera, en un martes de enero que en realidad es un jueves de diciembre.",
+      "activeCharacter": "isa",
+      "expression": "neutral",
+      "id": "s63_05",
+      "next": "s63_06"
+    },
+    {
+      "type": "dialogue",
+      "character": "isa",
+      "expression": "neutral",
+      "text": "¿Vamos?",
+      "id": "s63_06",
+      "next": "s63_07"
+    },
+    {
+      "type": "dialogue",
+      "character": null,
+      "text": "Vamos.",
+      "protagonistExpression": "happy",
+      "activeCharacter": "isa",
+      "id": "s63_07",
+      "next": "s63_08"
+    },
+    {
+      "type": "narration",
+      "character": null,
+      "text": "No miran atrás.",
+      "id": "s63_08",
+      "next": "s63_09"
+    },
+    {
+      "type": "narration",
+      "character": null,
+      "plain": true,
+      "text": "Normalidad: {{normalidad}} de 115",
+      "background": "pantalla_negra",
+      "id": "s63_09",
+      "next": "s63_10"
+    },
+    {
+      "type": "narration",
+      "character": null,
+      "plain": true,
+      "text": "EDEL alternativo — Fin.\nGracias por jugar. No hay más episodios.",
+      "endEpisode": true,
+      "id": "s63_10",
+      "next": null
+    }
+  ]
+}

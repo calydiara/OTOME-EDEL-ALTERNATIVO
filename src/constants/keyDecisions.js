@@ -22,6 +22,12 @@ export const KEY_DECISIONS = {
       D('sol_ep4_especial', 's15_05', 'Ryan espera en el rellano', 'sara_soledad_abrazo'),
       D('sol_ep4_especial', 's18_10', 'Claudia y Julio, al otro lado de la puerta', 'sara_soledad_abrazo'),
     ],
+    5.9: [
+      D('sol_vn_especial', 'sar_vn_d07', 'El reflejo no te imita', 'sara_soledad_espejo'),
+      D('sol_vn_especial', 'sar_vn_d08', '¿A quién le toca esta historia?', 'sara_soledad_espejo'),
+      D('sol_vn_especial', 'sar_vn_d10', '¿Qué le contestas a Claude?', 'cuatro_puerta_edel'),
+      D('sol_vn_especial', 'sar_vn_d11', 'Soledad te señala la acera', 'cuatro_puerta_edel'),
+    ],
   },
   ayla: {
     4.5: [
@@ -32,6 +38,12 @@ export const KEY_DECISIONS = {
       D('ayla_ep4_especial', 's14_05', 'Lydia espera en el rellano', 'isa_ayla_abrazo'),
       D('ayla_ep4_especial', 's17_26', 'La teoría de Claudia', 'isa_ayla_abrazo'),
     ],
+    5.9: [
+      D('ayla_vn_especial', 'isa_vn_d06', 'Sara te da la caja', 'isa_grace_hall'),
+      D('ayla_vn_especial', 'isa_vn_d07', 'Grace habla de olvidar', 'isa_grace_hall'),
+      D('ayla_vn_especial', 'isa_vn_d10', 'Sara lee el mensaje de Claude', 'cuatro_puerta_edel_isa'),
+      D('ayla_vn_especial', 'isa_vn_d11', 'Soledad señala la acera', 'cuatro_puerta_edel_isa'),
+    ],
   },
 }
 
@@ -39,9 +51,11 @@ export const KEY_DECISIONS = {
 const EPISODE_SCENES = {
   soledad: {
     4.5: ['sol_ep4_especial'],
+    5.9: ['sol_vn_especial'],
   },
   ayla: {
     4.5: ['ayla_ep4_especial'],
+    5.9: ['ayla_vn_especial'],
   },
 }
 

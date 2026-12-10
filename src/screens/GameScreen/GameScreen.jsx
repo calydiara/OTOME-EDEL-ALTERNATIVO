@@ -15,6 +15,7 @@ import { GALLERY_IMAGES, getGalleryImage } from '../../constants/galleryImages'
 import { EPISODES, getEpisodeLabel, getFirstScene } from '../../constants/episodes'
 import CartelCard from '../../components/CartelCard/CartelCard'
 import LoveMeter from '../../components/LoveMeter/LoveMeter'
+import Gauge from '../../components/Gauge/Gauge'
 import Summary29N from '../../components/Summary29N/Summary29N'
 import { AltInline, AltLogo, LockIcon, PoweredBy, Spark } from '../../components/Edel/Edel'
 import { getKeyDecisionsForScene } from '../../constants/keyDecisions'
@@ -127,6 +128,10 @@ export default function GameScreen() {
   // Lovómetro (especial 29N): medidor del personaje en pantalla y panel de grupo en la cena
   const hasLovometer = !!(EPISODES[selectedEpisode]?.lovometer || EPISODES[selectedEpisode]?.finalAffinity)
   const isSummary = !loading && currentNode?.type === 'summary'
+  // Personajes que tienen lovómetro en este episodio (si el episodio lo limita)
+  const allowedMeters = EPISODES[selectedEpisode]?.meters?.[protagonistId] ?? null
+  const meterFor = (id) => (!allowedMeters || allowedMeters.includes(id) ? id : null)
+  const episodeGauge = EPISODES[selectedEpisode]?.gauge ?? null
 
   // Decisiones clave del episodio en curso (saltar a ellas desde el menú ☰)
   const setSceneId      = useGameStore((s) => s.setScene)
@@ -391,7 +396,7 @@ export default function GameScreen() {
 
   // Lazos con quien está en pantalla e imágenes de este episodio
   const lazos = !activeCharacterId || isNpcRoute ? null
-    : hasLovometer ? shownAffinity(runFlags[`af_${activeCharacterId}`])
+    : hasLovometer ? (meterFor(activeCharacterId) ? shownAffinity(runFlags[`af_${activeCharacterId}`]) : null)
       : noAffinity ? null : affinities[activeCharacterId] ?? 0
   const epImages = GALLERY_IMAGES.filter((g) => g.episode === selectedEpisode && g.routes.includes(protagonistId))
   const images = epImages.length ? `${epImages.filter((g) => myImages.includes(g.id)).length}/${epImages.length}` : null
@@ -495,8 +500,11 @@ export default function GameScreen() {
 
         {/* ── Lovómetro del especial: el de quien está en pantalla (también en llamadas y mensajes) ── */}
         {hasLovometer && !loading && !isSummary && (
-          <LoveMeter characterId={activeCharacterId} />
+          <LoveMeter characterId={meterFor(activeCharacterId)} />
         )}
+
+        {/* ── Medidor propio del episodio («Normalidad») ───── */}
+        {episodeGauge && !loading && <Gauge gauge={episodeGauge} protagonistId={protagonistId} />}
 
         {/* ── Resumen final (estadísticas de la partida) ──── */}
         {isSummary && <Summary29N engine={scene?.engine} onContinue={() => { keepSpecialAffinity(scene?.engine?.cast ?? []); advanceTo(null) }} />}
