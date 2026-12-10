@@ -72,6 +72,8 @@ export default function CharacterSprite({ characterId, visible = true }) {
         alt={characterId}
         draggable={false}
         onError={() => setStage((s) => s + 1)}
+        // Chicas (sprites de ~816 px): se marcan para mostrarlas algo más grandes
+        onLoad={(e) => e.currentTarget.toggleAttribute('data-short', e.currentTarget.naturalHeight <= 900)}
       />
     </div>
   )
