@@ -25,6 +25,7 @@ export default function EpisodeListScreen() {
   const completed = useGameStore((s) => s.completedEpisodes[id]) ?? []
   const counts = useGameStore((s) => s.episodePlayCounts[id]) ?? {}
   const unlocked = useGameStore((s) => s.unlockedImages[id]) ?? []
+  const endings = useGameStore((s) => s.seenEndings?.[id]) ?? []
   const pending = episodesOf(id).filter((ep) => !completed.includes(ep))
   const done = episodesOf(id).filter((ep) => completed.includes(ep))
 
@@ -35,6 +36,7 @@ export default function EpisodeListScreen() {
     const images = GALLERY_IMAGES.filter((g) => g.episode === ep && g.routes.includes(id))
     const got = images.filter((g) => unlocked.includes(g.id)).length
     const n = counts[ep] ?? 0
+    const locked = !!meta.requiresEnding && !endings.some((k) => k.startsWith(`${meta.requiresEnding}:`))
     return (
       <div key={ep} style={{ display: 'flex', flexDirection: P ? 'column' : 'row', gap: P ? 14 : 22, marginTop: P ? 26 : 20, alignItems: 'stretch' }}>
         <div className="alt-photo" style={{ transform: `rotate(${i % 2 ? 1.5 : -1.5}deg)` }}>
@@ -52,8 +54,8 @@ export default function EpisodeListScreen() {
           <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 14, marginTop: 'auto' }}>
             {meta.tag === 'Cuarta pared' && <Swap id={id} />}
             {images.length > 0 && <span style={ui({ display: 'flex', alignItems: 'center', gap: 8, fontSize: 14, color: '#cfb2ff' })}><Spark size={15} color="#cfb2ff" glow={false} /> Imágenes {got}/{images.length}</span>}
-            <button className={`${isDone ? 'edel-ghost' : 'edel-btn'} edel-hud`} style={{ marginLeft: 'auto', padding: isDone ? '13px 28px' : '14px 36px', fontSize: 17, ...(P ? { flex: '1 0 100%', marginLeft: 0 } : null) }} onClick={() => play(ep)}>
-              {isDone ? 'Volver a jugar' : 'Jugar episodio'}
+            <button className={`${isDone ? 'edel-ghost' : 'edel-btn'} edel-hud`} style={{ marginLeft: 'auto', padding: isDone ? '13px 28px' : '14px 36px', fontSize: 17, ...(P ? { flex: '1 0 100%', marginLeft: 0 } : null) }} disabled={locked} title={locked ? 'Se desbloquea al ver un final bueno' : undefined} onClick={() => !locked && play(ep)}>
+              {locked ? '🔒 Ve un final bueno' : isDone ? 'Volver a jugar' : 'Jugar episodio'}
             </button>
           </div>
           {isDone && <div style={{ marginTop: 8, textAlign: 'right', fontSize: 14, color: '#c9c3e6' }}>Jugado <b style={{ color: '#cfb2ff' }}>{n} {n === 1 ? 'vez' : 'veces'}</b></div>}

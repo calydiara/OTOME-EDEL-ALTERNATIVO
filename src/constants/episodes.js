@@ -7,8 +7,9 @@ export const RUTA_APROBADO_ID = 4.9    // «Ruta al Aprobado» (solo ruta de Sar
 export const FINAL_1_ID = 5.1          // Episodio final multijugador · capítulo 1 «La llamada»
 export const FINAL_2_ID = 5.2          // capítulo 2 «La cueva»
 export const FINAL_3_ID = 5.3          // capítulo 3 «El regreso» (bueno, neutro o malo)
+export const EPILOGO_BUENO_ID = 5.4     // «Epílogo · Solo nosotros» (tras el final bueno, solo en solitario)
 export const VOLVER_NORMALIDAD_ID = 5.9 // «Intentando volver a la normalidad» (cierre de Cuarta Pared y del otome)
-export const AVAILABLE_EPISODES = [SPECIAL_4_ID, SPECIAL_29N_ID, RUTA_APROBADO_ID, FINAL_1_ID, FINAL_2_ID, FINAL_3_ID, VOLVER_NORMALIDAD_ID]
+export const AVAILABLE_EPISODES = [SPECIAL_4_ID, SPECIAL_29N_ID, RUTA_APROBADO_ID, FINAL_1_ID, FINAL_2_ID, FINAL_3_ID, EPILOGO_BUENO_ID, VOLVER_NORMALIDAD_ID]
 export const LATEST_EPISODE = VOLVER_NORMALIDAD_ID
 
 /** Episodios con galería de una ruta, también los que solo se juegan en multijugador. */
@@ -246,6 +247,34 @@ export const EPISODES = {
       button: 'Entendido',
     },
   },
+  [EPILOGO_BUENO_ID]: {
+    title: 'Final · Epílogo: Solo nosotros',
+    special: true,
+    tag: 'Epílogo +18',
+    published: '10/12/2026',
+    modes: ['solo'],
+    note: 'Epílogo del final bueno · solo en solitario · contenido sensual',
+    endSubtitle: 'Fin del epílogo',
+    // Se desbloquea al ver algún final bueno en esta ruta
+    requiresEnding: 'bueno',
+    gauge: { key: 'calor', label: 'Calor', max: 100 },
+    synopsis: {
+      soledad: 'Una semana después del mirador. La tinta duerme y Soledad tiene, por fin, una noche entera para ella. Solo falta decidir con quién la pasa.',
+      ayla: 'Una semana después de la cueva. Nadie a quien salvar, nada que fotografiar para Astraea. Solo una noche y tres mensajes en el móvil.',
+    },
+    firstScene: { soledad: 'epilogo_sol', ayla: 'epilogo_ayl' },
+    notice: {
+      kicker: '✦ Antes de empezar ✦',
+      title: 'Solo nosotros',
+      paragraphs: [
+        '🔞 **Contenido sensual para mayores de 18 años.** Hay besos, ropa que sobra y noches que se cuentan con fundido a negro. Nada explícito.',
+        'Al principio **eliges tu ancla** para esta noche y vives su episodio. Cada ancla tiene el suyo: puedes volver a jugar para ver los demás.',
+        'El medidor **Calor** sube con lo que te atreves a hacer. No hay respuestas malas: todas las ramas llegan al amanecer.',
+        'Con tu familia y tus amigas la noche es tierna, no romántica.',
+      ],
+      button: 'Entendido',
+    },
+  },
   [VOLVER_NORMALIDAD_ID]: {
     title: 'Intentando volver a la normalidad',
     special: true,
@@ -300,9 +329,11 @@ export const EPISODE_COVERS = {
     [FINAL_1_ID]: '/assets/backgrounds/callejones_guadalajara_noche.webp',
     [FINAL_2_ID]: '/assets/backgrounds/palacio_infantado_patio_noche.webp',
     [FINAL_3_ID]: '/assets/backgrounds/mirador_guadalajara_noche.webp',
+    [EPILOGO_BUENO_ID]: '/assets/backgrounds/azotea_ciudad_noche.webp',
     [VOLVER_NORMALIDAD_ID]: '/assets/backgrounds/casa_soledad_exterior_dia.webp',
   },
   soledad: {
+    [EPILOGO_BUENO_ID]: '/assets/backgrounds/habitacion_frey_noche.webp',
     [SPECIAL_4_ID]: '/assets/backgrounds/piso_franco_dia.webp',
     [SPECIAL_29N_ID]: '/assets/backgrounds/comedor_soledad_dia.webp',
     [RUTA_APROBADO_ID]: '/assets/backgrounds/coche_interior_noche.webp',

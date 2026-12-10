@@ -1,0 +1,1194 @@
+{
+ "id": "epilogo_sol",
+ "title": "Epílogo · Solo nosotros",
+ "background": "casa_soledad_exterior_noche",
+ "resetFlags": true,
+ "nodes": [
+  {
+   "id": "esol_099",
+   "type": "narration",
+   "character": null,
+   "text": "Una semana después del mirador.",
+   "next": "esol_100",
+   "background": "casa_soledad_exterior_noche"
+  },
+  {
+   "id": "esol_001",
+   "type": "narration",
+   "character": null,
+   "text": "El piso de Ethan huele a cacao recién hecho y a ropa limpia.",
+   "next": "esol_002",
+   "background": "piso_ethan"
+  },
+  {
+   "id": "esol_002",
+   "type": "dialogue",
+   "character": "ethan",
+   "expression": "happy",
+   "text": "Has venido. Pensaba que me ibas a cambiar por una noche de dormir doce horas seguidas.",
+   "lookChanges": {
+    "ethan": "arc2"
+   },
+   "next": "esol_003"
+  },
+  {
+   "id": "esol_003",
+   "type": "dialogue",
+   "character": null,
+   "text": "Lo he pensado. Has ganado por poco.",
+   "protagonistExpression": "happy",
+   "next": "esol_004"
+  },
+  {
+   "id": "esol_004",
+   "type": "narration",
+   "character": null,
+   "text": "Ethan se ríe. Todavía lleva vendas en los antebrazos, blancas y limpias. Te tiende una taza humeante con cuidado, como si la taza también pudiera romperse.",
+   "next": "esol_005"
+  },
+  {
+   "id": "esol_005",
+   "type": "dialogue",
+   "character": "ethan",
+   "expression": "neutral",
+   "text": "Con canela. Como te gusta, rayito de sol.",
+   "lookChanges": {
+    "ethan": "arc2"
+   },
+   "next": "esol_006"
+  },
+  {
+   "id": "esol_006",
+   "type": "thought",
+   "character": null,
+   "text": "Me lo dice siempre igual. Y siempre me hace lo mismo: un tirón suave justo debajo de las costillas.",
+   "protagonistExpression": "happy",
+   "next": "esol_007"
+  },
+  {
+   "id": "esol_024",
+   "type": "dialogue",
+   "character": "ethan",
+   "expression": "sad",
+   "text": "Un poco. Menos cuando me tocas tú.",
+   "lookChanges": {
+    "ethan": "arc2"
+   },
+   "next": "esol_025"
+  },
+  {
+   "id": "esol_025",
+   "type": "narration",
+   "character": null,
+   "text": "Le pasas el pulgar por el borde de la venda, muy despacio. Él deja de respirar un segundo. No aparta los brazos.",
+   "next": "esol_008"
+  },
+  {
+   "id": "esol_026",
+   "type": "narration",
+   "character": null,
+   "text": "Tu rodilla roza la suya. Luego tu muslo. Ethan mira tu boca y luego tus ojos, como pidiendo permiso.",
+   "next": "esol_027"
+  },
+  {
+   "id": "esol_027",
+   "type": "dialogue",
+   "character": "ethan",
+   "expression": "surprised",
+   "text": "Sol… si te acercas así no voy a ser capaz de hablar de nada.",
+   "lookChanges": {
+    "ethan": "arc2"
+   },
+   "next": "esol_028"
+  },
+  {
+   "id": "esol_028",
+   "type": "dialogue",
+   "character": null,
+   "text": "Pues no hablemos.",
+   "protagonistExpression": "happy",
+   "next": "esol_008"
+  },
+  {
+   "id": "esol_029",
+   "type": "dialogue",
+   "character": "ethan",
+   "expression": "happy",
+   "text": "Yo te echo de menos cuando cierras la puerta del coche.",
+   "lookChanges": {
+    "ethan": "arc2"
+   },
+   "next": "esol_030"
+  },
+  {
+   "id": "esol_030",
+   "type": "narration",
+   "character": null,
+   "text": "Lo dice en voz baja, sin vergüenza. Te coge la mano y entrelaza los dedos con los tuyos.",
+   "next": "esol_008"
+  },
+  {
+   "id": "esol_007",
+   "type": "choice",
+   "text": "Ethan se sienta en el sofá, a un palmo de ti. ¿Qué haces?",
+   "choices": [
+    {
+     "label": "(Le coges las muñecas y miras las vendas.) «¿Te siguen doliendo?»",
+     "set": {
+      "esol_d_esol_007": "A"
+     },
+     "next": "esol_024",
+     "increment": {
+      "calor": 30
+     }
+    },
+    {
+     "label": "(Dejas la taza en la mesa y te sientas más cerca. Mucho más cerca.)",
+     "set": {
+      "esol_d_esol_007": "B"
+     },
+     "next": "esol_026",
+     "increment": {
+      "calor": 35
+     }
+    },
+    {
+     "label": "«Ethan. Te he echado de menos. Aunque nos vimos ayer.»",
+     "set": {
+      "esol_d_esol_007": "C"
+     },
+     "next": "esol_029",
+     "increment": {
+      "calor": 25
+     }
+    }
+   ],
+   "next": null
+  },
+  {
+   "id": "esol_008",
+   "type": "narration",
+   "character": null,
+   "text": "El beso empieza lento. Sabe a cacao, a canela y a todo lo que no os dijisteis bajo tierra.",
+   "next": "esol_009"
+  },
+  {
+   "id": "esol_009",
+   "type": "narration",
+   "character": null,
+   "text": "Luego deja de ser lento.",
+   "next": "esol_010"
+  },
+  {
+   "id": "esol_010",
+   "type": "narration",
+   "character": null,
+   "text": "Ethan te sujeta la cara con las dos manos, con las vendas ásperas contra tus mejillas, y te besa como si llevara cinco años aguantándose. Puede que sea verdad.",
+   "next": "esol_011"
+  },
+  {
+   "id": "esol_011",
+   "type": "dialogue",
+   "character": "ethan",
+   "expression": "neutral",
+   "text": "Dime que pare y paro.",
+   "lookChanges": {
+    "ethan": "arc2"
+   },
+   "next": "esol_012"
+  },
+  {
+   "id": "esol_012",
+   "type": "dialogue",
+   "character": null,
+   "text": "Ni se te ocurra.",
+   "protagonistExpression": "happy",
+   "next": "esol_013"
+  },
+  {
+   "id": "esol_013",
+   "type": "narration",
+   "character": null,
+   "text": "Se levanta sin soltarte y tú le rodeas la cintura con las piernas. Se ríe contra tu cuello, un poco torpe, un poco temblando.",
+   "next": "esol_014"
+  },
+  {
+   "id": "esol_014",
+   "type": "narration",
+   "character": null,
+   "text": "El pasillo es corto. La puerta de su cuarto, entornada.",
+   "next": "esol_015",
+   "background": "piso_ethan_habitacion_principal"
+  },
+  {
+   "id": "esol_031",
+   "type": "narration",
+   "character": null,
+   "text": "La camiseta acaba en el suelo. Debajo hay cicatrices nuevas y viejas. Le besas una. Luego otra. Ethan cierra los ojos y dice tu nombre como si fuera una oración.",
+   "next": "esol_016"
+  },
+  {
+   "id": "esol_032",
+   "type": "dialogue",
+   "character": "ethan",
+   "expression": "surprised",
+   "text": "Rayito de sol… me vas a matar.",
+   "lookChanges": {
+    "ethan": "arc2"
+   },
+   "next": "esol_033"
+  },
+  {
+   "id": "esol_033",
+   "type": "dialogue",
+   "character": null,
+   "text": "Hoy no se muere nadie. Te lo prometo.",
+   "protagonistExpression": "happy",
+   "next": "esol_034"
+  },
+  {
+   "id": "esol_034",
+   "type": "narration",
+   "character": null,
+   "text": "Se arrodilla en el borde de la cama y te besa el tobillo, la rodilla, el muslo. Sube despacio. No tiene ninguna prisa y tú tienes toda la del mundo.",
+   "next": "esol_016"
+  },
+  {
+   "id": "esol_035",
+   "type": "dialogue",
+   "character": "ethan",
+   "expression": "sad",
+   "text": "No se acaba. Mírame. Estoy aquí. Me quedo aquí.",
+   "lookChanges": {
+    "ethan": "arc2"
+   },
+   "next": "esol_036"
+  },
+  {
+   "id": "esol_036",
+   "type": "narration",
+   "character": null,
+   "text": "Se tumba a tu lado y te besa la frente, los párpados, la comisura de los labios. Esperando a que tú decidas. Decides. Lo besas tú.",
+   "next": "esol_016"
+  },
+  {
+   "id": "esol_015",
+   "type": "choice",
+   "text": "Ethan te deja sobre la cama y se queda de pie, mirándote con la respiración rota. ¿Qué haces?",
+   "choices": [
+    {
+     "label": "(Le tiras de la camiseta hacia ti.) «Ven aquí.»",
+     "set": {
+      "esol_d_esol_015": "A"
+     },
+     "next": "esol_031",
+     "increment": {
+      "calor": 35
+     }
+    },
+    {
+     "label": "(Te quitas tú la chaqueta, despacio, sin dejar de mirarlo.)",
+     "set": {
+      "esol_d_esol_015": "B"
+     },
+     "next": "esol_032",
+     "increment": {
+      "calor": 35
+     }
+    },
+    {
+     "label": "«Tengo miedo de que esto también se acabe.»",
+     "set": {
+      "esol_d_esol_015": "C"
+     },
+     "next": "esol_035",
+     "increment": {
+      "calor": 20
+     }
+    }
+   ],
+   "next": null
+  },
+  {
+   "id": "esol_016",
+   "type": "narration",
+   "character": null,
+   "text": "Las vendas rozan tu piel desnuda. Sus manos, tan cuidadosas para todo, aprenden tu espalda de memoria.",
+   "next": "esol_017"
+  },
+  {
+   "id": "esol_017",
+   "type": "narration",
+   "character": null,
+   "text": "Afuera llueve. Dentro, solo existe el ruido de las sábanas, tu nombre en su boca y el suyo en la tuya.",
+   "next": "esol_018"
+  },
+  {
+   "id": "esol_018",
+   "type": "narration",
+   "character": null,
+   "text": "(…)",
+   "next": "esol_019"
+  },
+  {
+   "id": "esol_019",
+   "type": "narration",
+   "character": null,
+   "text": "Por la mañana, la luz entra a rayas por la persiana. Ethan duerme boca abajo, con un brazo vendado sobre tu cintura, como si incluso dormido tuviera miedo de que te fueras.",
+   "next": "esol_020"
+  },
+  {
+   "id": "esol_037",
+   "type": "dialogue",
+   "character": "ethan",
+   "expression": "happy",
+   "text": "Mmm. Cinco minutos más. O cinco días.",
+   "lookChanges": {
+    "ethan": "arc2"
+   },
+   "next": "esol_021"
+  },
+  {
+   "id": "esol_038",
+   "type": "thought",
+   "character": null,
+   "text": "Ninguna runa me ha dicho nunca algo tan claro como esto.",
+   "protagonistExpression": "happy",
+   "next": "esol_021"
+  },
+  {
+   "id": "esol_039",
+   "type": "dialogue",
+   "character": "ethan",
+   "expression": "surprised",
+   "text": "Esa camiseta es mía. Ah, no. Ya no.",
+   "lookChanges": {
+    "ethan": "arc2"
+   },
+   "next": "esol_021"
+  },
+  {
+   "id": "esol_020",
+   "type": "choice",
+   "text": "Te despiertas tú primero. ¿Qué haces?",
+   "choices": [
+    {
+     "label": "(Le das un beso en el hombro hasta que se despierta.)",
+     "set": {
+      "esol_d_esol_020": "A"
+     },
+     "next": "esol_037",
+     "increment": {
+      "calor": 30
+     }
+    },
+    {
+     "label": "(Te quedas mirándolo. Por primera vez, sin miedo.)",
+     "set": {
+      "esol_d_esol_020": "B"
+     },
+     "next": "esol_038",
+     "increment": {
+      "calor": 25
+     }
+    },
+    {
+     "label": "(Le robas la camiseta y vas a preparar cacao.)",
+     "set": {
+      "esol_d_esol_020": "C"
+     },
+     "next": "esol_039",
+     "increment": {
+      "calor": 30
+     }
+    }
+   ],
+   "next": null
+  },
+  {
+   "id": "esol_021",
+   "type": "dialogue",
+   "character": "ethan",
+   "expression": "happy",
+   "text": "Buenos días, rayito de sol.",
+   "lookChanges": {
+    "ethan": "arc2"
+   },
+   "next": "esol_022"
+  },
+  {
+   "id": "esol_022",
+   "type": "dialogue",
+   "character": null,
+   "text": "Buenos días, Ethan.",
+   "protagonistExpression": "happy",
+   "next": "esol_023"
+  },
+  {
+   "id": "esol_023",
+   "type": "narration",
+   "character": null,
+   "plain": true,
+   "text": "Epílogo · Ethan — Fin.\nLa tinta duerme. Vosotros, no tanto.",
+   "endEpisode": true,
+   "next": null
+  },
+  {
+   "id": "esol_040",
+   "type": "narration",
+   "character": null,
+   "text": "El cuarto de Frey está lleno de cosas que no deberían estar juntas: libros de runas, una consola vieja, una bolsa de pipas a medias y, pegado en la pared, el dibujo que les hizo Noah.",
+   "next": "esol_041",
+   "background": "habitacion_frey_noche"
+  },
+  {
+   "id": "esol_041",
+   "type": "dialogue",
+   "character": "frey",
+   "expression": "happy",
+   "text": "Xe. Llegas tarde. Me he comido la mitad de las pipas por los nervios.",
+   "lookChanges": {
+    "frey": "arc2"
+   },
+   "next": "esol_042"
+  },
+  {
+   "id": "esol_042",
+   "type": "dialogue",
+   "character": null,
+   "text": "¿Nervios? ¿Tú?",
+   "protagonistExpression": "happy",
+   "next": "esol_043"
+  },
+  {
+   "id": "esol_043",
+   "type": "dialogue",
+   "character": "frey",
+   "expression": "neutral",
+   "text": "Yo. Tú no lo sabes porque siempre te estoy mirando a ti y no al espejo.",
+   "lookChanges": {
+    "frey": "arc2"
+   },
+   "next": "esol_044"
+  },
+  {
+   "id": "esol_044",
+   "type": "thought",
+   "character": null,
+   "text": "Frey dice estas cosas como quien comenta el tiempo. Y luego se pone rojo hasta las orejas.",
+   "protagonistExpression": "happy",
+   "next": "esol_045"
+  },
+  {
+   "id": "esol_045",
+   "type": "narration",
+   "character": null,
+   "text": "Se sienta en el suelo, apoyado en la cama, y da un golpecito a su lado. Te sientas. El dibujo de Noah os mira desde la pared: dos monigotes de la mano y un sol enorme.",
+   "next": "esol_046"
+  },
+  {
+   "id": "esol_061",
+   "type": "dialogue",
+   "character": "frey",
+   "expression": "surprised",
+   "text": "…Vale. Vale. Eso ha sido trampa.",
+   "lookChanges": {
+    "frey": "arc2"
+   },
+   "next": "esol_062"
+  },
+  {
+   "id": "esol_062",
+   "type": "dialogue",
+   "character": null,
+   "text": "¿Te quejas?",
+   "protagonistExpression": "happy",
+   "next": "esol_063"
+  },
+  {
+   "id": "esol_063",
+   "type": "dialogue",
+   "character": "frey",
+   "expression": "happy",
+   "text": "Ni de broma.",
+   "lookChanges": {
+    "frey": "arc2"
+   },
+   "next": "esol_047"
+  },
+  {
+   "id": "esol_064",
+   "type": "dialogue",
+   "character": "frey",
+   "expression": "neutral",
+   "text": "Ya. Yo tampoco las he comprado por las pipas.",
+   "lookChanges": {
+    "frey": "arc2"
+   },
+   "next": "esol_047"
+  },
+  {
+   "id": "esol_065",
+   "type": "narration",
+   "character": null,
+   "text": "Frey mira la bolsa. Te mira a ti. Traga saliva.",
+   "next": "esol_066"
+  },
+  {
+   "id": "esol_066",
+   "type": "dialogue",
+   "character": "frey",
+   "expression": "happy",
+   "text": "Luego. Me parece un plan cojonudo.",
+   "lookChanges": {
+    "frey": "arc2"
+   },
+   "next": "esol_047"
+  },
+  {
+   "id": "esol_046",
+   "type": "choice",
+   "text": "Frey te ofrece pipas. Está demasiado cerca para fingir que es por las pipas.",
+   "choices": [
+    {
+     "label": "(Le coges la pipa de los dedos con la boca.)",
+     "set": {
+      "esol_d_esol_046": "A"
+     },
+     "next": "esol_061",
+     "increment": {
+      "calor": 35
+     }
+    },
+    {
+     "label": "«Frey. No he venido por las pipas.»",
+     "set": {
+      "esol_d_esol_046": "B"
+     },
+     "next": "esol_064",
+     "increment": {
+      "calor": 30
+     }
+    },
+    {
+     "label": "(Le quitas la bolsa y la dejas lejos.) «Luego.»",
+     "set": {
+      "esol_d_esol_046": "C"
+     },
+     "next": "esol_065",
+     "increment": {
+      "calor": 30
+     }
+    }
+   ],
+   "next": null
+  },
+  {
+   "id": "esol_047",
+   "type": "narration",
+   "character": null,
+   "text": "Te besa como hace todo: con prisa al principio, y luego, cuando se da cuenta de que no vas a irte, muy despacio.",
+   "next": "esol_048"
+  },
+  {
+   "id": "esol_048",
+   "type": "narration",
+   "character": null,
+   "text": "Te muerde el labio inferior. Tú le metes las manos por debajo de la sudadera y él suelta una risa temblorosa contra tu boca.",
+   "next": "esol_049"
+  },
+  {
+   "id": "esol_049",
+   "type": "dialogue",
+   "character": "frey",
+   "expression": "neutral",
+   "text": "Tienes las manos heladas, Xe.",
+   "lookChanges": {
+    "frey": "arc2"
+   },
+   "next": "esol_050"
+  },
+  {
+   "id": "esol_050",
+   "type": "dialogue",
+   "character": null,
+   "text": "Pues caliéntamelas.",
+   "protagonistExpression": "happy",
+   "next": "esol_051"
+  },
+  {
+   "id": "esol_051",
+   "type": "narration",
+   "character": null,
+   "text": "Se quita la sudadera de un tirón y te pone las manos sobre su pecho. Le late el corazón tan fuerte que lo notas en las palmas.",
+   "next": "esol_052"
+  },
+  {
+   "id": "esol_067",
+   "type": "narration",
+   "character": null,
+   "text": "Obedece. Te levanta del suelo y caéis sobre la cama. Algo cruje, puede que sean las pipas. Os da igual.",
+   "next": "esol_053"
+  },
+  {
+   "id": "esol_068",
+   "type": "dialogue",
+   "character": "frey",
+   "expression": "surprised",
+   "text": "Joder, Xe.",
+   "lookChanges": {
+    "frey": "arc2"
+   },
+   "next": "esol_069"
+  },
+  {
+   "id": "esol_069",
+   "type": "narration",
+   "character": null,
+   "text": "Le recorres la clavícula con la punta de los dedos. Él cierra los ojos y se deja hacer, entregado.",
+   "next": "esol_053"
+  },
+  {
+   "id": "esol_070",
+   "type": "dialogue",
+   "character": "frey",
+   "expression": "happy",
+   "text": "Despacio. Puedo hacer despacio. Creo.",
+   "lookChanges": {
+    "frey": "arc2"
+   },
+   "next": "esol_071"
+  },
+  {
+   "id": "esol_071",
+   "type": "narration",
+   "character": null,
+   "text": "Lo intenta. Durante un rato largo, lo consigue. Te besa el cuello hasta que eres tú la que le pide que deje de ir despacio.",
+   "next": "esol_053"
+  },
+  {
+   "id": "esol_052",
+   "type": "choice",
+   "text": "Frey se aparta un segundo, con los ojos oscuros. «Si quieres que paremos…»",
+   "choices": [
+    {
+     "label": "«Frey. Cállate y bésame.»",
+     "set": {
+      "esol_d_esol_052": "A"
+     },
+     "next": "esol_067",
+     "increment": {
+      "calor": 35
+     }
+    },
+    {
+     "label": "(Le quitas tú la camiseta que le queda.)",
+     "set": {
+      "esol_d_esol_052": "B"
+     },
+     "next": "esol_068",
+     "increment": {
+      "calor": 35
+     }
+    },
+    {
+     "label": "«No quiero parar. Quiero que vayas despacio.»",
+     "set": {
+      "esol_d_esol_052": "C"
+     },
+     "next": "esol_070",
+     "increment": {
+      "calor": 25
+     }
+    }
+   ],
+   "next": null
+  },
+  {
+   "id": "esol_053",
+   "type": "narration",
+   "character": null,
+   "text": "La luz de la lamparita se queda encendida. Frey quiere verte. Quiere acordarse de todo.",
+   "next": "esol_054"
+  },
+  {
+   "id": "esol_054",
+   "type": "narration",
+   "character": null,
+   "text": "Y tú, que llevas cinco años escribiendo en paredes, aprendes a escribir en otra piel: con los labios, con las uñas, con su nombre.",
+   "next": "esol_055"
+  },
+  {
+   "id": "esol_055",
+   "type": "narration",
+   "character": null,
+   "text": "(…)",
+   "next": "esol_056"
+  },
+  {
+   "id": "esol_056",
+   "type": "narration",
+   "character": null,
+   "text": "Más tarde, enredados en la sábana, Frey te dibuja runas inventadas en la espalda con el dedo.",
+   "next": "esol_057"
+  },
+  {
+   "id": "esol_057",
+   "type": "dialogue",
+   "character": "frey",
+   "expression": "neutral",
+   "text": "¿Sabes qué pone?",
+   "lookChanges": {
+    "frey": "arc2"
+   },
+   "next": "esol_058"
+  },
+  {
+   "id": "esol_072",
+   "type": "dialogue",
+   "character": "frey",
+   "expression": "happy",
+   "text": "Casi. Pone «Xe es mía y yo soy suyo». Que es lo mismo que cursi, pero en runa.",
+   "lookChanges": {
+    "frey": "arc2"
+   },
+   "next": "esol_059"
+  },
+  {
+   "id": "esol_073",
+   "type": "narration",
+   "character": null,
+   "text": "Se acerca. Te lo dice al oído. No es una runa. Es algo mucho más sucio. Te ríes tanto que acabas besándolo otra vez.",
+   "next": "esol_059"
+  },
+  {
+   "id": "esol_074",
+   "type": "dialogue",
+   "character": "frey",
+   "expression": "sad",
+   "text": "Xe… no hagas eso. Que me pongo a llorar y queda fatal.",
+   "lookChanges": {
+    "frey": "arc2"
+   },
+   "next": "esol_059"
+  },
+  {
+   "id": "esol_058",
+   "type": "choice",
+   "text": "¿Qué le respondes?",
+   "choices": [
+    {
+     "label": "«Que eres un cursi.»",
+     "set": {
+      "esol_d_esol_058": "A"
+     },
+     "next": "esol_072",
+     "increment": {
+      "calor": 30
+     }
+    },
+    {
+     "label": "«Dímelo al oído.»",
+     "set": {
+      "esol_d_esol_058": "B"
+     },
+     "next": "esol_073",
+     "increment": {
+      "calor": 30
+     }
+    },
+    {
+     "label": "«No hace falta. Lo noto.»",
+     "set": {
+      "esol_d_esol_058": "C"
+     },
+     "next": "esol_074",
+     "increment": {
+      "calor": 25
+     }
+    }
+   ],
+   "next": null
+  },
+  {
+   "id": "esol_059",
+   "type": "narration",
+   "character": null,
+   "text": "El dibujo de Noah sigue en la pared. Dos monigotes de la mano. Ahora sí se parecen a vosotros.",
+   "next": "esol_060"
+  },
+  {
+   "id": "esol_060",
+   "type": "narration",
+   "character": null,
+   "plain": true,
+   "text": "Epílogo · Frey — Fin.\nLas pipas, para mañana.",
+   "endEpisode": true,
+   "next": null
+  },
+  {
+   "id": "esol_075",
+   "type": "narration",
+   "character": null,
+   "text": "En casa, la luz del comedor está encendida. Luna te espera con dos tazas, el pijama de ositos y la manta del mirador sobre los hombros.",
+   "next": "esol_076",
+   "background": "comedor_soledad_noche"
+  },
+  {
+   "id": "esol_076",
+   "type": "dialogue",
+   "character": "luna",
+   "expression": "happy",
+   "text": "Por fin. Pensaba que me ibas a dar plantón por un chico.",
+   "lookChanges": {
+    "luna": "arc2"
+   },
+   "next": "esol_077"
+  },
+  {
+   "id": "esol_077",
+   "type": "dialogue",
+   "character": null,
+   "text": "Me han invitado dos. He elegido a mi hermana.",
+   "protagonistExpression": "happy",
+   "next": "esol_078"
+  },
+  {
+   "id": "esol_078",
+   "type": "dialogue",
+   "character": "luna",
+   "expression": "surprised",
+   "text": "¿Dos? Siéntate ahora mismo y cuéntamelo todo.",
+   "lookChanges": {
+    "luna": "arc2"
+   },
+   "next": "esol_079"
+  },
+  {
+   "id": "esol_079",
+   "type": "thought",
+   "character": null,
+   "text": "Esta noche no es de nadie más. Es nuestra. Nos la debemos desde hace cinco años.",
+   "protagonistExpression": "happy",
+   "next": "esol_080"
+  },
+  {
+   "id": "esol_089",
+   "type": "dialogue",
+   "character": "luna",
+   "expression": "happy",
+   "text": "¡Aire! Necesito aire, Sol. Vale, no, no me sueltes.",
+   "lookChanges": {
+    "luna": "arc2"
+   },
+   "next": "esol_081"
+  },
+  {
+   "id": "esol_090",
+   "type": "dialogue",
+   "character": "luna",
+   "expression": "neutral",
+   "text": "Siempre has podido. Eras tú la que dejó de hacerlo.",
+   "lookChanges": {
+    "luna": "arc2"
+   },
+   "next": "esol_081"
+  },
+  {
+   "id": "esol_091",
+   "type": "dialogue",
+   "character": "luna",
+   "expression": "happy",
+   "text": "Chocolate con nubes. Como a los diez años. No me juzgues.",
+   "lookChanges": {
+    "luna": "arc2"
+   },
+   "next": "esol_081"
+  },
+  {
+   "id": "esol_080",
+   "type": "choice",
+   "text": "Luna abre la manta para que te metas debajo con ella.",
+   "choices": [
+    {
+     "label": "(Te metes y le das un abrazo de oso.)",
+     "set": {
+      "esol_d_esol_080": "A"
+     },
+     "next": "esol_089",
+     "increment": {
+      "calor": 35
+     }
+    },
+    {
+     "label": "«¿Puedo apoyar la cabeza en tu hombro como cuando éramos pequeñas?»",
+     "set": {
+      "esol_d_esol_080": "B"
+     },
+     "next": "esol_090",
+     "increment": {
+      "calor": 30
+     }
+    },
+    {
+     "label": "«Primero las tazas. Luego los cotilleos.»",
+     "set": {
+      "esol_d_esol_080": "C"
+     },
+     "next": "esol_091",
+     "increment": {
+      "calor": 25
+     }
+    }
+   ],
+   "next": null
+  },
+  {
+   "id": "esol_081",
+   "type": "narration",
+   "character": null,
+   "text": "Ponéis una película mala que ninguna de las dos mira. Luna te hace trenzas en el pelo como cuando eras pequeña.",
+   "next": "esol_082"
+  },
+  {
+   "id": "esol_082",
+   "type": "dialogue",
+   "character": "luna",
+   "expression": "neutral",
+   "text": "¿Sabes lo que más miedo me dio? No la cueva. Pensar que te ibas a ir sin que yo te conociera de verdad.",
+   "lookChanges": {
+    "luna": "arc2"
+   },
+   "next": "esol_083"
+  },
+  {
+   "id": "esol_092",
+   "type": "dialogue",
+   "character": "luna",
+   "expression": "happy",
+   "text": "Con tinta y todo. Y me gustas más así.",
+   "lookChanges": {
+    "luna": "arc2"
+   },
+   "next": "esol_084"
+  },
+  {
+   "id": "esol_093",
+   "type": "dialogue",
+   "character": "luna",
+   "expression": "sad",
+   "text": "No hay nada que perdonar. Estabas sola con algo enorme. Ya no.",
+   "lookChanges": {
+    "luna": "arc2"
+   },
+   "next": "esol_084"
+  },
+  {
+   "id": "esol_094",
+   "type": "dialogue",
+   "character": "luna",
+   "expression": "neutral",
+   "text": "Pues a partir de ahora el miedo lo repartimos. Mitad y mitad.",
+   "lookChanges": {
+    "luna": "arc2"
+   },
+   "next": "esol_084"
+  },
+  {
+   "id": "esol_083",
+   "type": "choice",
+   "text": "¿Qué le dices?",
+   "choices": [
+    {
+     "label": "«Ahora me conoces. Con tinta y todo.»",
+     "set": {
+      "esol_d_esol_083": "A"
+     },
+     "next": "esol_092",
+     "increment": {
+      "calor": 35
+     }
+    },
+    {
+     "label": "«Perdóname por los cinco años.»",
+     "set": {
+      "esol_d_esol_083": "B"
+     },
+     "next": "esol_093",
+     "increment": {
+      "calor": 30
+     }
+    },
+    {
+     "label": "«Yo también tenía miedo. Todo el rato.»",
+     "set": {
+      "esol_d_esol_083": "C"
+     },
+     "next": "esol_094",
+     "increment": {
+      "calor": 30
+     }
+    }
+   ],
+   "next": null
+  },
+  {
+   "id": "esol_084",
+   "type": "narration",
+   "character": null,
+   "text": "Se os hace de madrugada hablando de todo: de papá y mamá, de Ethan, de Frey, de lo que vas a estudiar, de lo que Luna nunca te contó.",
+   "next": "esol_085"
+  },
+  {
+   "id": "esol_085",
+   "type": "dialogue",
+   "character": "luna",
+   "expression": "happy",
+   "text": "Entonces… ¿cuál de los dos?",
+   "lookChanges": {
+    "luna": "arc2"
+   },
+   "next": "esol_086"
+  },
+  {
+   "id": "esol_095",
+   "type": "dialogue",
+   "character": "luna",
+   "expression": "happy",
+   "text": "Esa es mi hermana. Que esperen.",
+   "lookChanges": {
+    "luna": "arc2"
+   },
+   "next": "esol_087"
+  },
+  {
+   "id": "esol_096",
+   "type": "dialogue",
+   "character": "luna",
+   "expression": "sad",
+   "text": "No me hagas llorar a las tres de la mañana, que tengo los ojos hinchados para toda la semana.",
+   "lookChanges": {
+    "luna": "arc2"
+   },
+   "next": "esol_087"
+  },
+  {
+   "id": "esol_097",
+   "type": "dialogue",
+   "character": "luna",
+   "expression": "surprised",
+   "text": "¡Lo sabía! ¡Lo sabes y no me lo dices! Mañana te torturo.",
+   "lookChanges": {
+    "luna": "arc2"
+   },
+   "next": "esol_087"
+  },
+  {
+   "id": "esol_086",
+   "type": "choice",
+   "text": "Luna te mira con cara de cotilla profesional.",
+   "choices": [
+    {
+     "label": "«Todavía no lo sé. Y por primera vez no pasa nada.»",
+     "set": {
+      "esol_d_esol_086": "A"
+     },
+     "next": "esol_095",
+     "increment": {
+      "calor": 30
+     }
+    },
+    {
+     "label": "«Hoy, ninguno. Hoy eres tú.»",
+     "set": {
+      "esol_d_esol_086": "B"
+     },
+     "next": "esol_096",
+     "increment": {
+      "calor": 30
+     }
+    },
+    {
+     "label": "(Te tapas la cara con la manta.)",
+     "set": {
+      "esol_d_esol_086": "C"
+     },
+     "next": "esol_097",
+     "increment": {
+      "calor": 25
+     }
+    }
+   ],
+   "next": null
+  },
+  {
+   "id": "esol_087",
+   "type": "narration",
+   "character": null,
+   "text": "Os quedáis dormidas en el sofá, una encima de la otra, con la manta del mirador por encima y la tele hablando sola.",
+   "next": "esol_088"
+  },
+  {
+   "id": "esol_088",
+   "type": "narration",
+   "character": null,
+   "plain": true,
+   "text": "Epílogo · Luna — Fin.\nAlgunas anclas no se besan. Se abrazan hasta el amanecer.",
+   "endEpisode": true,
+   "next": null
+  },
+  {
+   "id": "esol_098",
+   "type": "choice",
+   "heading": "TU ANCLA",
+   "text": "¿Con quién pasas esta noche?",
+   "choices": [
+    {
+     "label": "Con Ethan.",
+     "set": {
+      "epilogo_ancla": "ethan"
+     },
+     "next": "esol_001"
+    },
+    {
+     "label": "Con Frey.",
+     "set": {
+      "epilogo_ancla": "frey"
+     },
+     "next": "esol_040"
+    },
+    {
+     "label": "Con Luna.",
+     "set": {
+      "epilogo_ancla": "luna"
+     },
+     "next": "esol_075"
+    }
+   ],
+   "next": null
+  },
+  {
+   "id": "esol_100",
+   "type": "narration",
+   "character": null,
+   "text": "Guadalajara ha vuelto a ser solo Guadalajara. Nadie escribe en las paredes. La tinta duerme. Y por primera vez en cinco años, Soledad tiene una noche entera para ella.",
+   "next": "esol_101"
+  },
+  {
+   "id": "esol_101",
+   "type": "thought",
+   "character": null,
+   "text": "Una noche sin runas, sin fisuras, sin nadie a quien salvar. Solo una pregunta: con quién quiero pasarla.",
+   "protagonistExpression": "neutral",
+   "next": "esol_102"
+  },
+  {
+   "id": "esol_102",
+   "type": "thought",
+   "character": null,
+   "text": "El móvil vibra tres veces seguidas. Tres nombres. Tres maneras de volver a casa.",
+   "protagonistExpression": "happy",
+   "next": "esol_098"
+  }
+ ]
+}
