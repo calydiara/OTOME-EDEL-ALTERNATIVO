@@ -267,7 +267,7 @@ export const EPISODES = {
       kicker: '✦ Antes de empezar ✦',
       title: 'Solo nosotros',
       paragraphs: [
-        '🔞 **Contenido erótico para mayores de 18 años.** Hay deseo, desnudos y sexo entre adultos que se lo piden y se lo consienten, contado con lenguaje literario.',
+        '🔞 **Contenido sexual explícito para mayores de 18 años.** Hay desnudos y sexo explícito entre adultos que se lo piden y se lo consienten. Si no quieres leerlo, elige a Luna o a Lydia.',
         'Cada noche romántica está escrita **a la manera de** un clásico de la novela erótica: Marguerite Duras, Anaïs Nin, Pauline Réage y Almudena Grandes, D. H. Lawrence. Es un homenaje al tono, con texto original.',
         'Al principio **eliges tu ancla** para esta noche y vives su episodio. Cada ancla tiene el suyo: puedes volver a jugar para ver los demás.',
         'El medidor **Calor** sube con lo que te atreves a hacer. No hay respuestas malas: todas las ramas llegan al amanecer.',
