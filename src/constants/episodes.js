@@ -255,8 +255,6 @@ export const EPISODES = {
     modes: ['solo'],
     note: 'Epílogo del final bueno · solo en solitario · contenido erótico +18',
     endSubtitle: 'Fin del epílogo',
-    // Se desbloquea al ver algún final bueno en esta ruta
-    requiresEnding: 'bueno',
     gauge: { key: 'calor', label: 'Calor', max: 100 },
     synopsis: {
       soledad: 'Una semana después del mirador. La tinta duerme y Soledad tiene, por fin, una noche entera para ella. Solo falta decidir con quién la pasa.',
@@ -267,11 +265,10 @@ export const EPISODES = {
       kicker: '✦ Antes de empezar ✦',
       title: 'Solo nosotros',
       paragraphs: [
-        '🔞 **Contenido sexual explícito para mayores de 18 años.** Hay desnudos y sexo explícito entre adultos que se lo piden y se lo consienten. Si no quieres leerlo, elige a Luna o a Lydia.',
-        'Cada noche romántica está escrita **a la manera de** un clásico de la novela erótica: Marguerite Duras, Anaïs Nin, Pauline Réage y Almudena Grandes, D. H. Lawrence. Es un homenaje al tono, con texto original.',
-        'Al principio **eliges tu ancla** para esta noche y vives su episodio. Cada ancla tiene el suyo: puedes volver a jugar para ver los demás.',
+        '🔞 **Contenido sexual explícito para mayores de 18 años.** Hay desnudos y sexo explícito entre adultos que se lo piden y se lo consienten. Con Luna, que es tu hermana, la noche es tierna y sin sexo.',
+        'Cada noche romántica está escrita **a la manera de** un clásico de la novela erótica: Marguerite Duras, Anaïs Nin, Pauline Réage y Almudena Grandes, D. H. Lawrence y Sarah Waters. Es un homenaje al tono, con texto original.',
+        'Lo primero que haces es **elegir tu ancla** para esta noche y vives su episodio. Cada ancla tiene el suyo: puedes volver a jugar para ver los demás.',
         'El medidor **Calor** sube con lo que te atreves a hacer. No hay respuestas malas: todas las ramas llegan al amanecer.',
-        'Con tu familia y tus amigas la noche es tierna, no romántica.',
       ],
       button: 'Entendido',
     },
